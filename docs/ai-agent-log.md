@@ -17,3 +17,15 @@ Nhật ký ghi nhận công việc thực tế, không ghi trước kết quả 
 | Nguồn đầu vào | De_thi_giua_ky_CNTN2024.pdf |
 | Tệp được hỗ trợ | docs/planning/02-requirements.md |
 | Phương pháp kiểm chứng | Đối chiếu các yêu cầu với từng mục trong đề thi |
+
+## T05 – Application Architecture
+
+| **Thuộc tính** | **Nội dung** |
+|---|---|
+| Ngày | 27/11/2026 |
+| AI Agent | ChatGPT |
+| Task | T05 – Application Architecture |
+| Nhiệm vụ | Phân tích các mô hình kiến trúc, thiết kế kiến trúc MVVM kết hợp Layered Architecture và UDF, xác định luồng dữ liệu, trách nhiệm các lớp, cấu trúc thư mục, cơ chế quản lý trạng thái và tiêu chuẩn hiệu năng, độ ổn định |
+| Nguồn đầu vào | `De_thi_giua_ky_CNTN2024.pdf`, `02-requirements.md`, `03-product-scope.md`, `04-technology-stack.md` |
+| Tệp được hỗ trợ | `docs/architecture/05-architecture.md` |
+| Phương pháp kiểm chứng | Đối chiếu kiến trúc với yêu cầu đề thi, phạm vi chức năng, quy tắc nghiệp vụ và bộ công nghệ đã chốt; rà soát luồng dữ liệu, sự phụ thuộc giữa các tầng, tính nhất quán trạng thái và khả năng đáp ứng yêu cầu hiệu năng, độ ổn định ở cấp độ thiết kế. Chưa kiểm thử trên ứng dụng thực tế. |
