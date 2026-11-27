@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "evt_0001",
+  "revision": "1.0.0",
+  "id": "evt_0001",
+  "name": "Lattice Space – Triển lãm mô phỏng",
+  "description": "Sự kiện giáo dục giả lập; không phải sự kiện thật.",
+  "organizerName": "Lattice Space (mô phỏng)",
+  "venueName": "Không gian triển lãm mô phỏng",
+  "venueAddress": "Mặt bằng một tầng giả lập",
+  "startDate": "2026-12-01",
+  "endDate": "2026-12-03",
+  "timeZoneId": "Asia/Ho_Chi_Minh",
+  "bannerAssetPath": null,
+  "websiteUrl": null,
+  "mock": true
+}

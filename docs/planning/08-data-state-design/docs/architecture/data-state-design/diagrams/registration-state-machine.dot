@@ -1,0 +1,4 @@
+digraph G {
+graph [bgcolor="#FAF9F6", pad=0.25, nodesep=0.32, ranksep=0.48, fontname="DejaVu Sans", fontsize=18, labelloc=t, fontcolor="#14213D", dpi=160]; node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#94A3B8", fontname="DejaVu Sans", fontcolor="#14213D", fontsize=10, margin="0.16,0.10"]; edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#334155", arrowsize=.65];
+label="REGISTRATION  |  One slot per active registration"; rankdir=LR; start [shape=point,fillcolor="#14213D"]; n [label="NONE\nremaining = initial",fillcolor="#E3F1E9"]; r [label="REGISTERED\nremaining = initial - 1",fillcolor="#F8EDCB"]; c [label="CANCELLED\nremaining = initial",fillcolor="#FBE8E5"]; start -> n; n -> r [label="confirm / eligible"]; r -> c [label="confirm cancel"]; c -> r [label="confirm / eligible"]; r -> r [label="duplicate: reject"]; c -> c [label="repeat cancel: reject"]; n -> n [label="closed / full: reject"];
+}

@@ -1,0 +1,1325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lattice-space.example/schema/1.0.0/event.schema.json",
+  "title": "event",
+  "$ref": "#/$defs/event",
+  "$defs": {
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "rectangle": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "RECTANGLE"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "polygon": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "POLYGON"
+        },
+        "outerRing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 3,
+          "uniqueItems": true
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/point"
+            },
+            "minItems": 3,
+            "uniqueItems": true
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "type",
+        "outerRing",
+        "holes"
+      ],
+      "additionalProperties": false
+    },
+    "pointGeometry": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "POINT"
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        }
+      },
+      "required": [
+        "type",
+        "point"
+      ],
+      "additionalProperties": false
+    },
+    "polyline": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "POLYLINE"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2
+        }
+      },
+      "required": [
+        "type",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "area": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/rectangle"
+        },
+        {
+          "$ref": "#/$defs/polygon"
+        }
+      ]
+    },
+    "placeGeometry": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/rectangle"
+        },
+        {
+          "$ref": "#/$defs/polygon"
+        },
+        {
+          "$ref": "#/$defs/pointGeometry"
+        }
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "searchable": {
+          "type": "boolean"
+        },
+        "selectable": {
+          "type": "boolean"
+        },
+        "favoritable": {
+          "type": "boolean"
+        },
+        "registrable": {
+          "type": "boolean"
+        },
+        "navigable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "searchable",
+        "selectable",
+        "favoritable",
+        "registrable",
+        "navigable"
+      ],
+      "additionalProperties": false
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^plc_[0-9]{4,}$"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^([ABCD][0-9]{3}|[HMLS][0-9]{2})$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "BOOTH",
+            "CONFERENCE",
+            "MEETING",
+            "DEMONSTRATION",
+            "FACILITY"
+          ]
+        },
+        "subtype": {
+          "type": "string",
+          "enum": [
+            "EXHIBITION_BOOTH",
+            "CONFERENCE_HALL",
+            "FORUM",
+            "MEETING_ROOM",
+            "B2B_MEETING_AREA",
+            "LIVE_LAB",
+            "DEMO_AREA",
+            "ENTRANCE",
+            "EXIT",
+            "INFORMATION_DESK",
+            "REGISTRATION_DESK",
+            "RESTROOM",
+            "LOUNGE",
+            "DINING_AREA"
+          ]
+        },
+        "zoneId": {
+          "type": "string",
+          "pattern": "^zone_[a-z]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geometry": {
+          "$ref": "#/$defs/placeGeometry"
+        },
+        "labelAnchor": {
+          "$ref": "#/$defs/point"
+        },
+        "focusAnchor": {
+          "$ref": "#/$defs/point"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "accessPointIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ent_[0-9]{4,}$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "boothClass": {
+          "type": "string",
+          "enum": [
+            "STANDARD",
+            "PREMIUM",
+            "ISLAND"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "type",
+        "subtype",
+        "zoneId",
+        "displayName",
+        "shortName",
+        "geometry",
+        "labelAnchor",
+        "focusAnchor",
+        "capabilities",
+        "accessPointIds"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "BOOTH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "type": "string",
+                "enum": [
+                  "EXHIBITION_BOOTH"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "CONFERENCE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "type": "string",
+                "enum": [
+                  "CONFERENCE_HALL",
+                  "FORUM"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "MEETING"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "type": "string",
+                "enum": [
+                  "MEETING_ROOM",
+                  "B2B_MEETING_AREA"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "DEMONSTRATION"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "type": "string",
+                "enum": [
+                  "LIVE_LAB",
+                  "DEMO_AREA"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "FACILITY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "type": "string",
+                "enum": [
+                  "ENTRANCE",
+                  "EXIT",
+                  "INFORMATION_DESK",
+                  "REGISTRATION_DESK",
+                  "RESTROOM",
+                  "LOUNGE",
+                  "DINING_AREA"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "BOOTH"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "boothClass"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "boothClass"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "FACILITY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capabilities": {
+                "properties": {
+                  "registrable": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capabilities": {
+                "properties": {
+                  "navigable": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "accessPointIds": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "zone": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^zone_[a-z]+$"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "H",
+            "M",
+            "L",
+            "S"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "overviewColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "displayName",
+        "overviewColor"
+      ],
+      "additionalProperties": false
+    },
+    "region": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^zrg_[0-9]{4,}$"
+        },
+        "zoneId": {
+          "type": "string",
+          "pattern": "^zone_[a-z]+$"
+        },
+        "geometry": {
+          "$ref": "#/$defs/polygon"
+        }
+      },
+      "required": [
+        "id",
+        "zoneId",
+        "geometry"
+      ],
+      "additionalProperties": false
+    },
+    "walkway": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^wlk_[0-9]{4,}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "MAIN_WALKWAY",
+            "SECONDARY_WALKWAY",
+            "INTERNAL_WALKWAY"
+          ]
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "geometry": {
+          "$ref": "#/$defs/area"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "width",
+        "geometry"
+      ],
+      "additionalProperties": false
+    },
+    "obstacle": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^obs_[0-9]{4,}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "RESTRICTED_AREA",
+            "COLUMN",
+            "BARRIER",
+            "FIXTURE"
+          ]
+        },
+        "geometry": {
+          "$ref": "#/$defs/area"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "geometry"
+      ],
+      "additionalProperties": false
+    },
+    "wall": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^wal_[0-9]{4,}$"
+        },
+        "centerline": {
+          "$ref": "#/$defs/polyline"
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "centerline",
+        "thickness"
+      ],
+      "additionalProperties": false
+    },
+    "registration": {
+      "type": "object",
+      "properties": {
+        "registrationOpen": {
+          "type": "boolean"
+        },
+        "totalCapacity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "initialAvailableSlots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailableReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "registrationOpen",
+        "totalCapacity",
+        "initialAvailableSlots",
+        "unavailableReason"
+      ],
+      "additionalProperties": false
+    },
+    "openingHours": {
+      "type": "object",
+      "properties": {
+        "opensAt": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "closesAt": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        }
+      },
+      "required": [
+        "opensAt",
+        "closesAt"
+      ],
+      "additionalProperties": false
+    },
+    "details": {
+      "type": "object",
+      "properties": {
+        "placeId": {
+          "type": "string",
+          "pattern": "^plc_[0-9]{4,}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "exhibitorId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^exh_[0-9]{4,}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imageAssetPath": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "openingHours": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/openingHours"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "registrationConfig": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/registration"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "placeId",
+        "description",
+        "exhibitorId",
+        "imageAssetPath",
+        "tags",
+        "openingHours",
+        "registrationConfig"
+      ],
+      "additionalProperties": false
+    },
+    "exhibitor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^exh_[0-9]{4,}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "logoAssetPath": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "websiteUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "industry",
+        "description",
+        "logoAssetPath",
+        "websiteUrl"
+      ],
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^nod_[0-9]{4,}$"
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "JUNCTION",
+              "CORNER",
+              "ACCESS",
+              "ENTRANCE",
+              "EXIT"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "point",
+        "roles"
+      ],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^edg_[0-9]{4,}$"
+        },
+        "fromNodeId": {
+          "type": "string",
+          "pattern": "^nod_[0-9]{4,}$"
+        },
+        "toNodeId": {
+          "type": "string",
+          "pattern": "^nod_[0-9]{4,}$"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "MAIN_WALKWAY",
+            "SECONDARY_WALKWAY",
+            "INTERNAL_WALKWAY"
+          ]
+        },
+        "geometry": {
+          "$ref": "#/$defs/polyline"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bidirectional": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "fromNodeId",
+        "toNodeId",
+        "type",
+        "geometry",
+        "weight",
+        "bidirectional"
+      ],
+      "additionalProperties": false
+    },
+    "access": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ent_[0-9]{4,}$"
+        },
+        "placeId": {
+          "type": "string",
+          "pattern": "^plc_[0-9]{4,}$"
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        },
+        "accessNodeId": {
+          "type": "string",
+          "pattern": "^nod_[0-9]{4,}$"
+        },
+        "connectorId": {
+          "type": "string",
+          "pattern": "^acc_[0-9]{4,}$"
+        },
+        "connector": {
+          "$ref": "#/$defs/polyline"
+        },
+        "length": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "placeId",
+        "point",
+        "accessNodeId",
+        "connectorId",
+        "connector",
+        "length"
+      ],
+      "additionalProperties": false
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "CARTESIAN_2D"
+        },
+        "origin": {
+          "const": "TOP_LEFT"
+        },
+        "xDirection": {
+          "const": "RIGHT"
+        },
+        "yDirection": {
+          "const": "DOWN"
+        },
+        "unit": {
+          "const": "METER"
+        },
+        "scaleMode": {
+          "const": "SIMULATED"
+        },
+        "precision": {
+          "const": 2
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "type",
+        "origin",
+        "xDirection",
+        "yDirection",
+        "unit",
+        "scaleMode",
+        "precision",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "datasetId": {
+          "type": "string",
+          "pattern": "^evt_[0-9]{4,}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^evt_[0-9]{4,}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "organizerName": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "venueAddress": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "timeZoneId": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "bannerAssetPath": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "websiteUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mock": {
+          "const": true
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "datasetId",
+        "revision",
+        "id",
+        "name",
+        "description",
+        "organizerName",
+        "venueName",
+        "venueAddress",
+        "startDate",
+        "endDate",
+        "timeZoneId",
+        "bannerAssetPath",
+        "websiteUrl",
+        "mock"
+      ],
+      "additionalProperties": false
+    },
+    "floor-plan": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "datasetId": {
+          "type": "string",
+          "pattern": "^evt_[0-9]{4,}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^flr_[0-9]{4,}$"
+        },
+        "coordinateSystem": {
+          "$ref": "#/$defs/coordinateSystem"
+        },
+        "boundary": {
+          "$ref": "#/$defs/polygon"
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/zone"
+          },
+          "minItems": 1
+        },
+        "zoneRegions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/region"
+          },
+          "minItems": 1
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          },
+          "minItems": 150,
+          "maxItems": 250
+        },
+        "walkways": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/walkway"
+          },
+          "minItems": 1
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/obstacle"
+          },
+          "minItems": 0
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wall"
+          },
+          "minItems": 0
+        },
+        "walkableArea": {
+          "$ref": "#/$defs/polygon"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "datasetId",
+        "revision",
+        "id",
+        "coordinateSystem",
+        "boundary",
+        "zones",
+        "zoneRegions",
+        "places",
+        "walkways",
+        "obstacles",
+        "walls",
+        "walkableArea"
+      ],
+      "additionalProperties": false
+    },
+    "place-details": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "datasetId": {
+          "type": "string",
+          "pattern": "^evt_[0-9]{4,}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/details"
+          },
+          "minItems": 150
+        },
+        "exhibitors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exhibitor"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "datasetId",
+        "revision",
+        "details",
+        "exhibitors"
+      ],
+      "additionalProperties": false
+    },
+    "navigation-graph": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "datasetId": {
+          "type": "string",
+          "pattern": "^evt_[0-9]{4,}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "floorId": {
+          "type": "string",
+          "pattern": "^flr_[0-9]{4,}$"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "minItems": 1
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "minItems": 1
+        },
+        "accessPoints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/access"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "datasetId",
+        "revision",
+        "floorId",
+        "nodes",
+        "edges",
+        "accessPoints"
+      ],
+      "additionalProperties": false
+    },
+    "dataset-manifest": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "datasetId": {
+          "type": "string",
+          "pattern": "^evt_[0-9]{4,}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DESIGN_FIXTURE",
+            "RUNTIME_MOCK"
+          ]
+        },
+        "baselineSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourcePdfSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "places": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "zones": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "zoneRegions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "walkways": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "nodes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "edges": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "accessPoints": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "places",
+            "zones",
+            "zoneRegions",
+            "walkways",
+            "nodes",
+            "edges",
+            "accessPoints"
+          ],
+          "additionalProperties": false
+        },
+        "fileSha256": {
+          "type": "object",
+          "properties": {
+            "event.json": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "floor-plan.json": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "place-details.json": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "navigation-graph.json": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "event.json",
+            "floor-plan.json",
+            "place-details.json",
+            "navigation-graph.json"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "datasetId",
+        "revision",
+        "status",
+        "baselineSha256",
+        "sourcePdfSha256",
+        "counts",
+        "fileSha256"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

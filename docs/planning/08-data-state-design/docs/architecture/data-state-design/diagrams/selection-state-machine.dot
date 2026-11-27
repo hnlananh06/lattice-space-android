@@ -1,0 +1,4 @@
+digraph G {
+graph [bgcolor="#FAF9F6", pad=0.25, nodesep=0.32, ranksep=0.48, fontname="DejaVu Sans", fontsize=18, labelloc=t, fontcolor="#14213D", dpi=160]; node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#94A3B8", fontname="DejaVu Sans", fontcolor="#14213D", fontsize=10, margin="0.16,0.10"]; edge [color="#64748B", fontname="DejaVu Sans", fontsize=9, fontcolor="#334155", arrowsize=.65];
+label="SELECTION  |  Explicit add, independent focus"; rankdir=LR; n [label="NOT SELECTED",fillcolor="#FFFFFF"]; s [label="SELECTED\nordered unique ID",fillcolor="#DFE8F5"]; n -> s [label="Add / eligible + matches"]; s -> n [label="Remove / Clear / register / unavailable"]; s -> s [label="filter or mode change\nkeep ID"]; n -> n [label="tap / locate / focus only"];
+}

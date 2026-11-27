@@ -1,0 +1,187 @@
+{
+  "scope": "Python design fixture and reference rules only; no Java/Android runtime test",
+  "checks": [
+    {
+      "name": "Schema event",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Schema floor-plan",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Schema place-details",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Schema navigation-graph",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Schema dataset-manifest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Baseline SHA-256 matches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Manifest payload hashes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Shared dataset/version/revision",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Counts and type distribution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Unique global IDs and codes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Exact place conversion preserves source fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Exact zone and region conversion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Exact other spatial conversion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Exact graph conversion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Type/subtype and zone code",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Business join exactly one per place",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Registration capability/config consistency",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Capacity invariants and reason",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Fixture covers open, full, closed, one slot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Access reverse references",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Geometry validity and anchors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Preserve non-overlap of footprints",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Preserve zone containment",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Edge endpoint, positive length, walkable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Connector endpoints, length, zero marker exception",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Graph connected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reject unknown field",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reject bad date",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reject bad subtype",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reject facility registrable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reject negative edge weight",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reject missing required detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reference rule: register once, duplicate no change",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reference rule: cancel once, re-register",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reference rule: closed/full/facility reject registration; cancel closed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Reference rule: normalization",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 36,
+  "total": 36
+}

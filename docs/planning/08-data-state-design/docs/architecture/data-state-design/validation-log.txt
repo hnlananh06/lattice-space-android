@@ -1,0 +1,37 @@
+PASS Schema event
+PASS Schema floor-plan
+PASS Schema place-details
+PASS Schema navigation-graph
+PASS Schema dataset-manifest
+PASS Baseline SHA-256 matches
+PASS Manifest payload hashes
+PASS Shared dataset/version/revision
+PASS Counts and type distribution
+PASS Unique global IDs and codes
+PASS Exact place conversion preserves source fields
+PASS Exact zone and region conversion
+PASS Exact other spatial conversion
+PASS Exact graph conversion
+PASS Type/subtype and zone code
+PASS Business join exactly one per place
+PASS Registration capability/config consistency
+PASS Capacity invariants and reason
+PASS Fixture covers open, full, closed, one slot
+PASS Access reverse references
+PASS Geometry validity and anchors
+PASS Preserve non-overlap of footprints
+PASS Preserve zone containment
+PASS Edge endpoint, positive length, walkable
+PASS Connector endpoints, length, zero marker exception
+PASS Graph connected
+PASS Reject unknown field
+PASS Reject bad date
+PASS Reject bad subtype
+PASS Reject facility registrable
+PASS Reject negative edge weight
+PASS Reject missing required detail
+PASS Reference rule: register once, duplicate no change
+PASS Reference rule: cancel once, re-register
+PASS Reference rule: closed/full/facility reject registration; cancel closed
+PASS Reference rule: normalization
+36/36 passed
