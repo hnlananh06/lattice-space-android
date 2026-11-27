@@ -1,0 +1,24 @@
+# Gradle and Android build output
+.gradle/
+**/build/
+local.properties
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+
+# IDE and machine-specific files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets and signing keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+
+# Keep Gradle Wrapper files in Git when the project is initialized.
