@@ -1,0 +1,26 @@
+initial count 226 Counter({'BOOTH': 196, 'MEETING': 12, 'FACILITY': 9, 'CONFERENCE': 5, 'DEMONSTRATION': 4}) Counter({'B': 65, 'A': 51, 'C': 46, 'D': 34, 'M': 12, 'S': 9, 'H': 5, 'L': 4})
+PASS Place count 220-240 226
+PASS Unique internal IDs 
+PASS Unique place codes 
+PASS Finite valid positive area footprints 
+PASS All places in boundary and outside restricted area 
+PASS No place overlap []
+PASS Zone containment 
+PASS No zone region interior overlap 
+PASS Zone regions valid, inside boundary and outside restricted area 
+PASS Eight explicit zones with valid region references 
+PASS Label and focus anchors valid 
+PASS Walkable area valid 
+PASS Walkable area excludes occupied and restricted (0.0, 0.0)
+PASS Edge endpoint and weight integrity 
+PASS Undirected positive edges 
+PASS Edge geometries unique 
+PASS Edges in walkable area with 0.3m footprint clearance []
+PASS Access connectors valid with own door exception []
+PASS All graph nodes connected 222/222
+PASS All navigable places reachable 226/226
+PASS Facility registration disabled 
+PASS DP matches exhaustive access-point combinations 327.86m
+PASS Sample route geometry continuous and matches distance 327.86m
+PASS Dijkstra agrees with Bellman-Ford for every node from sample origin 
+PASS_AUTOMATED_BASELINE

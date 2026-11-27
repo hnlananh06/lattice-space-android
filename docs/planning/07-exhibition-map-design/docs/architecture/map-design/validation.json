@@ -1,0 +1,162 @@
+{
+  "status": "PASS_AUTOMATED_BASELINE",
+  "shapely": "2.1.2",
+  "tests": [
+    {
+      "name": "Place count 220-240",
+      "pass": true,
+      "detail": "226"
+    },
+    {
+      "name": "Unique internal IDs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Unique place codes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Finite valid positive area footprints",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "All places in boundary and outside restricted area",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No place overlap",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Zone containment",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No zone region interior overlap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Zone regions valid, inside boundary and outside restricted area",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Eight explicit zones with valid region references",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Label and focus anchors valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Walkable area valid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Walkable area excludes occupied and restricted",
+      "pass": true,
+      "detail": "(0.0, 0.0)"
+    },
+    {
+      "name": "Edge endpoint and weight integrity",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Undirected positive edges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Edge geometries unique",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Edges in walkable area with 0.3m footprint clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Access connectors valid with own door exception",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "All graph nodes connected",
+      "pass": true,
+      "detail": "222/222"
+    },
+    {
+      "name": "All navigable places reachable",
+      "pass": true,
+      "detail": "226/226"
+    },
+    {
+      "name": "Facility registration disabled",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DP matches exhaustive access-point combinations",
+      "pass": true,
+      "detail": "327.86m"
+    },
+    {
+      "name": "Sample route geometry continuous and matches distance",
+      "pass": true,
+      "detail": "327.86m"
+    },
+    {
+      "name": "Dijkstra agrees with Bellman-Ford for every node from sample origin",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "counts": {
+    "FACILITY": 9,
+    "BOOTH": 196,
+    "CONFERENCE": 5,
+    "MEETING": 12,
+    "DEMONSTRATION": 4
+  },
+  "zones": {
+    "S": 9,
+    "A": 51,
+    "B": 65,
+    "H": 5,
+    "M": 12,
+    "C": 46,
+    "D": 34,
+    "L": 4
+  },
+  "nodes": 222,
+  "edges": 253,
+  "accessPoints": 230,
+  "worldSize": [
+    163.5,
+    102.15
+  ],
+  "walkableArea": 5674.897999999975,
+  "footprintArea": 8023.086500000003,
+  "sampleDistance": 327.85999999999996,
+  "warnings": [
+    "Source layout manually traced and adapted; no survey calibration or automatic exact overlay comparison.",
+    "Module widths and aisle widths are indicative; cropped corridor geometry may narrow locally.",
+    "No real accessibility/fire-safety certification.",
+    "No Android runtime tests.",
+    "Source reuse rights not verified; internal design baseline.",
+    "Booth classes describe this adaptive baseline; 27 m2 is an area-based classification, not a fixed module dimension. ID guard detects baseline drift, but migration/tombstones are not implemented.",
+    "Boundary walls and real door widths are not modeled separately; perimeter entry/exit markers are simulated."
+  ]
+}
