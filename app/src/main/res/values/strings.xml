@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lattice Space</string>
+    <string name="brand_tagline">Bản đồ không gian triển lãm</string>
+    <string name="explore_title">Khám phá</string>
+    <string name="map_loading">Đang tải sơ đồ triển lãm…</string>
+    <string name="map_load_error">Không thể tải dữ liệu triển lãm. Vui lòng thử lại.</string>
+    <string name="map_retry">Thử lại</string>
+    <string name="map_description">Sơ đồ không gian triển lãm</string>
+</resources>

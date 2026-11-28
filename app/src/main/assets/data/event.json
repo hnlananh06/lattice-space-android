@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "evt_0001",
+  "revision": "1.0.1",
+  "id": "evt_0001",
+  "name": "Lattice Space — Triển lãm kết nối giả lập 2026",
+  "description": "Sự kiện và mọi đơn vị trưng bày đều là dữ liệu mô phỏng phục vụ đồ án; không đại diện tổ chức hoặc sự kiện có thật.",
+  "organizerName": "Nhóm tổ chức giả lập Lattice Space",
+  "venueName": "Không gian triển lãm mô phỏng Lattice Space",
+  "venueAddress": "Địa điểm giả lập trong đồ án, không phải địa chỉ thực tế",
+  "startDate": "2026-12-01",
+  "endDate": "2026-12-03",
+  "timeZoneId": "Asia/Ho_Chi_Minh",
+  "bannerAssetPath": null,
+  "websiteUrl": null,
+  "mock": true
+}

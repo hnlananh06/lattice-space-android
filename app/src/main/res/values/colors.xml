@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#14213D</color>
+    <color name="brand_secondary">#334155</color>
+    <color name="brand_accent">#C9A227</color>
+    <color name="brand_neutral">#E8E2D6</color>
+    <color name="brand_background">#FAF9F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="map_available">#E3F1E9</color>
+    <color name="on_map_available">#246044</color>
+    <color name="map_selected">#DFE8F5</color>
+    <color name="map_registered">#F8EDCB</color>
+    <color name="on_map_registered">#795B10</color>
+    <color name="map_unavailable">#E5E7EB</color>
+    <color name="on_map_unavailable">#475569</color>
+    <color name="map_facility">#E8E2D6</color>
+    <color name="status_favorite">#FCE7ED</color>
+    <color name="on_status_favorite">#9D174D</color>
+    <color name="status_cancelled">#FBE8E5</color>
+    <color name="on_status_cancelled">#991B1B</color>
+</resources>
