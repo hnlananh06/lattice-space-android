@@ -1,0 +1,12 @@
+package com.latticespace.app.domain.service;
+import java.util.*;
+import java.util.function.Predicate;
+import java.text.Normalizer;
+import com.latticespace.app.domain.model.event.EventData;
+import com.latticespace.app.domain.model.spatial.Place;
+/** Pure search/ranking; caller supplies immutable filter predicates without application dependencies. */
+public final class DiscoveryEngine {
+ public static String normalize(String text){String n=Normalizer.normalize(text.toLowerCase(Locale.ROOT).replace('đ','d'),Normalizer.Form.NFD);StringBuilder b=new StringBuilder();boolean space=false;for(int i=0;i<n.length();){int cp=n.codePointAt(i);i+=Character.charCount(cp);int type=Character.getType(cp);if(type==Character.NON_SPACING_MARK||type==Character.COMBINING_SPACING_MARK||type==Character.ENCLOSING_MARK)continue;if(Character.isWhitespace(cp)||Character.isSpaceChar(cp)||cp==0x85||cp==0xfeff){if(b.length()>0)space=true;}else{if(space)b.append(' ');b.appendCodePoint(cp);space=false;}}return b.toString();}
+ private int rank(Place p,String q){if(q.isEmpty())return 0;String c=normalize(p.getCode()),d=normalize(p.getDisplayName()),s=normalize(p.getShortName());if(c.equals(q))return 0;if(c.startsWith(q))return 1;if(d.equals(q))return 2;if(d.startsWith(q))return 3;if(d.contains(q)||s.contains(q))return 4;if(c.contains(q))return 5;return Integer.MAX_VALUE;}
+ public List<String> find(EventData data,String query,Predicate<Place> filter){String q=normalize(query);List<Place> found=new ArrayList<>();for(Place p:data.getFloorPlan().getPlacesById().values())if((q.isEmpty()||p.getCapabilities().isSearchable())&&rank(p,q)!=Integer.MAX_VALUE&&filter.test(p))found.add(p);found.sort(Comparator.comparingInt((Place p)->rank(p,q)).thenComparing(Place::getCode).thenComparing(Place::getId));List<String> ids=new ArrayList<>();for(Place p:found)ids.add(p.getId());return Collections.unmodifiableList(ids);}
+}
