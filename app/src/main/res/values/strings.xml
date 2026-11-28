@@ -2,6 +2,9 @@
 <resources>
     <string name="app_name">Lattice Space</string>
     <string name="brand_tagline">Bản đồ không gian triển lãm</string>
-    <string name="bootstrap_notice">Màn hình khởi tạo. Các chức năng triển lãm chưa được triển khai.</string>
     <string name="explore_title">Khám phá</string>
+    <string name="map_loading">Đang tải sơ đồ triển lãm…</string>
+    <string name="map_load_error">Không thể tải dữ liệu triển lãm. Vui lòng thử lại.</string>
+    <string name="map_retry">Thử lại</string>
+    <string name="map_description">Sơ đồ không gian triển lãm</string>
 </resources>

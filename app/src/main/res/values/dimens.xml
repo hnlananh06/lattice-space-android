@@ -26,6 +26,5 @@
     <dimen name="text_body_medium">14sp</dimen>
     <dimen name="text_label">14sp</dimen>
     <dimen name="text_caption">12sp</dimen>
-    <dimen name="bootstrap_logo_size">108dp</dimen>
     <dimen name="minimum_touch_target">48dp</dimen>
 </resources>
