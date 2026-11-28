@@ -1,6 +1,6 @@
 # T08 design fixture tooling
 
-Python 3.10+; Graphviz `dot` for diagrams. Run in repository root after placing T07 baseline at its original path.
+Python 3.10+; Graphviz `dot` for diagrams. Run in repository root with T07 baseline at `docs/architecture/map-design/spatial-candidate.json`.
 
 ```bash
 python -m pip install -r tools/data-design/requirements.txt

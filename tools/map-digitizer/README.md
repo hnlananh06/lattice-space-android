@@ -5,8 +5,8 @@ Công cụ tái tạo baseline hình học T07, không phải công cụ trích 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python build_map.py
+pip install -r tools/map-digitizer/requirements.txt
+python tools/map-digitizer/build_map.py
 ```
 
 Kết quả ghi vào `docs/architecture/map-design/` tính từ gốc repo. Script sử dụng macro đã đánh dấu thủ công trên PDF, không cần PDF để tái tạo baseline; nếu có PDF tại đường dẫn biến môi trường `LATTICE_SOURCE_PDF`, đối chiếu SHA-256 với nguồn. Không đưa PDF nguồn lên GitHub khi chưa xác minh quyền. Bản đồ dẫn xuất cũng cần xem xét quyền công bố.

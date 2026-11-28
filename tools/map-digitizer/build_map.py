@@ -177,6 +177,43 @@ def coords(obj):
 
 def geo(g):
     m=mapping(g);return {'type':m['type'],'coordinates':coords(m['coordinates'])}
+def canonical_ring(ring):
+    """Comparison only: ignore cyclic start, retain every directed vertex."""
+    if not isinstance(ring, list) or len(ring) < 4 or ring[0] != ring[-1]:
+        raise ValueError('Expected a closed polygon ring')
+    vertices = tuple(tuple(point) for point in ring[:-1])
+    if any(len(point) != 2 for point in vertices):
+        raise ValueError('Expected 2D vertices')
+    # Do not reverse, sort individual vertices, simplify, snap, or round.
+    return min(vertices[i:] + vertices[:i] for i in range(len(vertices)))
+
+
+def manifest_comparison_value(manifest):
+    """Normalize only region Polygon ring starts, without mutating inputs.
+
+    Outer/hole positions, winding, coordinates, vertex/hole counts and all
+    non-geometry metadata/IDs/references remain strict. A cyclic rotation
+    represents exactly the same directed boundary, preserving topology.
+    """
+    result = dict(manifest)
+    result['regions'] = {}
+    for region_id, (zone_id, geometry) in manifest['regions'].items():
+        if geometry['type'] == 'Polygon':
+            if not geometry['coordinates']:
+                raise ValueError('Polygon must have an outer ring')
+            geometry = {**geometry, 'coordinates': [
+                canonical_ring(ring) for ring in geometry['coordinates']]}
+        result['regions'][region_id] = [zone_id, geometry]
+    return result
+
+
+def manifests_equal(expected, candidate):
+    try:
+        return manifest_comparison_value(expected) == manifest_comparison_value(candidate)
+    except (KeyError, TypeError, ValueError, IndexError):
+        return False
+
+
 for item,g,b in places:
     item['labelAnchor']=coords(item['labelAnchor']);item['focusAnchor']=coords(item['focusAnchor'])
 # Export draft spatial design, not final Android business schema.
@@ -189,7 +226,7 @@ manifest_path=ROOT/'id-manifest-snapshot.json'
 manifest={'status':'BASELINE_ONLY','places':{p['code']:p['id'] for p,g,b in places},'nodes':{f'{n["x"]:.2f},{n["y"]:.2f}':n['id'] for n in nodes},'edges':{e['id']:[e['fromNodeId'],e['toNodeId'],e['geometry']] for e in edges},'accessPoints':{a['id']:[a['placeId'],a['point'],a['accessNodeId']] for a in access},'regions':{r['id']:[r['zoneId'],r['geometry']] for r in obj['zoneRegions']}}
 manifest=json.loads(json.dumps(manifest))
 if manifest_path.exists():
-    assert json.loads(manifest_path.read_text())==manifest, 'Baseline ID drift; explicit migration required'
+    assert manifests_equal(json.loads(manifest_path.read_text()), manifest), 'Baseline ID drift; explicit migration required'
 manifest_path.write_text(json.dumps(manifest,indent=2))
 palette=dict(zip('ABCDHMLS',['#DCE9EF','#E4E8D9','#E7E0F2','#F2E5D4','#F2E0D4','#E3DEF0','#DCEFF2','#E8E2D6']))
 for z in obj['zones']: z['overviewColor']=palette[z['code']]
