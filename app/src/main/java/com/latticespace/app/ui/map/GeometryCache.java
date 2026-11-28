@@ -31,8 +31,9 @@ public final class GeometryCache {
         public void draw(Canvas canvas,Paint paint){if(rect!=null)canvas.drawRect(rect,paint);else if(!(geometry instanceof Point))canvas.drawPath(path,paint);}
         public void prepareScreen(MapTransform t,Rect clip){
             if(screenTransform==t)return;screenTransform=t;
-            screenBounds.set((float)t.screenX(bounds.getMinX()),(float)t.screenY(bounds.getMinY()),(float)t.screenX(bounds.getMaxX()),(float)t.screenY(bounds.getMaxY()));
-            if(geometry instanceof Polygon){values[0]=(float)t.getScale();values[1]=0;values[2]=(float)t.getOffsetX();values[3]=0;values[4]=(float)t.getScale();values[5]=(float)t.getOffsetY();values[6]=0;values[7]=0;values[8]=1;matrix.setValues(values);path.transform(matrix,screenPath);queryRegion.set(clip);screenRegion.setPath(screenPath,queryRegion);}
+            float ax=(float)t.screenX(bounds.getMinX(),bounds.getMinY()),ay=(float)t.screenY(bounds.getMinX(),bounds.getMinY()),bx=(float)t.screenX(bounds.getMaxX(),bounds.getMaxY()),by=(float)t.screenY(bounds.getMaxX(),bounds.getMaxY());
+            screenBounds.set(Math.min(ax,bx),Math.min(ay,by),Math.max(ax,bx),Math.max(ay,by));
+            if(geometry instanceof Polygon){values[0]=t.getRotation()==90?0:(float)t.getScale();values[1]=t.getRotation()==90?-(float)t.getScale():0;values[2]=(float)t.getOffsetX();values[3]=t.getRotation()==90?(float)t.getScale():0;values[4]=t.getRotation()==90?0:(float)t.getScale();values[5]=(float)t.getOffsetY();values[6]=0;values[7]=0;values[8]=1;matrix.setValues(values);path.transform(matrix,screenPath);queryRegion.set(clip);screenRegion.setPath(screenPath,queryRegion);}
         }
         /** Label containment only, not a gesture or Place hit-test engine. */
         public boolean containsScreenRect(double l,double top,double r,double b){
@@ -50,8 +51,8 @@ public final class GeometryCache {
         Path footprint(){Path result=new Path();if(rect!=null)result.addRect(rect,Path.Direction.CW);else if(geometry instanceof Polygon)result.set(path);return result;}
         boolean visible(double l,double t,double r,double b,double margin){return bounds.getMaxX()+margin>=l&&bounds.getMinX()-margin<=r&&bounds.getMaxY()+margin>=t&&bounds.getMinY()-margin<=b;}
     }
-    static final class PlaceEntry {final Place place;final Shape shape;Path directionalIcon;PlaceEntry(Place p){place=p;shape=new Shape(p.getGeometry());}}
-    static final class ZoneEntry {final Zone zone;final Shape shape;final double area;final int color,borderColor;final Path fillPath=new Path();ZoneEntry(Zone z,ZoneRegion r){zone=z;color=RenderPolicy.hex(z.getOverviewColor());float[] hsv=new float[3];Color.colorToHSV(color,hsv);hsv[1]=Math.max(0.18f,hsv[1]*1.7f);hsv[2]*=0.66f;borderColor=Color.HSVToColor(hsv);shape=new Shape(r.getGeometry());area=r.getGeometry().area();}}
+    static final class PlaceEntry {final Place place;final Shape shape;int zoneColor;Path directionalIcon;PlaceEntry(Place p){place=p;shape=new Shape(p.getGeometry());}}
+    static final class ZoneEntry {final Zone zone;final Shape shape;final double area;final int color,borderColor;final Path fillPath=new Path();ZoneEntry(Zone z,ZoneRegion r){zone=z;color=RenderPolicy.hex(z.getOverviewColor());float[] hsv=new float[3];Color.colorToHSV(color,hsv);hsv[1]=Math.max(0.36f,hsv[1]*2.6f);hsv[2]*=0.53f;borderColor=Color.HSVToColor(hsv);shape=new Shape(r.getGeometry());area=r.getGeometry().area();}}
     static final class WallEntry {final Shape shape;final double thickness;WallEntry(Wall w){shape=new Shape(w.getCenterline());thickness=w.getThickness();}}
     PlaceEntry[] places=new PlaceEntry[0];
     ZoneEntry[] regions=new ZoneEntry[0],labelZones=new ZoneEntry[0];
@@ -63,7 +64,7 @@ public final class GeometryCache {
     public boolean ensure(EventData data){
         String next=data.getMetadata().getDatasetId()+":"+data.getMetadata().getRevision()+":"+data.getMetadata().getFileSha256().get("floor-plan.json")+":"+data.getMetadata().getFileSha256().get("navigation-graph.json");if(next.equals(key))return false;
         FloorPlan f=data.getFloorPlan();boundary=new Shape(f.getBoundary());walkable=new Shape(f.getWalkableArea());
-        places=new PlaceEntry[f.getPlacesById().size()];int i=0;for(Place p:f.getPlacesById().values()){PlaceEntry entry=new PlaceEntry(p);entry.directionalIcon=directionalIcon(data,p);places[i++]=entry;}
+        places=new PlaceEntry[f.getPlacesById().size()];int i=0;for(Place p:f.getPlacesById().values()){PlaceEntry entry=new PlaceEntry(p);entry.zoneColor=RenderPolicy.hex(f.getZonesById().get(p.getZoneId()).getOverviewColor());entry.directionalIcon=directionalIcon(data,p);places[i++]=entry;}
         regions=new ZoneEntry[f.getRegions().size()];Map<String,ZoneEntry> largest=new LinkedHashMap<>();i=0;for(ZoneRegion r:f.getRegions()){ZoneEntry entry=new ZoneEntry(f.getZonesById().get(r.getZoneId()),r);regions[i++]=entry;ZoneEntry old=largest.get(r.getZoneId());if(old==null||old.area<entry.area)largest.put(r.getZoneId(),entry);}labelZones=largest.values().toArray(new ZoneEntry[0]);
         walkways=new Shape[f.getWalkways().size()];i=0;for(Walkway w:f.getWalkways())walkways[i++]=new Shape(w.getGeometry());
         obstacles=new Shape[f.getObstacles().size()];i=0;for(Obstacle o:f.getObstacles())obstacles[i++]=new Shape(o.getGeometry());

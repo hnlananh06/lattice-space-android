@@ -15,6 +15,9 @@ public final class SpatialMapView extends View {
     private EventUiState state;
     private Object dataset;
     private long drawCount;
+    private java.util.function.LongConsumer commandConsumed;
+    private long executedCommand;
+    public void setOnViewportCommandConsumed(java.util.function.LongConsumer listener){commandConsumed=listener;}
 
     public SpatialMapView(Context context){this(context,null);}
     public SpatialMapView(Context context,@Nullable AttributeSet attrs){super(context,attrs);setWillNotDraw(false);}
@@ -33,13 +36,17 @@ public final class SpatialMapView extends View {
         if(viewport==null||state==null)return;
         viewport.synchronize(state.getViewport(),state.getViewportCommand());
         float paddingPx=getResources().getDimension(com.latticespace.app.R.dimen.spacing_md);
-        if(!viewport.resize(new BoundingBox(0,0,getWidth(),getHeight()),paddingPx))return;
+        if(!viewport.resize(new BoundingBox(0,0,getWidth(),getHeight()),paddingPx,getHeight()>getWidth()?90:0))return;
         if(renderer.prepare(state,viewport.getTransform(),getWidth(),getHeight()))invalidate();
+        com.latticespace.app.application.state.ViewportCommand command=state.getViewportCommand();
+        if(command!=null&&command.getKind()==com.latticespace.app.application.state.ViewportCommand.Kind.FIT_INITIAL&&command.getId()!=executedCommand&&commandConsumed!=null){
+            long id=command.getId();post(()->{if(state!=null&&state.getViewportCommand()!=null&&state.getViewportCommand().getId()==id&&viewport!=null&&viewport.isReady()&&commandConsumed!=null&&executedCommand!=id){executedCommand=id;commandConsumed.accept(id);}});
+        }
     }
     @Override protected void onSizeChanged(int w,int h,int oldw,int oldh){super.onSizeChanged(w,h,oldw,oldh);prepare();}
     @Override protected void onDraw(Canvas canvas){super.onDraw(canvas);drawCount++;if(renderer!=null&&viewport!=null&&viewport.isReady())renderer.draw(canvas);else canvas.drawColor(0xfffaf9f6);}
     /** Clear view-owned graphics references with the Fragment view lifecycle. */
-    public void release(){renderer=null;viewport=null;state=null;dataset=null;}
+    public void release(){commandConsumed=null;renderer=null;viewport=null;state=null;dataset=null;}
     @Nullable public MapTransform getTransformSnapshot(){return viewport!=null&&viewport.isReady()?viewport.getTransform():null;}
     public long getDrawCount(){return drawCount;}
     public int getCachedPlaceCount(){return renderer==null?0:renderer.getCachedPlaceCount();}

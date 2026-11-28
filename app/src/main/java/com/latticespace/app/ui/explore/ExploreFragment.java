@@ -22,6 +22,7 @@ public final class ExploreFragment extends Fragment {
         super.onViewCreated(view,savedInstanceState);
         EventViewModel model=new ViewModelProvider(requireActivity()).get(EventViewModel.class);
         binding.retryLoad.setOnClickListener(v->model.dispatch(new Retry()));
+        binding.spatialMap.setOnViewportCommandConsumed(id->model.dispatch(new com.latticespace.app.application.action.UiAction.ConsumeViewportCommand(id)));
         model.getState().observe(getViewLifecycleOwner(),this::render);
     }
     private void render(EventUiState state){

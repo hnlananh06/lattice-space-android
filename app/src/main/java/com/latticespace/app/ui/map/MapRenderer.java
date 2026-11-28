@@ -72,7 +72,7 @@ public final class MapRenderer {
         if(same){lastState=state;return false;}
         boolean viewportChanged=transform!=next||this.width!=width||this.height!=height;
         transform=next;this.width=width;this.height=height;clip.set(0,0,width,height);
-        double scale=next.getScale();left=next.worldX(0);top=next.worldY(0);right=next.worldX(width);bottom=next.worldY(height);worldMargin=24*density/scale;
+        double scale=next.getScale();com.latticespace.app.domain.model.geometry.BoundingBox visible=next.visibleWorldBounds(new com.latticespace.app.domain.model.geometry.BoundingBox(0,0,width,height));left=visible.getMinX();top=visible.getMinY();right=visible.getMaxX();bottom=visible.getMaxY();worldMargin=24*density/scale;
         if(viewportChanged||dataChanged){geometry.prepareScreen(next,clip);worldDash=new DashPathEffect(new float[]{(float)(4*density/scale),(float)(3*density/scale)},0);}
         lod=lastState==null||dataChanged||reset?RenderPolicy.initialLod(state.getViewport().getRelativeZoom()):RenderPolicy.nextLod(lod,state.getViewport().getRelativeZoom());
         if(reset)lastResetCommand=command;
@@ -87,7 +87,7 @@ public final class MapRenderer {
         List<LabelLayout.Icon> icons=new ArrayList<>();
         for(int i=0;i<geometry.places.length;i++){
             GeometryCache.PlaceEntry e=geometry.places[i];if(e.place.getType()!=PlaceType.FACILITY||!e.shape.visible(left,top,right,bottom,worldMargin))continue;
-            RenderPolicy.Style style=styles[i];double x=transform.screenX(e.place.getLabelAnchor().getX()),y=transform.screenY(e.place.getLabelAnchor().getY());
+            RenderPolicy.Style style=styles[i];double x=transform.screenX(e.place.getLabelAnchor().getX(),e.place.getLabelAnchor().getY()),y=transform.screenY(e.place.getLabelAnchor().getX(),e.place.getLabelAnchor().getY());
             int priority=RenderPolicy.priority(style.focus,routeIds.contains(e.place.getId()),style.selectedOverlay,style.visual,true);
             icons.add(new LabelLayout.Icon(e.place.getId(),priority,new LabelLayout.Box(x-8*density,y-(style.selectedOverlay?13:8)*density,x+(style.selectedOverlay?13:8)*density,y+8*density)));
         }
@@ -99,7 +99,7 @@ public final class MapRenderer {
         List<LabelLayout.Box> reserved=new ArrayList<>();
         for(int i=0;i<geometry.places.length;i++){
             GeometryCache.PlaceEntry e=geometry.places[i];if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;
-            RenderPolicy.Style style=styles[i];double x=transform.screenX(e.place.getLabelAnchor().getX()),y=transform.screenY(e.place.getLabelAnchor().getY());boolean facility=e.place.getType()==PlaceType.FACILITY;
+            RenderPolicy.Style style=styles[i];double x=transform.screenX(e.place.getLabelAnchor().getX(),e.place.getLabelAnchor().getY()),y=transform.screenY(e.place.getLabelAnchor().getX(),e.place.getLabelAnchor().getY());boolean facility=e.place.getType()==PlaceType.FACILITY;
             boolean enough=facility||e.shape.screenBounds.width()>=12*density&&e.shape.screenBounds.height()>=12*density;
             if(facility&&visibleFacilityIcons.contains(e.place.getId()))reserved.add(new LabelLayout.Box(x-8*density,y-8*density,x+8*density,y+8*density));
             if(enough&&(!facility||visibleFacilityIcons.contains(e.place.getId()))&&(style.selectedOverlay||style.visual==MapVisualState.REGISTERED||style.visual==MapVisualState.UNAVAILABLE)){double ix=facility?x+8*density:x,iy=facility?y-8*density:y;reserved.add(new LabelLayout.Box(ix-6*density,iy-6*density,ix+6*density,iy+6*density));}
@@ -109,7 +109,7 @@ public final class MapRenderer {
             GeometryCache.PlaceEntry e=geometry.places[i];Place p=e.place;RenderPolicy.Style style=styles[i];boolean facility=p.getType()==PlaceType.FACILITY,hall=p.getType()==PlaceType.CONFERENCE;
             int priority=RenderPolicy.priority(style.focus,routeIds.contains(p.getId()),style.selectedOverlay,style.visual,facility||hall);
             if(lod==0&&!facility&&!hall&&priority>=5)continue;
-            double x=transform.screenX(p.getLabelAnchor().getX()),y=transform.screenY(p.getLabelAnchor().getY());
+            double x=transform.screenX(p.getLabelAnchor().getX(),p.getLabelAnchor().getY()),y=transform.screenY(p.getLabelAnchor().getX(),p.getLabelAnchor().getY());
             if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;
             boolean marker=p.getGeometry() instanceof Point;
             int role=facility?RenderPolicy.FACILITY:hall&&lod!=1?RenderPolicy.HALL:lod>=2?RenderPolicy.NAME:RenderPolicy.CODE;
@@ -117,46 +117,53 @@ public final class MapRenderer {
             if(facility){if(!visibleFacilityIcons.contains(p.getId())&&lod==0)continue;options=new String[]{p.getShortName(),p.getCode()};}
             boolean iconAtAnchor=facility||(style.selectedOverlay||style.visual==MapVisualState.REGISTERED||style.visual==MapVisualState.UNAVAILABLE)&&e.shape.screenBounds.width()>=12*density&&e.shape.screenBounds.height()>=12*density;
             if(marker||iconAtAnchor)y-=16*density+lineHeights[role]/2;
-            LabelLayout.Fits fits=marker?geometry::freeScreenRect:e.shape::containsScreenRect;
+            LabelLayout.Fits fits=e.shape::containsScreenRect;
+            if(marker){
+                // Visible glyph bounds can fit a clean aisle even when font leading cannot.
+                Rect ink=new Rect();text[role].getTextBounds(options[0],0,options[0].length(),ink);LabelLayout.Size measured=measure(options[0],role);
+                double topInset=-measured.height/2-metrics[role].ascent+ink.top-density,bottomInset=-measured.height/2-metrics[role].ascent+ink.bottom+density;
+                fits=(l,t,r,b)->geometry.freeScreenRect(l+padding,(t+b)/2+topInset,r-padding,(t+b)/2+bottomInset);
+            }
             int[] roles=new int[options.length];for(int option=0;option<options.length;option++)roles[option]=options[option].equals(p.getCode())?RenderPolicy.CODE:role;
             if(marker){
                 // Try outside the marker in all directions, rejecting nearby Place geometry.
-                LabelLayout.Size size=measure(options[0],role);double ax=transform.screenX(p.getLabelAnchor().getX()),ay=transform.screenY(p.getLabelAnchor().getY());
+                LabelLayout.Size size=measure(options[0],role);double ax=transform.screenX(p.getLabelAnchor().getX(),p.getLabelAnchor().getY()),ay=transform.screenY(p.getLabelAnchor().getX(),p.getLabelAnchor().getY());
                 double dx=8*density+gap+padding+size.width/2,dy=8*density+gap+padding+size.height/2;
                 double[][] anchors={{ax,ay-dy},{ax,ay+dy},{ax-dx,ay},{ax+dx,ay}};
                 for(double[] a:anchors)candidates.add(new LabelLayout.Candidate(p.getId(),priority,a[0],a[1],role,options,roles,fits));
             }else candidates.add(new LabelLayout.Candidate(p.getId(),priority,x,y,role,options,roles,fits));
         }
         for(GeometryCache.ZoneEntry z:geometry.labelZones){
-            String code=z.zone.getCode();LabelLayout.Size size=measure(code,RenderPolicy.ZONE);Rect ink=zoneGlyphs.get(code);
+            for(String code:lod==0&&"ABCD".contains(z.zone.getCode())?new String[]{"KHU "+z.zone.getCode(),z.zone.getCode()}:new String[]{z.zone.getCode()}){LabelLayout.Size size=measure(code,RenderPolicy.ZONE);Rect ink=zoneGlyphs.get(code);
             double halfW=size.width/2+padding,halfH=size.height/2+padding;
             double inkLeft=-size.width/2+ink.left-density/2,inkRight=-size.width/2+ink.right+density/2;
             double inkTop=-size.height/2-density/2,inkBottom=size.height/2+density/2,reach=lineHeights[RenderPolicy.ZONE]+gap;
-            LabelLayout.Fits fits=(l,t,r,bb)->{double x=(l+r)/2,y=(t+bb)/2;return geometry.freeScreenRect(x+inkLeft,y+inkTop,x+inkRight,y+inkBottom)&&geometry.zoneLabelFits(z,x+inkLeft,y+inkTop,x+inkRight,y+inkBottom,reach);};
+            LabelLayout.Fits fits=(l,t,r,bb)->{double x=(l+r)/2,y=(t+bb)/2;return geometry.zoneLabelFits(z,x+inkLeft,y+inkTop,x+inkRight,y+inkBottom,reach)&&z.shape.containsScreenRect(x+inkLeft,y+inkTop,x+inkRight,y+inkBottom);};
             List<WorldPoint> ring=((com.latticespace.app.domain.model.geometry.Polygon)z.shape.geometry).getOuterRing();
             List<double[]> edges=new ArrayList<>();double signedArea=0;
             for(int i=0;i<ring.size();i++){
                 WorldPoint from=ring.get(i),to=ring.get((i+1)%ring.size());signedArea+=from.getX()*to.getY()-to.getX()*from.getY();
-                double x=transform.screenX(from.getX()),y=transform.screenY(from.getY()),dx=transform.screenX(to.getX())-x,dy=transform.screenY(to.getY())-y,length=Math.hypot(dx,dy);
+                double x=transform.screenX(from.getX(),from.getY()),y=transform.screenY(from.getX(),from.getY()),dx=transform.screenX(to.getX(),to.getY())-x,dy=transform.screenY(to.getX(),to.getY())-y,length=Math.hypot(dx,dy);
                 if(length>density)edges.add(new double[]{x,y,dx,dy,length});
             }
             edges.sort(Comparator.<double[]>comparingDouble(e->e[4]).reversed());
             double winding=signedArea>=0?1:-1;
-            // Try directly on the real edge, then its adjacent interior/exterior.
-            // Text interrupts the dash through a cached exclusion, without a badge.
+            // Labels stay on the interior side of actual polygon edges.
+            // Try the full zone title before a compact code without changing font size.
             for(double[] edge:edges){
                 double nx=edge[3]/edge[4]*winding,ny=-edge[2]/edge[4]*winding;
                 double offset=Math.abs(nx)*Math.max(-inkLeft,inkRight)+Math.abs(ny)*Math.max(-inkTop,inkBottom)+density/2;
-                for(double t:new double[]{0.5,0.33,0.67,0.2,0.8})for(int side:new int[]{0,-1,1})for(double separation:new double[]{1,1.5,2}){
+                for(double t:new double[]{0.5,0.33,0.67,0.2,0.8,0.1,0.9,0.25,0.75})for(int side:new int[]{-1})for(double separation:new double[]{1,1.5,2,3,4}){
                     if(side==0&&separation!=1)continue;
                     double x=edge[0]+edge[2]*t+nx*offset*side*separation,y=edge[1]+edge[3]*t+ny*offset*side*separation;
                     candidates.add(new LabelLayout.Candidate(z.zone.getId(),4,x,y,RenderPolicy.ZONE,new String[]{code},fits));
                 }
             }
         }
+        }
         for(int i=0;i<geometry.walkways.length;i++){
             GeometryCache.Shape w=geometry.walkways[i];if(!w.visible(left,top,right,bottom,0))continue;
-            double x=(transform.screenX(w.bounds.getMinX())+transform.screenX(w.bounds.getMaxX()))/2,y=(transform.screenY(w.bounds.getMinY())+transform.screenY(w.bounds.getMaxY()))/2;
+            double wx=(w.bounds.getMinX()+w.bounds.getMaxX())/2,wy=(w.bounds.getMinY()+w.bounds.getMaxY())/2;double x=transform.screenX(wx,wy),y=transform.screenY(wx,wy);
             // Walkway labels use the actual existing ID, never introduce a navigable Place.
             if(lod>=2){w.prepareScreen(transform,clip);candidates.add(new LabelLayout.Candidate("walkway_"+i,6,x,y,RenderPolicy.WALKWAY,new String[]{"Lối đi"},w::containsScreenRect));}
         }
@@ -169,7 +176,7 @@ public final class MapRenderer {
         }
     }
 
-    private void world(Canvas c){c.translate((float)transform.getOffsetX(),(float)transform.getOffsetY());c.scale((float)transform.getScale(),(float)transform.getScale());}
+    private void world(Canvas c){c.translate((float)transform.getOffsetX(),(float)transform.getOffsetY());c.scale((float)transform.getScale(),(float)transform.getScale());c.rotate(transform.getRotation());}
     public void draw(Canvas c){
         c.drawColor(0xfffaf9f6);if(transform==null||lastState==null)return;
         float scale=(float)transform.getScale();int saved=c.save();world(c);
@@ -183,15 +190,15 @@ public final class MapRenderer {
         lastDrawnPlaces=0;
         for(int i=0;i<geometry.places.length;i++){
             GeometryCache.PlaceEntry e=geometry.places[i];if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;lastDrawnPlaces++;if(e.place.getGeometry() instanceof Point)continue;
-            RenderPolicy.Style style=styles[i];boolean ordinary=lod==0&&e.place.getType()==PlaceType.BOOTH&&style.visual==MapVisualState.AVAILABLE;
-            fill.setColor(style.fill);fill.setAlpha(Math.round(255*style.alpha*(ordinary?0.35f:1)));e.shape.draw(c,fill);
-            stroke.setColor(style.border);stroke.setAlpha(Math.round(255*style.alpha));stroke.setStrokeWidth((style.selectedOverlay||style.visual==MapVisualState.REGISTERED?2:1)*density/scale);e.shape.draw(c,stroke);
+            RenderPolicy.Style style=styles[i];boolean ordinary=lod==0&&e.place.getType()==PlaceType.BOOTH&&style.visual==MapVisualState.AVAILABLE&&!style.focus&&!style.favorite&&!routeIds.contains(e.place.getId());
+            fill.setColor(ordinary?e.zoneColor:style.fill);fill.setAlpha(Math.round(255*style.alpha));e.shape.draw(c,fill);
+            stroke.setColor(style.border);stroke.setAlpha(Math.round(255*style.alpha*(ordinary?0.5f:1)));stroke.setStrokeWidth((style.selectedOverlay||style.visual==MapVisualState.REGISTERED?2:ordinary?0.7f:1)*density/scale);e.shape.draw(c,stroke);
             if(style.selectedOverlay&&style.visual==MapVisualState.NOT_APPLICABLE){stroke.setColor(0xff14213d);stroke.setStrokeWidth(2*density/scale);e.shape.draw(c,stroke);}
         }
         c.restoreToCount(saved);
         // Screen-space dash lengths/width stay readable through zoom and recreation.
-        int zoneSave=c.save();c.clipOutPath(boundaryExclusions);stroke.setPathEffect(boundaryDash);stroke.setStrokeWidth(1.25f*density);stroke.setAlpha(230);
-        for(GeometryCache.ZoneEntry zone:geometry.regions)if(zone.shape.visible(left,top,right,bottom,worldMargin)){stroke.setColor(zone.borderColor);c.drawPath(zone.shape.screenPath,stroke);}
+        int zoneSave=c.save();c.clipOutPath(boundaryExclusions);stroke.setPathEffect(boundaryDash);stroke.setStrokeWidth((lod==0?2.8f:1.5f)*density);stroke.setAlpha(lod==0?255:140);
+        for(GeometryCache.ZoneEntry zone:geometry.regions)if(zone.shape.visible(left,top,right,bottom,worldMargin)){int regionSave=c.save();c.clipPath(zone.shape.screenPath);stroke.setColor(zone.borderColor);c.drawPath(zone.shape.screenPath,stroke);c.restoreToCount(regionSave);}
         c.restoreToCount(zoneSave);stroke.setPathEffect(null);
         for(int i=0;i<labels.length;i++){
             LabelLayout.Placed label=labels[i];Paint paint=text[label.role];Float alpha=labelAlphas.get(label.id);paint.setColor(label.role==RenderPolicy.WALKWAY?0xff64748b:0xff14213d);paint.setAlpha(alpha==null?255:Math.round(255*alpha));
@@ -201,15 +208,15 @@ public final class MapRenderer {
         drawIcons(c);
         if(route!=null){saved=c.save();world(c);stroke.setPathEffect(null);stroke.setAlpha(255);stroke.setStrokeWidth(5*density/scale);stroke.setColor(0xffffffff);c.drawPath(routePath,stroke);stroke.setStrokeWidth(3*density/scale);stroke.setColor(0xff2563eb);c.drawPath(routePath,stroke);c.restoreToCount(saved);drawRouteMarkers(c);}
         if(focused!=null){
-            if(focused.place.getGeometry() instanceof Point){float x=(float)transform.screenX(focused.place.getLabelAnchor().getX()),y=(float)transform.screenY(focused.place.getLabelAnchor().getY());marker.set(x-11*density,y-11*density,x+11*density,y+11*density);focus.setStrokeWidth(2*density);focus.setPathEffect(markerDash);c.drawRoundRect(marker,3*density,3*density,focus);}
+            if(focused.place.getGeometry() instanceof Point){float x=(float)transform.screenX(focused.place.getLabelAnchor().getX(),focused.place.getLabelAnchor().getY()),y=(float)transform.screenY(focused.place.getLabelAnchor().getX(),focused.place.getLabelAnchor().getY());marker.set(x-11*density,y-11*density,x+11*density,y+11*density);focus.setStrokeWidth(2*density);focus.setPathEffect(markerDash);c.drawRoundRect(marker,3*density,3*density,focus);}
             else {saved=c.save();world(c);focus.setStrokeWidth(2*density/scale);focus.setPathEffect(worldDash);focused.shape.draw(c,focus);c.restoreToCount(saved);}
         }
     }
 
     private void drawIcons(Canvas c){
         for(int i=0;i<geometry.places.length;i++){
-            GeometryCache.PlaceEntry e=geometry.places[i];if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;RenderPolicy.Style s=styles[i];float x=(float)transform.screenX(e.place.getLabelAnchor().getX()),y=(float)transform.screenY(e.place.getLabelAnchor().getY());boolean facility=e.place.getType()==PlaceType.FACILITY;
-            if(facility&&visibleFacilityIcons.contains(e.place.getId())){marker.set(x-8*density,y-8*density,x+8*density,y+8*density);fill.setColor(s.fill);fill.setAlpha(Math.round(255*s.alpha));c.drawRoundRect(marker,2*density,2*density,fill);icon.setColor(s.selectedOverlay?0xff14213d:s.border);icon.setAlpha(Math.round(255*s.alpha));icon.setStrokeWidth(density);c.drawRoundRect(marker,2*density,2*density,icon);icon.setColor(s.border);icon.setAlpha(Math.round(255*s.alpha));icon.setStrokeWidth(1.5f*density);Path glyph=e.directionalIcon!=null?e.directionalIcon:facilityIcons.get(e.place.getSubtype());if(glyph!=null)drawUnit(c,glyph,x,y,16*density,icon);}
+            GeometryCache.PlaceEntry e=geometry.places[i];if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;RenderPolicy.Style s=styles[i];float x=(float)transform.screenX(e.place.getLabelAnchor().getX(),e.place.getLabelAnchor().getY()),y=(float)transform.screenY(e.place.getLabelAnchor().getX(),e.place.getLabelAnchor().getY());boolean facility=e.place.getType()==PlaceType.FACILITY;
+            if(facility&&visibleFacilityIcons.contains(e.place.getId())){marker.set(x-8*density,y-8*density,x+8*density,y+8*density);fill.setColor(s.fill);fill.setAlpha(Math.round(255*s.alpha));c.drawRoundRect(marker,2*density,2*density,fill);icon.setColor(s.selectedOverlay?0xff14213d:s.border);icon.setAlpha(Math.round(255*s.alpha));icon.setStrokeWidth(density);c.drawRoundRect(marker,2*density,2*density,icon);icon.setColor(s.border);icon.setAlpha(Math.round(255*s.alpha));icon.setStrokeWidth(1.5f*density);Path glyph=e.directionalIcon!=null?e.directionalIcon:facilityIcons.get(e.place.getSubtype());if(glyph!=null){int arrowSave=c.save();if(e.directionalIcon!=null)c.rotate(transform.getRotation(),x,y);drawUnit(c,glyph,x,y,16*density,icon);c.restoreToCount(arrowSave);}}
             boolean enough=facility||e.shape.screenBounds.width()>=12*density&&e.shape.screenBounds.height()>=12*density;
             if(enough&&(!facility||visibleFacilityIcons.contains(e.place.getId()))&&(s.selectedOverlay||s.visual==MapVisualState.REGISTERED)){icon.setColor(s.selectedOverlay?0xff14213d:s.border);icon.setAlpha(Math.round(255*s.alpha));icon.setStrokeWidth(2*density);drawUnit(c,check,facility?x+8*density:x,facility?y-8*density:y,10*density,icon);}
             if(enough&&s.visual==MapVisualState.UNAVAILABLE){icon.setColor(s.border);icon.setAlpha(Math.round(255*s.alpha));icon.setStrokeWidth(1.5f*density);c.drawCircle(x,y,4*density,icon);c.drawLine(x-3*density,y+3*density,x+3*density,y-3*density,icon);}
@@ -224,7 +231,7 @@ public final class MapRenderer {
         Path registration=new Path();registration.addRect(-0.3f,-0.35f,0.3f,0.4f,Path.Direction.CW);registration.moveTo(-0.15f,-0.1f);registration.lineTo(-0.02f,0.08f);registration.lineTo(0.19f,-0.17f);registration.moveTo(-0.15f,0.25f);registration.lineTo(0.15f,0.25f);facilityIcons.put(PlaceSubtype.REGISTRATION_DESK,registration);
     }
     private static void drawUnit(Canvas c,Path path,float x,float y,float size,Paint paint){int save=c.save();c.translate(x,y);c.scale(size,size);float old=paint.getStrokeWidth();if(paint.getStyle()==Paint.Style.STROKE)paint.setStrokeWidth(old/size);c.drawPath(path,paint);paint.setStrokeWidth(old);c.restoreToCount(save);}
-    private void drawRouteMarkers(Canvas c){List<String> ids=route.getChosenAccessIds();for(int i=0;i<ids.size();i++){WorldPoint p=lastState.getEventData().getNavigationGraph().getAccessPointsById().get(ids.get(i)).getPoint();fill.setColor(i==0?0xff14213d:0xffc9a227);fill.setAlpha(255);c.drawCircle((float)transform.screenX(p.getX()),(float)transform.screenY(p.getY()),5*density,fill);}}
+    private void drawRouteMarkers(Canvas c){List<String> ids=route.getChosenAccessIds();for(int i=0;i<ids.size();i++){WorldPoint p=lastState.getEventData().getNavigationGraph().getAccessPointsById().get(ids.get(i)).getPoint();fill.setColor(i==0?0xff14213d:0xffc9a227);fill.setAlpha(255);c.drawCircle((float)transform.screenX(p.getX(),p.getY()),(float)transform.screenY(p.getX(),p.getY()),5*density,fill);}}
     public int getCachedPlaceCount(){return geometry.getPlaceCount();}
     public long getGeometryBuildCount(){return geometry.getBuildCount();}
     public int getLastDrawnPlaceCount(){return lastDrawnPlaces;}
