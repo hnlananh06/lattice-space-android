@@ -40,7 +40,7 @@ Pipeline `AssetJsonDataSource → DTO → EventDataValidator → EventDataMapper
 | S | FACILITY | 9 |
 | Tổng | | 226 |
 
-8 zones, 18 regions (2 có lỗ), 17 walkways, 222 graph nodes, 253 edges, 230 access points; 217 registrable và 9 non-registrable. 222 rectangle, 1 polygon, 3 point. Baseline SHA-256 `bb3ab98115c8e86fe7c4af281d013a741532a1a71d8bac6a917c717d445fa2c2`. Đọc từ `T07/docs/architecture/map-design/spatial-candidate.json`; bytes khớp ZIP T07. Không sửa baseline. Fixture T08 chuyển định dạng có kiểm chứng, không sinh lại mặt bằng. Không đưa nguồn PDF hoặc hình nguồn vào đây; quyền công bố bản vẽ dẫn xuất và dữ liệu hình học vẫn cần xác minh trước khi push public.
+8 zones, 18 regions (2 có lỗ), 17 walkways, 222 graph nodes, 253 edges, 230 access points; 217 registrable và 9 non-registrable. 222 rectangle, 1 polygon, 3 point. Baseline SHA-256 `bb3ab98115c8e86fe7c4af281d013a741532a1a71d8bac6a917c717d445fa2c2`. Đọc từ `docs/architecture/map-design/spatial-candidate.json`; bytes khớp ZIP T07. Không sửa baseline. Fixture T08 chuyển định dạng có kiểm chứng, không sinh lại mặt bằng. Không đưa nguồn PDF hoặc hình nguồn vào đây; quyền công bố bản vẽ dẫn xuất và dữ liệu hình học vẫn cần xác minh trước khi push public.
 
 ## 2. Core Domain Models & Enums (T08.02)
 

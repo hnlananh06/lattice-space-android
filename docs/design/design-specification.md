@@ -67,7 +67,7 @@ Kích thước 112, 72, 48, 36dp trên bảng nhận diện là mẫu xem thử,
 | `brand_neutral` | `#E8E2D6` | Be trung tính, nền phụ, phân cách |
 | `brand_background` | `#FAF9F6` | Nền trắng kem |
 
-Quy tắc ánh xạ vào Material 3: primary = brand_primary; secondary = brand_secondary; tertiary = brand_accent; background = brand_background. Chữ trên Navy dùng kem hoặc trắng; chữ trên Gold dùng Navy; Gold không dùng làm chữ nhỏ trên nền sáng. Surface và các container sử dụng màu nền trung tính phù hợp; màu viền điều khiển thiết yếu phải đủ tương phản. 
+Quy tắc ánh xạ vào Material 3: primary = brand_primary; secondary = brand_secondary; tertiary = brand_accent; background = brand_background. Chữ trên Navy dùng kem hoặc trắng; chữ trên Gold dùng Navy; Gold không dùng làm chữ nhỏ trên nền sáng. Surface và các container sử dụng màu nền trung tính phù hợp; màu viền điều khiển thiết yếu phải đủ tương phản.
 
 Dùng `colors.xml`, `themes.xml` và ColorStateList. Mục tiêu tương phản WCAG AA: chữ thường tối thiểu 4.5:1, thành phần đồ họa thiết yếu 3:1. Kiểm tra cả trạng thái enabled/selected/disabled trên nền thực tế; màu không phải dấu hiệu duy nhất.
 
@@ -86,7 +86,7 @@ Dùng một font family cho tiêu đề, nội dung, nút và nhãn bản đồ;
 | `text_label` | 14sp | 500 | Nút, chip |
 | `text_caption` | 12sp | 400 | Mã, thông tin phụ |
 
-Canvas dùng Typeface được tải và cache; nhãn hiện theo mức zoom, không cố vẽ đủ 200 mã ở mức fit nếu gây chồng chữ. Nhãn phân khu và cấu trúc tổng thể luôn nhận biết được. Chi tiết đọc đầy đủ trong sheet/danh sách. 
+Canvas dùng Typeface được tải và cache; nhãn hiện theo mức zoom, không cố vẽ đủ 226 mã ở mức fit nếu gây chồng chữ. Nhãn phân khu và cấu trúc tổng thể luôn nhận biết được. Chi tiết đọc đầy đủ trong sheet/danh sách.
 
 ### 3.3. Spacing – Hybrid 4pt + 8pt
 
@@ -185,7 +185,7 @@ FAVORITED và CANCELLED không thay đổi fill nghiệp vụ của đối tư�
 - Màu nghiệp vụ chính: REGISTERED > UNAVAILABLE > SELECTED > AVAILABLE. Tiện ích NOT_APPLICABLE có fill riêng; không áp dụng đăng ký.
 - FAVORITED thêm tim, FOCUSED thêm viền nét đứt; CANCELLED chỉ hiển thị ở chi tiết. Không trộn các trạng thái độc lập thành một enum giao diện duy nhất.
 - Ngoài bộ lọc: giữ màu nghiệp vụ và làm mờ; không nhận thao tác chọn mới. Giữ lựa chọn và cho phép xóa từ Bottom Sheet. Thao tác focus không thay đổi selection.
-- Loại địa điểm được nhận biết bằng hình học, nhãn và icon; phân khu dùng nhãn và nền nhẹ, không ghi đè màu trạng thái.
+- Loại địa điểm được nhận biết bằng hình học, nhãn và icon; STATUS giữ semantic fill, ZONE dùng màu phân khu với semantic border/icon theo mục 9.4.
 - Tuyến, halo và marker/số thứ tự điểm dừng vẽ trên cùng Canvas, không ảnh hưởng hit-testing đối tượng. Đường dẫn theo graph hành lang hợp lệ.
 
 ## 6. Nguồn mặt bằng và Information Architecture (T06.01–02)
@@ -195,7 +195,7 @@ FAVORITED và CANCELLED không thay đổi fill nghiệp vụ của đối tư�
 - Sự kiện tham chiếu: **analytica Vietnam 2025**, SECC, Thành phố Hồ Chí Minh, 02–04/04/2025.
 - Nguồn: [Floor plan của analytica Vietnam 2025](https://www.analyticavietnam.com.vn/assets/document/analyticavietnam_20250226_floorplan.pdf).
 - Một sự kiện, một mặt bằng. Hình học, mã địa điểm, loại không gian, lối vào, hành lang và điểm tiếp cận được xác định trong dataset T07. Dữ liệu nghiệp vụ đăng ký và yêu thích phục vụ trải nghiệm mô phỏng offline, không liên kết với hệ thống sự kiện thực tế.
-- Đối tượng tương tác trên một Canvas theo giới hạn đề thi 50–250; mục tiêu rubric 150–250. Không tính tường, hành lang và nhãn trang trí là địa điểm tương tác. Chốt số lượng thực tế sau khi chuẩn hóa dataset; không dùng số đếm minh họa làm số liệu chính thức.
+- Đối tượng tương tác trên một Canvas theo giới hạn đề thi 50–250; mục tiêu rubric 150–250. Không tính tường, hành lang và nhãn trang trí là địa điểm tương tác. Baseline T07 đã chốt 226 địa điểm: 196 BOOTH, 5 CONFERENCE, 12 MEETING, 4 DEMONSTRATION, 9 FACILITY; 8 zone A/B/C/D/H/M/L/S và 18 region. Không dùng số đếm minh họa trong wireframe làm số liệu chính thức.
 - Kiểm chứng tính chính xác của hình học, mã, phân loại, đường tiếp cận và quyền sử dụng mặt bằng/tài nguyên trước khi đưa vào repository công khai.
 
 ### 6.2. Information Architecture
@@ -254,7 +254,7 @@ Các Fragment dùng chung `EventViewModel` scope theo Activity. Quay lại Explo
 
 | ID | Quy tắc |
 |---|---|
-| SEARCH-01 | Tìm theo tên hoặc mã địa điểm. |
+| SEARCH-01 | Tìm theo `code`, `displayName`, `shortName` của địa điểm. |
 | SEARCH-02 | Trim khoảng trắng, không phân biệt hoa/thường và dấu tiếng Việt (kể cả đ/Đ). |
 | SEARCH-03 | Khớp chuỗi con; mã chính xác ưu tiên trước, sau đó bắt đầu bằng truy vấn. |
 | SEARCH-04 | Debounce 200ms, kết hợp AND với bộ lọc đã áp dụng. |
@@ -333,7 +333,7 @@ Zoom tương đối với fit mặc định 1×; min 0.8×, max 8×. Mức dư�
 | 2 | 2.5× đến dưới 4× | Icon, trạng thái, tên ngắn nếu vừa |
 | 3 | Từ 4× | Tên đầy đủ nếu vừa, icon và trạng thái |
 
-Ưu tiên Focus/Route → Selected → Registered → lối vào/tiện ích → phân khu → gian hàng thường. Tránh chồng nhãn; fallback tên → mã → geometry. Không đổi hitbox theo LOD. Screen-space labels giữ kích thước chữ ổn định khi zoom.
+Ưu tiên Focus/Route → Selected → Registered → lối vào/tiện ích → phân khu → gian hàng thường. Tránh chồng nhãn; fallback tên đầy đủ → tên ngắn → mã → geometry. Không đổi hitbox theo LOD. Screen-space labels giữ kích thước chữ ổn định khi zoom.
 
 | Token | Giá trị |
 |---|---|
@@ -382,6 +382,23 @@ Zoom tương đối với fit mặc định 1×; min 0.8×, max 8×. Mức dư�
 
 Công thức tọa độ: `screen = world * scale + translation`; hit-test: `world = (screen - translation) / scale`. Khi pinch từ centroid `C0` sang `C1`, giữ `w = (C0 - t0) / s0`, tính `s1 = clamp(s0 * zoomFactor)`, `t1 = C1 - w * s1`, sau đó clamp pan.
 
+### 9.4. Adaptive Zone Visualization — đồng bộ baseline T07/T08
+
+`MapPresentationState.displayMode` mặc định `STATUS`. Cùng một geometry, VisitorState, DiscoveryState và RouteState được dùng cho hai mode; `SetMapDisplayMode` chỉ đổi projection, không đổi matched IDs, filter hoặc nghiệp vụ.
+
+| Zone | A | B | C | D | H | M | L | S |
+|---|---|---|---|---|---|---|---|---|
+| Zone Overview Color | #DCE9EF | #E4E8D9 | #E7E0F2 | #F2E5D4 | #F2E0D4 | #E3DEF0 | #DCEFF2 | #E8E2D6 |
+
+- STATUS tại LOD 0: Zone Overview Color và nhãn phân khu ưu tiên; vẫn giữ dấu hiệu selected/registered/unavailable/focus/route.
+- STATUS tại LOD 1–3: Neutral Zone Underlay `#E8E2D6` alpha 35%, viền nét đứt `#94A3B8` 1dp, nhãn Navy 14sp/600; place dùng semantic fill hiện có.
+- ZONE ở mọi LOD: fill place/zone theo overviewColor, giữ trạng thái bằng semantic border, icon/check/ticket/ban và thông tin sheet. Legend giải thích riêng màu zone và trạng thái; màu zone không thay brand palette.
+- Quick Zone Selector nằm dưới Search Bar, cuộn ngang: Tất cả, A/B/C/D/H/M/L/S. Một chip cập nhật singleton `DiscoveryState.appliedFilters.zoneIds`; Tất cả chỉ xóa nhóm zone. Multi-select qua Filter Sheet dùng OR và phản ánh các chip tương ứng. Giữ query/type/status, không tạo filter state thứ hai, không reset viewport. Mở filter clone applied mới vào draft; chưa Apply thì draft không tác động Canvas. Quick selector không hoạt động xuyên modal.
+- Control đổi STATUS/ZONE nằm trong Legend truy cập từ Map Controls; giữ bốn nhóm/năm nút đã duyệt, không thêm nút nổi. Legend Không gian hiển thị bảng màu zone và loại địa điểm; Trạng thái giải thích semantic border/icon trong ZONE.
+- Ngoài kết quả giữ alpha 28%; Active Route không dim. Facility có capability selectable được Add để tham quan/lập tuyến, giữ fill NOT_APPLICABLE và selected overlay, không có đăng ký hoặc số suất. Filter SELECTED dựa membership, kể cả facility.
+- Guard Add: ID hợp lệ, selectable, match applied query/filter, chưa selected/REGISTERED; registrable phải AVAILABLE. Remove luôn được phép từ list. Clear/Undo kiểm tra lại ID/guard/revision, không ghi đè thao tác mới, không phục hồi mục đã đăng ký hoặc không khả dụng.
+- Confirm đăng ký kiểm tra lại điều kiện/token; cập nhật registration và remove Selection trong một snapshot. Favorite/Focus/Route độc lập; hủy không tự add lại. Draft/Active Route độc lập, chỉ publish tuyến hoàn chỉnh; lỗi giữ active cũ, requestRevision và datasetRevision chặn callback cũ.
+
 ## 10. Map Controls (T06.06)
 
 Bốn nhóm, năm nút theo thứ tự: Fullscreen; Zoom In/Out (gộp nhóm); Legend; Reset. Không dùng menu trung gian hoặc chừa một cột bố cục riêng. Mặc định cạnh phải, chuyển ngang khi thiếu chiều cao.
@@ -403,9 +420,9 @@ Bốn nhóm, năm nút theo thứ tự: Fullscreen; Zoom In/Out (gộp nhóm); L
 |---|---|
 | CTRL-01 | Bốn nhóm điều khiển trực tiếp, năm nút. |
 | CTRL-02 | Full-bleed Canvas + floating overlay, không chừa cột. |
-| CTRL-03 | Pure Map Mode ẩn công cụ, search, personal và sheet; chỉ giữ nút thoát. |
+| CTRL-03 | Pure Map Mode ẩn công cụ, search, Quick Zone Selector, personal và sheet; giữ tuyến và nút thoát. |
 | CTRL-04 | Thoát Pure Map Mode khôi phục ngữ cảnh hợp lệ. |
-| CTRL-05 | Chạm địa điểm trong Pure Map vẫn mở thông tin, đóng quay về Pure Map. |
+| CTRL-05 | Chạm địa điểm trong Pure Map thoát Pure Map và mở Quick Preview; không tự thêm Selection. |
 | CTRL-06 | Reset chỉ đặt lại viewport fit 1×, animate 350ms. |
 | CTRL-07 | Zoom ± theo bước nhân/chia 1.25 quanh tâm vùng bản đồ khả dụng. |
 | CTRL-08 | Tuân thủ min/max zoom và LOD. |
@@ -529,7 +546,7 @@ Vuốt lên mở rộng; vuốt xuống thu gọn, tiếp tục xuống đóng t
 | CANCELLED | Đăng ký lại nếu đủ điều kiện |
 | Tiện ích | Không hiển thị đăng ký |
 
-Guest-first; không yêu cầu họ tên, email, số điện thoại. Đăng ký chỉ là mô phỏng trong phiên. `RegistrationStatus = NONE, REGISTERED, CANCELLED`; Availability độc lập (`AVAILABLE`, `UNAVAILABLE`, `NOT_APPLICABLE`). Nguồn sự thật `registrationStates: Map<PlaceId, RegistrationStatus>`; registeredIds dẫn xuất. Remaining slots = initial slots − 1 nếu REGISTERED, nếu không bằng initial slots. Đăng ký thành công loại địa điểm khỏi Selection, không tự thêm lại khi hủy. Favorite/Route không đổi. Registered có thể là điểm dừng Route thông qua Route Planner.
+Guest-first; không yêu cầu họ tên, email, số điện thoại. Đăng ký chỉ là mô phỏng trong phiên. `RegistrationStatus = NONE, REGISTERED, CANCELLED`; Availability độc lập (`AVAILABLE`, `UNAVAILABLE`, `NOT_APPLICABLE`). Nguồn sự thật `VisitorState.registrationStatusById: Map<String, RegistrationStatus>`; registeredIds dẫn xuất. Remaining slots = initial slots − 1 nếu REGISTERED, nếu không bằng initial slots. Đăng ký thành công cập nhật registration và loại địa điểm khỏi Selection một cách nguyên tử, không tự thêm lại khi hủy. Favorite/Route không đổi. Registered có thể là điểm dừng Route thông qua Route Planner.
 
 | Token | Giá trị |
 |---|---|
@@ -571,9 +588,9 @@ Thứ tự mặc định theo thứ tự Selection, cho phép Drag & Drop kết 
 
 ### 14.1. Navigation Graph và tính toán
 
-Graph hành lang có trọng số không âm, Node là giao điểm/lối vào/điểm tiếp cận, Edge là đoạn đi hợp lệ; các điểm đến được liên kết với access node. Dijkstra + PriorityQueue tìm đường ngắn nhất giữa từng cặp liên tiếp, nối các đoạn theo thứ tự người dùng. Không tự tối ưu thứ tự. Tuyến không đi xuyên vật cản. Không hiển thị khoảng cách thực/thời gian ước tính nếu chưa có tỷ lệ mặt bằng hợp lệ.
+NavigationGraph có 222 node, 253 edge trọng số dương và 230 access point theo T07. `DijkstraSolver` + PriorityQueue tính đường trên graph; `AccessPointOptimizer` dùng Layered Dynamic Programming tối ưu chuỗi cửa cho thứ tự điểm dừng cố định. `RoutingEngine` điều phối; `RouteAssembler` ghép edge/connector đúng hướng, giữ liên tục và kiểm tra tổng khoảng cách. Không đổi thứ tự người dùng, không đi xuyên vật cản, không công bố tuyến thiếu chặng. Hiển thị “Khoảng cách ước tính theo mặt bằng mô phỏng”; không hiển thị ETA hoặc khoảng cách đo đạc thật.
 
-`RouteDraft(originId, stopIds)` độc lập `ActiveRoute(originId, stopIds, pathSegments)`. Tính bằng ExecutorService, revision guard tránh kết quả cũ; trạng thái IDLE/CALCULATING/SUCCESS/NO_PATH/ERROR. Nếu thất bại giữ tuyến cũ, báo rõ; nếu thành công hiển thị Route Overlay và Fit Route trong vùng bản đồ không bị che, tuân thủ min/max zoom và pan bounds.
+`RouteDraft(originId, orderedStopIds)` độc lập `RouteState.activeRoute: RouteResult?` (Active Route). Tính bằng ExecutorService, revision guard tránh kết quả cũ; trạng thái IDLE/CALCULATING/SUCCESS/NO_PATH/ERROR. Nếu thất bại giữ tuyến cũ, báo rõ; nếu thành công hiển thị Route Overlay và Fit Route trong vùng bản đồ không bị che, tuân thủ min/max zoom và pan bounds.
 
 ### 14.2. Route Overlay và Mini Sheet
 
@@ -595,7 +612,7 @@ Route vẽ trên geometry dưới Focus; line/marker/icon kích thước screen-
 | RT-01–04 | Single/multi-stop, chủ động chọn lối vào hoặc địa điểm có liên kết graph. |
 | RT-05–09 | Không trùng stop/origin; thứ tự thêm mặc định; drag/drop + nút lên/xuống; thêm/xóa. |
 | RT-10–12 | Selection độc lập Route; Registered được thêm vào route; khả năng tiếp cận quyết định tính hợp lệ, không phụ thuộc đăng ký. |
-| RT-13–15 | Dijkstra + PriorityQueue, không xuyên vật cản, thông báo no path. |
+| RT-13–15 | Dijkstra + PriorityQueue và Layered DP tối ưu Access Point theo thứ tự cố định, không xuyên vật cản, thông báo no path. |
 | RT-16–19 | Draft độc lập active; chỉ thay khi thành công; một active route; background calculation + revision guard. |
 | RT-20–25 | Giữ route khi search/filter/reset/registration/rotation; kết thúc không xóa dữ liệu khác; Legend route theo active; không bịa khoảng cách. |
 | RT-26–29 | Một sheet; Pure Map giữ tuyến; TalkBack/reduced motion; không GPS. |
@@ -613,7 +630,7 @@ Route vẽ trên geometry dưới Focus; line/marker/icon kích thước screen-
 |---|---|---|
 | <img src="wireframes/my-places-favorite.png" alt="My Places yêu thích" width="250"> | <img src="wireframes/my-places-registered.png" alt="My Places đã đăng ký" width="250"> | <img src="wireframes/my-places-selected.png" alt="My Places đã chọn" width="250"> |
 
-Compact Horizontal Card: icon, tên, mã/loại, trạng thái, hành động riêng theo tab; Định vị và Chỉ đường. Chạm nội dung mở Quick Preview trên Explore. Định vị focus và dịch viewport. Chỉ đường dùng Route Planner. Bỏ yêu thích hỗ trợ hoàn tác; hủy đăng ký xác nhận; bỏ chọn đồng bộ Canvas. Không có màn hình chi tiết địa điểm riêng. Search theo tên/mã (không dấu); Sort theo tên A–Z, mã hoặc thứ tự đã lưu. Sort chỉ tác động dữ liệu hiển thị, không đổi Selection order. Tab đăng ký chỉ hiển thị REGISTERED.
+Compact Horizontal Card: icon, tên, mã/loại, trạng thái, hành động riêng theo tab; Định vị và Chỉ đường. Chạm nội dung mở Quick Preview trên Explore. Định vị focus và dịch viewport. Chỉ đường dùng Route Planner. Bỏ yêu thích hỗ trợ hoàn tác; hủy đăng ký xác nhận; bỏ chọn đồng bộ Canvas. Không có màn hình chi tiết địa điểm riêng. Search theo code/displayName/shortName (không dấu); Sort theo tên A–Z, mã hoặc thứ tự đã lưu. Sort chỉ tác động dữ liệu hiển thị, không đổi Selection order. Tab đăng ký chỉ hiển thị REGISTERED.
 
 ### 15.2. Empty State và Minimal About
 
@@ -736,32 +753,24 @@ Resource qualifiers cho bố cục cơ bản, runtime cho vùng thực tế, ins
 MVVM + Layered Architecture + UDF, Java + XML/Android Views, Activity-scoped `EventViewModel`, LiveData, immutable state, Manual DI. Canvas nhận trạng thái render dẫn xuất, không tự quản lý bản sao nghiệp vụ. UI gửi action; ViewModel/domain xử lý rồi phát state mới. RecyclerView sử dụng DiffUtil; tính toán nặng trên ExecutorService, kết quả về main thread, revision guard. View Binding giải phóng theo lifecycle.
 
 ```text
-EventUiState
+EventUiState (loadStatus, eventData, revision, pendingConfirmation, feedback)
 ├── VisitorState
-│   ├── selectedPlaceIds (giữ thứ tự thêm)
-│   ├── favoritePlaceIds
-│   └── registrationStates
-├── DiscoveryState
-│   ├── focusedPlaceId
-│   ├── searchQuery
-│   ├── appliedFilters
-│   └── draftFilters
-├── MapViewportState (relative zoom, world center, transform)
-├── BottomSheetState
-│   ├── contentMode
-│   ├── expansionState (HIDDEN / MINI / COLLAPSED / EXPANDED)
-│   ├── activePlaceTab
-│   ├── activeLegendTab
-│   └── previousContext
+│   ├── selectedIds (Set có thứ tự thêm)
+│   ├── favoriteIds (Set có thứ tự lưu)
+│   └── registrationStatusById (NONE ngầm định)
+├── DiscoveryState (queryText, appliedQuery, appliedFilters, draftFilters)
+├── MapViewportState (relativeZoom, worldCenter)
+├── MapPresentationState (displayMode: STATUS/ZONE, pureMap)
+├── BottomSheetState (context, height, tab, focusedPlaceId, previousContext)
 └── RouteState
-    ├── RouteDraft (originId, stopIds)
-    ├── ActiveRoute (originId, stopIds, pathSegments)
-    ├── calculationStatus
+    ├── draft: RouteDraft (originId, orderedStopIds)
+    ├── activeRoute: RouteResult?
+    ├── status (IDLE/CALCULATING/SUCCESS/NO_PATH/ERROR)
     ├── requestRevision
-    └── errorMessage
+    └── error
 ```
 
-State khôi phục khi configuration change trong phiên. Không cam kết lưu dữ liệu qua process death/khởi động lại. `MapRenderState` dẫn xuất semantic colors, filter alpha, focus, favorite, route. `registeredIds` dẫn xuất từ registrationStates; `selectedPlaceIds` không giao với `registeredIds`. Undo và thay đổi trạng thái phải tuân thủ ràng buộc này. Không tự sửa route khi người dùng bỏ chọn, bỏ yêu thích, hủy đăng ký hay đổi bộ lọc.
+State khôi phục khi configuration change trong phiên. Không cam kết lưu dữ liệu qua process death/khởi động lại. `MapRenderState` dẫn xuất semantic colors, filter alpha, focus, favorite, route. `registeredIds` dẫn xuất từ registrationStatusById; `selectedIds` không giao với `registeredIds`. Focus chỉ thuộc BottomSheetState; DiscoveryState không sở hữu Focus. Pixel transform/LOD tạm thời thuộc renderer/controller, không lưu bản sao business state. Undo và thay đổi trạng thái phải tuân thủ ràng buộc này. Không tự sửa route khi người dùng bỏ chọn, bỏ yêu thích, hủy đăng ký hay đổi bộ lọc.
 
 ## 18. Acceptance Checklist
 
@@ -795,9 +804,24 @@ Tiêu chí kiểm tra triển khai (chưa thực hiện kiểm thử Android):
 
 Kiểm tra font scale 1.0, 1.3, 2.0; gesture navigation và ba nút; mở/đóng IME; xoay liên tục; 150–250 đối tượng khi dataset hợp lệ. Mục tiêu 60 FPS là mục tiêu thiết kế, không phải kết quả benchmark.
 
+### 18.1. Wireframe còn cần cập nhật (ảnh chưa thay đổi ở T09.02)
+
+Toàn bộ 24 PNG giữ nguyên byte; chưa tuyên bố hình ảnh đã đồng bộ baseline 226 hoặc state T08.
+
+| Hình trong `wireframes/` | Phần cần cập nhật/đối chiếu khi sửa hình |
+|---|---|
+| `explore-idle.png`, `explore-portrait.png`, `explore-landscape.png` | Quick Zone Selector, mode, baseline 226 và Adaptive Zone Visualization theo LOD |
+| `pure-map.png` | Ẩn selector/mode control, giữ Active Route; tap thoát Pure Map để focus |
+| `search-results.png`, `filter.png` | Search ba trường, applied/draft cùng Quick Zone Selector và count dẫn xuất |
+| `legend-status.png`, `legend-space.png`, `legend-interaction.png`, `legend-route.png` | Mode STATUS/ZONE, zone palette/neutral underlay, facility selected overlay và ký hiệu route |
+| `bottom-sheet-expanded.png`, `selected-places.png`, `combined-mini-sheet.png`, `my-places-selected.png` | Facility selectable, Focus/Selection độc lập và atomic registration |
+| `route-planner.png`, `route-overview.png` | Origin/stop unique, mô phỏng khoảng cách, active/draft và Access Point tối ưu theo thứ tự |
+| `registration.png`, `cancel-registration.png`, `personal-space.png`, `my-places-registered.png`, `my-places-favorite.png` | Đối chiếu count, guard, Favorite/Registration độc lập theo dataset/state mới |
+| `event-information.png`, `empty-state.png`, `about.png` | Đối chiếu metadata mock, số liệu dẫn xuất và nội dung minh họa; không dùng ảnh làm nguồn nghiệp vụ |
+
 ## 19. References
 
-- T02 Requirements, T03 Product Scope v2.1.0, T04 Technology Stack, T05 Architecture và đề thi giữa kỳ CNTN2024.
+- [T02 Requirements](../planning/02-requirements.md), [T03 Product Scope](../planning/03-product-scope.md), [T04 Technology Stack](../planning/04-technology-stack.md), [T05 Architecture](../architecture/05-architecture.md), [T07 Map Design](../architecture/07-map-design.md), [T08 Data & State](../architecture/08-data-state-design.md) và đề thi giữa kỳ CNTN2024.
 - T03/T05 cần đồng bộ các quyết định T06 đã duyệt: nguồn mặt bằng, Information Architecture năm Fragment, selection tường minh, single/combined sheet, origin chỉ lối vào hoặc địa điểm, responsive viewport. Tài liệu này không tự sửa các file task trước.
 - [Material Design 3](https://m3.material.io/)
 - [Window size classes](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) (tham khảo khái niệm kích thước cửa sổ; triển khai Java + Views).
