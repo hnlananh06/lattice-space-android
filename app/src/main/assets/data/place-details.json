@@ -1,0 +1,4715 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "evt_0001",
+  "revision": "1.0.1",
+  "details": [
+    {
+      "placeId": "plc_0001",
+      "description": "Quầy thông tin 01 — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0002",
+      "description": "Quầy đăng ký 01 — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0003",
+      "description": "Nexa Technology 01 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0004",
+      "description": "Nexa Technology 02 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0005",
+      "description": "Nexa Technology 03 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0006",
+      "description": "Nexa Technology 04 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0007",
+      "description": "Nexa Technology 05 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0008",
+      "description": "Nexa Technology 06 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0009",
+      "description": "Nexa Technology 07 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0010",
+      "description": "Nexa Technology 08 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0011",
+      "description": "Nova Research 01 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0012",
+      "description": "Nova Research 02 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0013",
+      "description": "Nova Research 03 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0014",
+      "description": "Nova Research 04 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0015",
+      "description": "Nova Research 05 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0016",
+      "description": "Nova Research 06 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0017",
+      "description": "Nexa Technology 09 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0018",
+      "description": "Nexa Technology 10 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0019",
+      "description": "Nexa Technology 11 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0020",
+      "description": "Nexa Technology 12 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0021",
+      "description": "Nexa Technology 13 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0022",
+      "description": "Nexa Technology 14 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0023",
+      "description": "Nexa Technology 15 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0024",
+      "description": "Nexa Technology 16 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0025",
+      "description": "Nexa Technology 17 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0026",
+      "description": "Nexa Technology 18 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0027",
+      "description": "Nova Research 07 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0028",
+      "description": "Nova Research 08 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0029",
+      "description": "Nova Research 09 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0030",
+      "description": "Nova Research 10 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0031",
+      "description": "Nova Research 11 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0032",
+      "description": "Nova Research 12 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0033",
+      "description": "Nova Research 13 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0034",
+      "description": "Nova Research 14 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0035",
+      "description": "Diễn đàn công nghệ — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "CONFERENCE",
+        "H",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 60,
+        "initialAvailableSlots": 60,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0036",
+      "description": "Hội trường trung tâm — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "CONFERENCE",
+        "H",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 60,
+        "initialAvailableSlots": 60,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0037",
+      "description": "Hội trường khoa học — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "CONFERENCE",
+        "H",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 60,
+        "initialAvailableSlots": 60,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0038",
+      "description": "Hội trường đổi mới — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "CONFERENCE",
+        "H",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 60,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0039",
+      "description": "Phòng họp 01 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0040",
+      "description": "Phòng họp 02 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0041",
+      "description": "Phòng họp 03 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0042",
+      "description": "Phòng họp 04 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0043",
+      "description": "Phòng họp 05 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0044",
+      "description": "Phòng họp 06 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0045",
+      "description": "Phòng họp 07 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0046",
+      "description": "Phòng họp 08 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0047",
+      "description": "Phòng họp 09 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0048",
+      "description": "Phòng họp 10 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0049",
+      "description": "Khu ăn uống — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0050",
+      "description": "Khu tiếp khách — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0051",
+      "description": "Nexa Technology 19 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0052",
+      "description": "Nexa Technology 20 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0053",
+      "description": "Nexa Technology 21 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0054",
+      "description": "Nexa Technology 22 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0055",
+      "description": "Nexa Technology 23 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0056",
+      "description": "Nexa Technology 24 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0057",
+      "description": "Nexa Technology 25 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0058",
+      "description": "Nexa Technology 26 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0059",
+      "description": "Nexa Technology 27 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0060",
+      "description": "Nexa Technology 28 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0061",
+      "description": "Nexa Technology 29 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0062",
+      "description": "Nexa Technology 30 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0063",
+      "description": "Nexa Technology 31 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0064",
+      "description": "Nexa Technology 32 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0065",
+      "description": "Nexa Technology 33 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0066",
+      "description": "Nova Research 15 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0067",
+      "description": "Nova Research 16 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0068",
+      "description": "Nova Research 17 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0069",
+      "description": "Nova Research 18 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0070",
+      "description": "Nova Research 19 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0071",
+      "description": "Nova Research 20 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0072",
+      "description": "Nova Research 21 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0073",
+      "description": "Nova Research 22 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0074",
+      "description": "Nova Research 23 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0075",
+      "description": "Nova Research 24 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0076",
+      "description": "Nova Research 25 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0077",
+      "description": "Nova Research 26 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0078",
+      "description": "Nova Research 27 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0079",
+      "description": "Nova Research 28 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0080",
+      "description": "Nova Research 29 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0081",
+      "description": "Nova Research 30 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0082",
+      "description": "Nova Research 31 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0083",
+      "description": "Nova Research 32 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0084",
+      "description": "Nova Research 33 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0085",
+      "description": "Nova Research 34 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0086",
+      "description": "Nova Research 35 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0087",
+      "description": "Nova Research 36 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0088",
+      "description": "Nova Research 37 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0089",
+      "description": "Nova Research 38 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0090",
+      "description": "Forma Innovation 01 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0091",
+      "description": "Forma Innovation 02 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0092",
+      "description": "Forma Innovation 03 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0093",
+      "description": "Forma Innovation 04 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0094",
+      "description": "Forma Innovation 05 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0095",
+      "description": "Forma Innovation 06 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0096",
+      "description": "Forma Innovation 07 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0097",
+      "description": "Forma Innovation 08 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0098",
+      "description": "Forma Innovation 09 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0099",
+      "description": "Forma Innovation 10 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0100",
+      "description": "Forma Innovation 11 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0101",
+      "description": "Forma Innovation 12 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0102",
+      "description": "Forma Innovation 13 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0103",
+      "description": "Forma Innovation 14 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0104",
+      "description": "Forma Innovation 15 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0105",
+      "description": "Forma Innovation 16 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0106",
+      "description": "Vertex Industry 01 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0107",
+      "description": "Vertex Industry 02 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0108",
+      "description": "Vertex Industry 03 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0109",
+      "description": "Vertex Industry 04 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0110",
+      "description": "Vertex Industry 05 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0111",
+      "description": "Vertex Industry 06 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0112",
+      "description": "Vertex Industry 07 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0113",
+      "description": "Vertex Industry 08 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0114",
+      "description": "Vertex Industry 09 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0115",
+      "description": "Vertex Industry 10 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0116",
+      "description": "Vertex Industry 11 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0117",
+      "description": "Vertex Industry 12 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0118",
+      "description": "Khu nghỉ VIP — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0119",
+      "description": "Trình diễn AI — không gian tham quan giả lập thuộc phân khu L. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "DEMONSTRATION",
+        "L",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 20,
+        "initialAvailableSlots": 20,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0120",
+      "description": "Trình diễn đo lường — không gian tham quan giả lập thuộc phân khu L. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "DEMONSTRATION",
+        "L",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 20,
+        "initialAvailableSlots": 20,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0121",
+      "description": "Nexa Technology 34 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0122",
+      "description": "Nexa Technology 35 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0123",
+      "description": "Nexa Technology 36 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0124",
+      "description": "Nexa Technology 37 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0125",
+      "description": "Nexa Technology 38 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0126",
+      "description": "Nexa Technology 39 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0127",
+      "description": "Nexa Technology 40 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0128",
+      "description": "Nexa Technology 41 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0129",
+      "description": "Nexa Technology 42 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0130",
+      "description": "Nova Research 39 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0131",
+      "description": "Nova Research 40 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0132",
+      "description": "Nova Research 41 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0133",
+      "description": "Nova Research 42 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0134",
+      "description": "Nova Research 43 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0135",
+      "description": "Nova Research 44 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0136",
+      "description": "Nova Research 45 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0137",
+      "description": "Nova Research 46 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0138",
+      "description": "Nova Research 47 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0139",
+      "description": "Nova Research 48 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0140",
+      "description": "Nova Research 49 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0141",
+      "description": "Nova Research 50 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0142",
+      "description": "Nova Research 51 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0143",
+      "description": "Nova Research 52 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0144",
+      "description": "Forma Innovation 17 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0145",
+      "description": "Forma Innovation 18 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0146",
+      "description": "Forma Innovation 19 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0147",
+      "description": "Forma Innovation 20 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0148",
+      "description": "Forma Innovation 21 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0149",
+      "description": "Forma Innovation 22 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0150",
+      "description": "Forma Innovation 23 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0151",
+      "description": "Forma Innovation 24 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0152",
+      "description": "Forma Innovation 25 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0153",
+      "description": "Forma Innovation 26 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0154",
+      "description": "Forma Innovation 27 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0155",
+      "description": "Forma Innovation 28 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0156",
+      "description": "Forma Innovation 29 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0157",
+      "description": "Forma Innovation 30 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0158",
+      "description": "Forma Innovation 31 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0159",
+      "description": "Forma Innovation 32 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0160",
+      "description": "Forma Innovation 33 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0161",
+      "description": "Forma Innovation 34 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0162",
+      "description": "Vertex Industry 13 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0163",
+      "description": "Vertex Industry 14 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0164",
+      "description": "Vertex Industry 15 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0165",
+      "description": "Live Lab 01 — không gian tham quan giả lập thuộc phân khu L. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "DEMONSTRATION",
+        "L",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 20,
+        "initialAvailableSlots": 20,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0166",
+      "description": "Live Lab 02 — không gian tham quan giả lập thuộc phân khu L. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "DEMONSTRATION",
+        "L",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 20,
+        "initialAvailableSlots": 20,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0167",
+      "description": "Phòng họp 11 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0168",
+      "description": "Phòng họp 12 — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "MEETING",
+        "M",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 12,
+        "initialAvailableSlots": 12,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0169",
+      "description": "Nhà vệ sinh 01 — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0170",
+      "description": "Vertex Industry 16 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0171",
+      "description": "Vertex Industry 17 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0172",
+      "description": "Diễn đàn thiết kế — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "CONFERENCE",
+        "H",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 60,
+        "initialAvailableSlots": 60,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0173",
+      "description": "Nexa Technology 43 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0174",
+      "description": "Nexa Technology 44 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0175",
+      "description": "Nexa Technology 45 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0176",
+      "description": "Nexa Technology 46 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0177",
+      "description": "Nova Research 53 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0178",
+      "description": "Nova Research 54 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0179",
+      "description": "Nova Research 55 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0180",
+      "description": "Nova Research 56 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0181",
+      "description": "Nova Research 57 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0182",
+      "description": "Nova Research 58 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0183",
+      "description": "Nova Research 59 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0184",
+      "description": "Nova Research 60 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0185",
+      "description": "Forma Innovation 35 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0186",
+      "description": "Forma Innovation 36 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0187",
+      "description": "Forma Innovation 37 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0188",
+      "description": "Forma Innovation 38 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0189",
+      "description": "Forma Innovation 39 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0190",
+      "description": "Forma Innovation 40 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0191",
+      "description": "Forma Innovation 41 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0192",
+      "description": "Forma Innovation 42 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0193",
+      "description": "Forma Innovation 43 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0194",
+      "description": "Forma Innovation 44 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0195",
+      "description": "Vertex Industry 18 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0196",
+      "description": "Vertex Industry 19 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0197",
+      "description": "Vertex Industry 20 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0198",
+      "description": "Vertex Industry 21 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0199",
+      "description": "Vertex Industry 22 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0200",
+      "description": "Vertex Industry 23 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0201",
+      "description": "Vertex Industry 24 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0202",
+      "description": "Vertex Industry 25 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0203",
+      "description": "Vertex Industry 26 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0204",
+      "description": "Vertex Industry 27 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0205",
+      "description": "Nexa Technology 47 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0206",
+      "description": "Nexa Technology 48 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0207",
+      "description": "Nexa Technology 49 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0208",
+      "description": "Nexa Technology 50 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0209",
+      "description": "Nexa Technology 51 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "A",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 0,
+        "unavailableReason": "Hết suất mô phỏng."
+      }
+    },
+    {
+      "placeId": "plc_0210",
+      "description": "Nova Research 61 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0211",
+      "description": "Nova Research 62 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0212",
+      "description": "Nova Research 63 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0213",
+      "description": "Nova Research 64 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0214",
+      "description": "Nova Research 65 — không gian tham quan giả lập thuộc phân khu B. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0002",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "B",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0215",
+      "description": "Forma Innovation 45 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0216",
+      "description": "Forma Innovation 46 — không gian tham quan giả lập thuộc phân khu C. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0003",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "C",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0217",
+      "description": "Vertex Industry 28 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0218",
+      "description": "Vertex Industry 29 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0219",
+      "description": "Vertex Industry 30 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0220",
+      "description": "Vertex Industry 31 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0221",
+      "description": "Vertex Industry 32 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": false,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 1,
+        "unavailableReason": "Đăng ký mô phỏng đã đóng."
+      }
+    },
+    {
+      "placeId": "plc_0222",
+      "description": "Vertex Industry 33 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0223",
+      "description": "Vertex Industry 34 — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0004",
+      "imageAssetPath": null,
+      "tags": [
+        "BOOTH",
+        "D",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": {
+        "opensAt": "09:00",
+        "closesAt": "17:00"
+      },
+      "registrationConfig": {
+        "registrationOpen": true,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
+        "unavailableReason": null
+      }
+    },
+    {
+      "placeId": "plc_0224",
+      "description": "Lối vào 01 — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0225",
+      "description": "Lối vào 02 — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    },
+    {
+      "placeId": "plc_0226",
+      "description": "Lối ra — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": null,
+      "imageAssetPath": null,
+      "tags": [
+        "FACILITY",
+        "S",
+        "MÔ_PHỎNG"
+      ],
+      "openingHours": null,
+      "registrationConfig": null
+    }
+  ],
+  "exhibitors": [
+    {
+      "id": "exh_0001",
+      "name": "Nhóm trưng bày giả lập A",
+      "industry": "Công nghệ",
+      "description": "Đơn vị mô phỏng phục vụ đồ án; không phải doanh nghiệp có thật.",
+      "logoAssetPath": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "exh_0002",
+      "name": "Nhóm trưng bày giả lập B",
+      "industry": "Giáo dục và nghiên cứu",
+      "description": "Đơn vị mô phỏng phục vụ đồ án; không phải doanh nghiệp có thật.",
+      "logoAssetPath": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "exh_0003",
+      "name": "Nhóm trưng bày giả lập C",
+      "industry": "Sáng tạo",
+      "description": "Đơn vị mô phỏng phục vụ đồ án; không phải doanh nghiệp có thật.",
+      "logoAssetPath": null,
+      "websiteUrl": null
+    },
+    {
+      "id": "exh_0004",
+      "name": "Nhóm trưng bày giả lập D",
+      "industry": "Doanh nghiệp",
+      "description": "Đơn vị mô phỏng phục vụ đồ án; không phải doanh nghiệp có thật.",
+      "logoAssetPath": null,
+      "websiteUrl": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "evt_0001",
+  "revision": "1.0.1",
+  "status": "RUNTIME_MOCK",
+  "baselineSha256": "bb3ab98115c8e86fe7c4af281d013a741532a1a71d8bac6a917c717d445fa2c2",
+  "sourcePdfSha256": "18cbb06021e3f7a21dd21b83fd0d78a0b2a3704fff3afafd0bf6ce9ef0f7f0c0",
+  "counts": {
+    "places": 226,
+    "zones": 8,
+    "zoneRegions": 18,
+    "walkways": 17,
+    "nodes": 222,
+    "edges": 253,
+    "accessPoints": 230
+  },
+  "fileSha256": {
+    "event.json": "f8a5625ef606aae5ddd8a93f5e332e0806f2a51f4eff5c94bd05e77abbc021b6",
+    "floor-plan.json": "d23d6976dcdf93a6eedb6046b92803110bc8a46fd64a3707a71ee0bf1ddd4f2b",
+    "place-details.json": "e6d774b5aee263bb28bf0852d3f5923fa8512fb817aa57a913d7b36af5c836b0",
+    "navigation-graph.json": "e7d66086adc5a82d79203b5b1bde24b8df4580531b80a04b97b48065a6f68223"
+  }
+}
