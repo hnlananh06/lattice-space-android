@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lattice Space</string>
+    <string name="brand_tagline">Bản đồ không gian triển lãm</string>
+    <string name="bootstrap_notice">Màn hình khởi tạo. Các chức năng triển lãm chưa được triển khai.</string>
+    <string name="explore_title">Khám phá</string>
+</resources>
