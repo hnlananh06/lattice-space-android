@@ -16,6 +16,7 @@ public final class ViewportController {
     private MapViewportState committed;
     private BoundingBox viewportPx;
     private double paddingPx;
+    private int rotation;
     private MapTransform transform;
     private long generation;
     private long commandId;
@@ -33,8 +34,7 @@ public final class ViewportController {
 
     private static BoundingBox boundsOf(FloorPlan floor) {
         ModelChecks.present(floor, "floor plan");
-        return new BoundingBox(0, 0, floor.getCoordinateSystem().getWidth(),
-                floor.getCoordinateSystem().getHeight());
+        return floor.getBoundary().getBounds();
     }
 
     public BoundingBox getWorldBounds() { return worldBounds; }
@@ -51,11 +51,17 @@ public final class ViewportController {
      * Negative/nonfinite parameters throw, and failures never overwrite a valid transform.
      */
     public boolean resize(BoundingBox viewportPx, double paddingPx) {
+        return resize(viewportPx,paddingPx,0);
+    }
+
+    public boolean resize(BoundingBox viewportPx,double paddingPx,int rotation) {
+        ModelChecks.require(rotation==0||rotation==90,"Rotation must be 0 or 90");
         MapTransform.padding(paddingPx);
-        if (sameBounds(this.viewportPx, viewportPx) && Double.compare(this.paddingPx, paddingPx) == 0) {
+        if (sameBounds(this.viewportPx, viewportPx) && Double.compare(this.paddingPx, paddingPx) == 0 && this.rotation==rotation) {
             return isReady();
         }
-        MapTransform next = calculate(viewportPx, paddingPx, committed);
+        int oldRotation=this.rotation;this.rotation=rotation;MapTransform next;
+        try{next=calculate(viewportPx,paddingPx,committed);}catch(RuntimeException e){this.rotation=oldRotation;throw e;}
         this.viewportPx = viewportPx;
         this.paddingPx = paddingPx;
         this.transform = next;
@@ -85,6 +91,7 @@ public final class ViewportController {
     public boolean setTransientTransform(MapTransform candidate, long expectedGeneration) {
         if (generation != expectedGeneration || !isReady()) return false;
         ModelChecks.present(candidate, "transient transform");
+        ModelChecks.require(candidate.getRotation()==rotation,"Transient rotation mismatch");
         validateScale(candidate.getScale());
         this.transform = candidate;
         return true;
@@ -103,7 +110,7 @@ public final class ViewportController {
     }
 
     private double validateScale(double scale) {
-        double fit = MapTransform.fitScale(worldBounds, viewportPx, paddingPx);
+        double fit = MapTransform.fitScale(MapTransform.rotatedBounds(worldBounds,rotation), viewportPx, paddingPx);
         ModelChecks.require(scale >= fit * 0.8 && scale <= fit * 8, "Transient zoom outside bounds");
         return fit;
     }
@@ -114,7 +121,7 @@ public final class ViewportController {
         double height = ModelChecks.finite(viewport.getMaxY() - viewport.getMinY());
         double margin = ModelChecks.finite(2 * padding);
         if (width <= margin || height <= margin) return null;
-        return MapTransform.fromViewport(worldBounds, viewport, padding, state);
+        return MapTransform.fromViewport(worldBounds, viewport, padding, state,rotation).clampTo(worldBounds,viewport);
     }
 
     private static boolean sameBounds(BoundingBox a, BoundingBox b) {

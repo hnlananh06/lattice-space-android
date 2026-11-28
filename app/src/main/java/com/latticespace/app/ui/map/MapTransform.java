@@ -9,11 +9,17 @@ import com.latticespace.app.domain.model.geometry.WorldPoint;
  * All screen values are local pixels. Conversion never clamps or flips Y.
  */
 public final class MapTransform {
+    private final int rotation;
     private final double scale;
     private final double offsetX;
     private final double offsetY;
 
     public MapTransform(double scale, double offsetX, double offsetY) {
+        this(scale,offsetX,offsetY,0);
+    }
+
+    public MapTransform(double scale,double offsetX,double offsetY,int rotation) {
+        ModelChecks.require(rotation==0||rotation==90,"Rotation must be 0 or 90");this.rotation=rotation;
         this.scale = positive(scale, "scale");
         this.offsetX = ModelChecks.finite(offsetX);
         this.offsetY = ModelChecks.finite(offsetY);
@@ -23,20 +29,27 @@ public final class MapTransform {
     public double getOffsetX() { return offsetX; }
     public double getOffsetY() { return offsetY; }
 
-    // Scalar variants avoid allocating a point when a caller only needs one component.
-    public double screenX(double worldX) { return ModelChecks.finite(ModelChecks.finite(worldX) * scale + offsetX); }
-    public double screenY(double worldY) { return ModelChecks.finite(ModelChecks.finite(worldY) * scale + offsetY); }
-    public double worldX(double screenX) { return ModelChecks.finite((ModelChecks.finite(screenX) - offsetX) / scale); }
-    public double worldY(double screenY) { return ModelChecks.finite((ModelChecks.finite(screenY) - offsetY) / scale); }
-
-    public ScreenPoint worldToScreen(WorldPoint point) {
-        ModelChecks.present(point, "world point");
-        return new ScreenPoint(screenX(point.getX()), screenY(point.getY()));
+    public int getRotation(){return rotation;}
+    // One-axis overloads retain the T14 zero-rotation contract; rotated clients use pairs.
+    public double screenX(double x){requireUnrotated();return screenX(x,0);}
+    public double screenY(double y){requireUnrotated();return screenY(0,y);}
+    public double worldX(double x){requireUnrotated();return worldX(x,offsetY);}
+    public double worldY(double y){requireUnrotated();return worldY(offsetX,y);}
+    private void requireUnrotated(){if(rotation!=0)throw new IllegalStateException("Rotated transform requires both coordinates");}
+    public double screenX(double x,double y){ModelChecks.finite(x);ModelChecks.finite(y);return ModelChecks.finite((rotation==90?-y:x)*scale+offsetX);}
+    public double screenY(double x,double y){ModelChecks.finite(x);ModelChecks.finite(y);return ModelChecks.finite((rotation==90?x:y)*scale+offsetY);}
+    public double worldX(double x,double y){ModelChecks.finite(x);ModelChecks.finite(y);return ModelChecks.finite(rotation==90?(y-offsetY)/scale:(x-offsetX)/scale);}
+    public double worldY(double x,double y){ModelChecks.finite(x);ModelChecks.finite(y);return ModelChecks.finite(rotation==90?-(x-offsetX)/scale:(y-offsetY)/scale);}
+    public ScreenPoint worldToScreen(WorldPoint p){ModelChecks.present(p,"world point");return new ScreenPoint(screenX(p.getX(),p.getY()),screenY(p.getX(),p.getY()));}
+    public WorldPoint screenToWorld(ScreenPoint p){ModelChecks.present(p,"screen point");return new WorldPoint(worldX(p.getX(),p.getY()),worldY(p.getX(),p.getY()));}
+    public static BoundingBox rotatedBounds(BoundingBox world,int rotation){
+        ModelChecks.require(rotation==0||rotation==90,"Rotation must be 0 or 90");width(world);height(world);
+        return rotation==0?world:new BoundingBox(-world.getMaxY(),world.getMinX(),-world.getMinY(),world.getMaxX());
     }
-
-    public WorldPoint screenToWorld(ScreenPoint point) {
-        ModelChecks.present(point, "screen point");
-        return new WorldPoint(worldX(point.getX()), worldY(point.getY()));
+    public BoundingBox visibleWorldBounds(BoundingBox viewport){
+        double ax=worldX(viewport.getMinX(),viewport.getMinY()),ay=worldY(viewport.getMinX(),viewport.getMinY());
+        double bx=worldX(viewport.getMaxX(),viewport.getMaxY()),by=worldY(viewport.getMaxX(),viewport.getMaxY());
+        return new BoundingBox(Math.min(ax,bx),Math.min(ay,by),Math.max(ax,bx),Math.max(ay,by));
     }
 
     /** Strict fit primitive: an unmeasured/occluded viewport has no valid fit scale. */
@@ -51,19 +64,23 @@ public final class MapTransform {
 
     public static MapTransform fromViewport(BoundingBox world, BoundingBox viewportPx,
                                            double paddingPx, MapViewportState committed) {
+        return fromViewport(world,viewportPx,paddingPx,committed,0);
+    }
+
+    public static MapTransform fromViewport(BoundingBox world,BoundingBox viewportPx,double paddingPx,MapViewportState committed,int rotation) {
         ModelChecks.present(committed, "committed viewport");
-        double scale = positive(fitScale(world, viewportPx, paddingPx) * committed.getRelativeZoom(), "scaled fit");
+        double scale = positive(fitScale(rotatedBounds(world,rotation), viewportPx, paddingPx) * committed.getRelativeZoom(), "scaled fit");
         return new MapTransform(scale,
-                centerX(viewportPx) - scale * committed.getWorldCenter().getX(),
-                centerY(viewportPx) - scale * committed.getWorldCenter().getY());
+                centerX(viewportPx) - scale * (rotation==90?-committed.getWorldCenter().getY():committed.getWorldCenter().getX()),
+                centerY(viewportPx) - scale * (rotation==90?committed.getWorldCenter().getX():committed.getWorldCenter().getY()),rotation);
     }
 
     /** Mathematical pan bound only; gesture ownership and timing belong to T15/T16. */
     public MapTransform clampTo(BoundingBox world, BoundingBox viewportPx) {
-        width(world); height(world); width(viewportPx); height(viewportPx);
+        world=rotatedBounds(world,rotation);width(viewportPx);height(viewportPx);
         return new MapTransform(scale,
                 clampAxis(offsetX, world.getMinX(), world.getMaxX(), viewportPx.getMinX(), viewportPx.getMaxX()),
-                clampAxis(offsetY, world.getMinY(), world.getMaxY(), viewportPx.getMinY(), viewportPx.getMaxY()));
+                clampAxis(offsetY, world.getMinY(), world.getMaxY(), viewportPx.getMinY(), viewportPx.getMaxY()),rotation);
     }
 
     private double clampAxis(double offset, double worldMin, double worldMax, double viewMin, double viewMax) {
@@ -85,8 +102,8 @@ public final class MapTransform {
         ModelChecks.present(newCentroid, "new centroid");
         WorldPoint anchor = screenToWorld(oldCentroid);
         return new MapTransform(nextScale,
-                newCentroid.getX() - nextScale * anchor.getX(),
-                newCentroid.getY() - nextScale * anchor.getY());
+                newCentroid.getX() - nextScale * (rotation==90?-anchor.getY():anchor.getX()),
+                newCentroid.getY() - nextScale * (rotation==90?anchor.getX():anchor.getY()),rotation);
     }
 
     static double positive(double value, String name) {
