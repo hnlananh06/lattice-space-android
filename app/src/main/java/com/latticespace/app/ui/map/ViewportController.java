@@ -97,6 +97,16 @@ public final class ViewportController {
         return true;
     }
 
+    /** Screen delta only; existing rotation-aware clamp remains the single bounds policy. */
+    public boolean panBy(double dx,double dy,long expectedGeneration) {
+        if(generation!=expectedGeneration||!isReady())return false;
+        ModelChecks.finite(dx);ModelChecks.finite(dy);
+        MapTransform old=transform;
+        MapTransform next=new MapTransform(old.getScale(),old.getOffsetX()+dx,old.getOffsetY()+dy,rotation).clampTo(worldBounds,viewportPx,paddingPx);
+        if(Double.compare(old.getOffsetX(),next.getOffsetX())==0&&Double.compare(old.getOffsetY(),next.getOffsetY())==0)return false;
+        return setTransientTransform(next,expectedGeneration);
+    }
+
     /** Immutable payload for a future CommitViewport action; does not dispatch or change committed. */
     public MapViewportState snapshotForCommit() {
         MapTransform current = getTransform();
@@ -121,7 +131,7 @@ public final class ViewportController {
         double height = ModelChecks.finite(viewport.getMaxY() - viewport.getMinY());
         double margin = ModelChecks.finite(2 * padding);
         if (width <= margin || height <= margin) return null;
-        return MapTransform.fromViewport(worldBounds, viewport, padding, state,rotation).clampTo(worldBounds,viewport);
+        return MapTransform.fromViewport(worldBounds, viewport, padding, state,rotation).clampTo(worldBounds,viewport,padding);
     }
 
     private static boolean sameBounds(BoundingBox a, BoundingBox b) {

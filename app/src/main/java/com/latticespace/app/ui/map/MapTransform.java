@@ -83,6 +83,13 @@ public final class MapTransform {
                 clampAxis(offsetY, world.getMinY(), world.getMaxY(), viewportPx.getMinY(), viewportPx.getMaxY()),rotation);
     }
 
+    /** Same clamp policy, with the agreed outer content padding in safe local pixels. */
+    public MapTransform clampTo(BoundingBox world,BoundingBox viewportPx,double paddingPx) {
+        padding(paddingPx);
+        positive(width(viewportPx)-2*paddingPx,"safe width");positive(height(viewportPx)-2*paddingPx,"safe height");
+        return clampTo(world,new BoundingBox(viewportPx.getMinX()+paddingPx,viewportPx.getMinY()+paddingPx,viewportPx.getMaxX()-paddingPx,viewportPx.getMaxY()-paddingPx));
+    }
+
     private double clampAxis(double offset, double worldMin, double worldMax, double viewMin, double viewMax) {
         double extent = ModelChecks.finite((worldMax - worldMin) * scale);
         double viewExtent = viewMax - viewMin;

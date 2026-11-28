@@ -21,8 +21,10 @@ public final class ExploreFragment extends Fragment {
     @Override public void onViewCreated(@NonNull View view,@Nullable Bundle savedInstanceState){
         super.onViewCreated(view,savedInstanceState);
         EventViewModel model=new ViewModelProvider(requireActivity()).get(EventViewModel.class);
+        binding.spatialMap.setSafeInsets(((com.latticespace.app.ui.MainActivity)requireActivity()).getMapSafeInsets());
         binding.retryLoad.setOnClickListener(v->model.dispatch(new Retry()));
         binding.spatialMap.setOnViewportCommandConsumed(id->model.dispatch(new com.latticespace.app.application.action.UiAction.ConsumeViewportCommand(id)));
+        binding.spatialMap.setOnViewportCommitted(viewport->model.dispatch(new com.latticespace.app.application.action.UiAction.CommitViewport(viewport.getRelativeZoom(),viewport.getWorldCenter())));
         model.getState().observe(getViewLifecycleOwner(),this::render);
     }
     private void render(EventUiState state){

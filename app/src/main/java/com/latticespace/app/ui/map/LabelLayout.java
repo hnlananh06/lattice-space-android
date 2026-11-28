@@ -8,8 +8,9 @@ public final class LabelLayout {
     public interface Fits { boolean contains(double left,double top,double right,double bottom); }
     public interface Measurer { Size measure(String text,int role); }
     public static final class Size {
-        public final double width,height;
-        public Size(double width,double height){this.width=width;this.height=height;}
+        public final double width,height,inkLeft,inkTop,inkRight,inkBottom;
+        public Size(double width,double height){this(width,height,-width/2,-height/2,width/2,height/2);}
+        public Size(double width,double height,double l,double t,double r,double b){this.width=width;this.height=height;inkLeft=l;inkTop=t;inkRight=r;inkBottom=b;}
     }
     public static final class Box {
         public final double left,top,right,bottom;
@@ -32,6 +33,8 @@ public final class LabelLayout {
         private final String[] options;
         private final Fits fits;
         private final int[] roles;
+        private boolean visibleInk;
+        public Candidate useVisibleInk(){visibleInk=true;return this;}
         public Candidate(String id,int priority,double x,double y,int role,String[] options,Fits fits){this(id,priority,x,y,role,options,defaultRoles(options.length,role),fits);}
         public Candidate(String id,int priority,double x,double y,int role,String[] options,int[] roles,Fits fits){if(options.length!=roles.length)throw new IllegalArgumentException("Option/font mismatch");this.id=id;this.priority=priority;this.x=x;this.y=y;this.role=role;this.options=options.clone();this.roles=roles.clone();this.fits=fits;}
         private static int[] defaultRoles(int size,int role){int[] result=new int[size];Arrays.fill(result,role);return result;}
@@ -39,10 +42,15 @@ public final class LabelLayout {
     public static final class Placed {
         public final String id,text;
         final String[] lines;
+        final Box collisionBounds;
+        public boolean inside(double l,double t,double r,double b){return collisionBounds.left>=l&&collisionBounds.top>=t&&collisionBounds.right<=r&&collisionBounds.bottom<=b;}
         public final int role;
         public final double left,top,right,bottom;
-        private Placed(Candidate c,String text,int role,double l,double t,double r,double b){id=c.id;this.role=role;this.text=text;lines=text.split("\n",-1);left=l;top=t;right=r;bottom=b;}
+        private Placed(Placed p,double dx,double dy){id=p.id;text=p.text;lines=p.lines;role=p.role;left=p.left+dx;top=p.top+dy;right=p.right+dx;bottom=p.bottom+dy;Box c=p.collisionBounds;collisionBounds=new Box(c.left+dx,c.top+dy,c.right+dx,c.bottom+dy);}
+        private Placed(Candidate c,String text,int role,double l,double t,double r,double b,Box collision){collisionBounds=collision;id=c.id;this.role=role;this.text=text;lines=text.split("\n",-1);left=l;top=t;right=r;bottom=b;}
     }
+    private static Placed translated(Placed p,double dx,double dy){return new Placed(p,dx,dy);}
+    public static Placed[] translate(Placed[] source,double dx,double dy){Placed[] out=new Placed[source.length];for(int i=0;i<source.length;i++)out[i]=translated(source[i],dx,dy);return out;}
     public static List<Placed> layout(List<Candidate> candidates,Measurer measurer,double left,double top,double right,double bottom,double padding,double gap){
         return layout(candidates,measurer,left,top,right,bottom,padding,gap,Collections.emptyList());
     }
@@ -54,10 +62,11 @@ public final class LabelLayout {
             String text=c.options[option];int role=c.roles[option];
             if(text==null||text.isEmpty())continue;
             Size size=measurer.measure(text,role);double l=c.x-size.width/2-padding,t=c.y-size.height/2-padding,r=c.x+size.width/2+padding,b=c.y+size.height/2+padding;
-            if(l<left||t<top||r>right||b>bottom||!c.fits.contains(l,t,r,b))continue;
-            boolean collision=false;for(Box p:reserved)if(l<p.right+gap&&r>p.left-gap&&t<p.bottom+gap&&b>p.top-gap){collision=true;break;}
-            for(Placed p:placed)if(l<p.right+gap&&r>p.left-gap&&t<p.bottom+gap&&b>p.top-gap){collision=true;break;}
-            if(!collision){placed.add(new Placed(c,text,role,l,t,r,b));placedIds.add(c.id);break;}
+            double cl=c.visibleInk?c.x+size.inkLeft-0.5:l,ct=c.visibleInk?c.y+size.inkTop-0.5:t,cr=c.visibleInk?c.x+size.inkRight+0.5:r,cb=c.visibleInk?c.y+size.inkBottom+0.5:b;
+            if(cl<left||ct<top||cr>right||cb>bottom||!c.fits.contains(cl,ct,cr,cb))continue;
+            boolean collision=false;for(Box p:reserved)if(cl<p.right+gap&&cr>p.left-gap&&ct<p.bottom+gap&&cb>p.top-gap){collision=true;break;}
+            for(Placed p:placed)if(cl<p.collisionBounds.right+gap&&cr>p.collisionBounds.left-gap&&ct<p.collisionBounds.bottom+gap&&cb>p.collisionBounds.top-gap){collision=true;break;}
+            if(!collision){placed.add(new Placed(c,text,role,l,t,r,b,new Box(cl,ct,cr,cb)));placedIds.add(c.id);break;}
         }
         return Collections.unmodifiableList(placed);
     }

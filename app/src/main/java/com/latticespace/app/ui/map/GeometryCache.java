@@ -33,7 +33,7 @@ public final class GeometryCache {
             if(screenTransform==t)return;screenTransform=t;
             float ax=(float)t.screenX(bounds.getMinX(),bounds.getMinY()),ay=(float)t.screenY(bounds.getMinX(),bounds.getMinY()),bx=(float)t.screenX(bounds.getMaxX(),bounds.getMaxY()),by=(float)t.screenY(bounds.getMaxX(),bounds.getMaxY());
             screenBounds.set(Math.min(ax,bx),Math.min(ay,by),Math.max(ax,bx),Math.max(ay,by));
-            if(geometry instanceof Polygon){values[0]=t.getRotation()==90?0:(float)t.getScale();values[1]=t.getRotation()==90?-(float)t.getScale():0;values[2]=(float)t.getOffsetX();values[3]=t.getRotation()==90?(float)t.getScale():0;values[4]=t.getRotation()==90?0:(float)t.getScale();values[5]=(float)t.getOffsetY();values[6]=0;values[7]=0;values[8]=1;matrix.setValues(values);path.transform(matrix,screenPath);queryRegion.set(clip);screenRegion.setPath(screenPath,queryRegion);}
+            if(geometry instanceof Polygon){values[0]=t.getRotation()==90?0:(float)t.getScale();values[1]=t.getRotation()==90?-(float)t.getScale():0;values[2]=(float)t.getOffsetX();values[3]=t.getRotation()==90?(float)t.getScale():0;values[4]=t.getRotation()==90?0:(float)t.getScale();values[5]=(float)t.getOffsetY();values[6]=0;values[7]=0;values[8]=1;matrix.setValues(values);path.transform(matrix,screenPath);queryRegion.set((int)Math.floor(screenBounds.left)-1,(int)Math.floor(screenBounds.top)-1,(int)Math.ceil(screenBounds.right)+1,(int)Math.ceil(screenBounds.bottom)+1);screenRegion.setPath(screenPath,queryRegion);}
         }
         /** Label containment only, not a gesture or Place hit-test engine. */
         public boolean containsScreenRect(double l,double top,double r,double b){

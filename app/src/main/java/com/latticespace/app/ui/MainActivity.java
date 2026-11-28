@@ -18,6 +18,8 @@ import com.latticespace.app.databinding.ActivityMainBinding;
 /** Single host for fragment navigation; owns system insets, not business state. */
 public final class MainActivity extends AppCompatActivity {
     private EventViewModel eventViewModel;
+    private Insets mapSafeInsets=Insets.NONE;
+    public Insets getMapSafeInsets(){return mapSafeInsets;}
     public EventViewModel getEventViewModel() { return eventViewModel; }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,11 +40,13 @@ public final class MainActivity extends AppCompatActivity {
         WindowCompat.getInsetsController(getWindow(), binding.getRoot())
                 .setAppearanceLightNavigationBars(true);
 
-        // This host alone applies safe padding. Child fragments do not reapply it.
+        // Single inset owner: the Canvas stays full-bleed; map contents use this safe frame.
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, windowInsets) -> {
             Insets safe = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
-            view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+            mapSafeInsets=safe;
+            com.latticespace.app.ui.map.SpatialMapView map=view.findViewById(com.latticespace.app.R.id.spatial_map);
+            if(map!=null)map.setSafeInsets(safe);
             return WindowInsetsCompat.CONSUMED;
         });
         ViewCompat.requestApplyInsets(binding.getRoot());
