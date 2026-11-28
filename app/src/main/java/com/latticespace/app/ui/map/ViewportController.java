@@ -107,13 +107,31 @@ public final class ViewportController {
         return setTransientTransform(next,expectedGeneration);
     }
 
+    /** Detector factors are incremental: clamp each update, never accumulate excess at a limit.
+     * The shared transform owns centroid anchoring and the same padded safe-frame clamp as pan.
+     */
+    public boolean zoomBy(double factor,ScreenPoint previousCentroid,ScreenPoint currentCentroid,long expectedGeneration) {
+        if(generation!=expectedGeneration||!isReady()||!Double.isFinite(factor)||factor<=0)return false;
+        MapTransform old=transform;
+        double fit=validateScale(old.getScale());
+        double zoom=Math.max(0.8,Math.min(8,getRelativeZoom()*factor));
+        MapTransform next=old.anchor(previousCentroid,currentCentroid,fit*zoom).clampTo(worldBounds,viewportPx,paddingPx);
+        if(Double.compare(old.getScale(),next.getScale())==0&&Double.compare(old.getOffsetX(),next.getOffsetX())==0&&Double.compare(old.getOffsetY(),next.getOffsetY())==0)return false;
+        return setTransientTransform(next,expectedGeneration);
+    }
+
+    /** Derived presentation value for LOD during a gesture; no business-state publication. */
+    public double getRelativeZoom() {
+        MapTransform current=getTransform();
+        return Math.max(0.8,Math.min(8,current.getScale()/validateScale(current.getScale())));
+    }
+
     /** Immutable payload for a future CommitViewport action; does not dispatch or change committed. */
     public MapViewportState snapshotForCommit() {
         MapTransform current = getTransform();
-        double fit = validateScale(current.getScale());
         // Scale was already checked within [fit*0.8,fit*8]. Bound only division rounding,
         // never an out-of-range input scale, to keep endpoint values representable.
-        double zoom = Math.max(0.8, Math.min(8, current.getScale() / fit));
+        double zoom = getRelativeZoom();
         WorldPoint center = current.screenToWorld(new ScreenPoint(
                 MapTransform.centerX(viewportPx), MapTransform.centerY(viewportPx)));
         return new MapViewportState(zoom, center);

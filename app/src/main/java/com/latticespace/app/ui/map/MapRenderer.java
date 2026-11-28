@@ -48,6 +48,7 @@ public final class MapRenderer {
     private int width,height,lod,lastDrawnPlaces;
     private long lastResetCommand;
     private double left,top,right,bottom,worldMargin;
+    private double lastRelativeZoom=Double.NaN;
 
     public MapRenderer(Context context){
         density=context.getResources().getDisplayMetrics().density;padding=context.getResources().getDimension(R.dimen.spacing_xxs);gap=padding;
@@ -64,7 +65,8 @@ public final class MapRenderer {
 
     /** Returns false for feedback, draft-only or other updates that do not change the visible map. */
     public boolean prepare(EventUiState state,MapTransform next,int width,int height){return prepare(state,next,width,height,new Rect(0,0,width,height));}
-    public boolean prepare(EventUiState state,MapTransform next,int width,int height,Rect safeViewport){
+    public boolean prepare(EventUiState state,MapTransform next,int width,int height,Rect safeViewport){return prepare(state,next,width,height,safeViewport,state.getViewport().getRelativeZoom());}
+    public boolean prepare(EventUiState state,MapTransform next,int width,int height,Rect safeViewport,double relativeZoom){
         DiscoveryResult discovery=projection.discover(state,false);
         MapTransform previousTransform=transform;int previousLod=lod;
         boolean dataChanged=geometry.ensure(state.getEventData());
@@ -72,12 +74,12 @@ public final class MapRenderer {
         long command=state.getViewportCommand()==null?0:state.getViewportCommand().getId();
         boolean reset=state.getViewportCommand()!=null&&(state.getViewportCommand().getKind()==ViewportCommand.Kind.RESET||state.getViewportCommand().getKind()==ViewportCommand.Kind.FIT_INITIAL)&&command!=lastResetCommand;
         boolean same=lastState!=null&&!dataChanged&&sameVisitor&&lastDiscovery==discovery&&transform==next&&this.width==width&&this.height==height&&contentViewport.equals(safeViewport)&&lastState.getPresentation().getDisplayMode()==state.getPresentation().getDisplayMode()&&Objects.equals(lastState.getSheet().getFocusedPlaceId(),state.getSheet().getFocusedPlaceId())&&lastState.getRoute().getActiveRoute()==state.getRoute().getActiveRoute()&&!reset;
-        if(same){lastState=state;return false;}
+        if(same&&Double.compare(lastRelativeZoom,relativeZoom)==0){lastState=state;return false;}
         boolean viewportChanged=transform!=next||this.width!=width||this.height!=height||!contentViewport.equals(safeViewport);
         transform=next;this.width=width;this.height=height;contentViewport.set(safeViewport);clip.set(safeViewport);
         double scale=next.getScale();com.latticespace.app.domain.model.geometry.BoundingBox visible=next.visibleWorldBounds(new com.latticespace.app.domain.model.geometry.BoundingBox(clip.left,clip.top,clip.right,clip.bottom));left=visible.getMinX();top=visible.getMinY();right=visible.getMaxX();bottom=visible.getMaxY();worldMargin=24*density/scale;
         if(viewportChanged||dataChanged){geometry.prepareScreen(next,clip);worldDash=new DashPathEffect(new float[]{(float)(4*density/scale),(float)(3*density/scale)},0);}
-        lod=lastState==null||dataChanged||reset?RenderPolicy.initialLod(state.getViewport().getRelativeZoom()):RenderPolicy.nextLod(lod,state.getViewport().getRelativeZoom());
+        lod=lastState==null||dataChanged||reset?RenderPolicy.initialLod(relativeZoom):RenderPolicy.nextLod(lod,relativeZoom);
         if(reset)lastResetCommand=command;
         RouteResult active=state.getRoute().getActiveRoute();
         if(route!=active){route=active;routePath.rewind();Set<String> ids=new HashSet<>();if(active!=null){List<WorldPoint> points=active.getPolyline().getPoints();routePath.moveTo((float)points.get(0).getX(),(float)points.get(0).getY());for(int i=1;i<points.size();i++)routePath.lineTo((float)points.get(i).getX(),(float)points.get(i).getY());ids.add(active.getRequest().getOriginId());ids.addAll(active.getRequest().getOrderedStopIds());}routeIds=ids;}
@@ -86,7 +88,7 @@ public final class MapRenderer {
         boolean translationOnly=previousTransform!=null&&!dataChanged&&sameVisitor&&lastDiscovery==discovery&&previousLod==lod&&previousTransform.getScale()==next.getScale()&&previousTransform.getRotation()==next.getRotation()&&lastState.getPresentation().getDisplayMode()==state.getPresentation().getDisplayMode()&&Objects.equals(lastState.getSheet().getFocusedPlaceId(),state.getSheet().getFocusedPlaceId())&&lastState.getRoute().getActiveRoute()==state.getRoute().getActiveRoute()&&!reset;
         if(translationOnly){double dx=next.getOffsetX()-previousTransform.getOffsetX(),dy=next.getOffsetY()-previousTransform.getOffsetY();labels=LabelLayout.translate(labels,dx,dy);boundaryExclusions.offset((float)dx,(float)dy);for(int i=0;i<iconX.length;i++){iconX[i]+=dx;iconY[i]+=dy;labelX[i]+=dx;labelY[i]+=dy;}}
         else {prepareIconLabelGroups();prepareFacilityIcons();buildLabels();}
-        lastState=state;lastDiscovery=discovery;return true;
+        lastState=state;lastDiscovery=discovery;lastRelativeZoom=relativeZoom;return true;
     }
 
     private void prepareFacilityIcons(){
