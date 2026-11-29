@@ -31,113 +31,446 @@ Phạm vi đề tài là **một sự kiện mô phỏng trên một tầng**, s
 | Giao diện thích ứng | Hỗ trợ màn hình dọc/ngang, giữ trạng thái khi xoay và bố trí nội dung theo vùng an toàn của thiết bị |
 | Hoạt động offline | Sử dụng dataset JSON đóng gói sẵn, không cần đăng nhập hoặc kết nối máy chủ khi sử dụng |
 
-## 2. Hướng dẫn chạy
+## 2. Hướng dẫn cài đặt và chạy dự án
 
-### Môi trường
+### 2.1. Yêu cầu môi trường
 
-| Thành phần | Cấu hình dự án |
+| Thành phần | Yêu cầu |
 | --- | --- |
-| Ngôn ngữ | Java 17 |
-| Giao diện | Android Views/XML, Material Components, View Binding |
-| Android Gradle Plugin / Gradle Wrapper | 8.13.2 / 8.13 |
-| Android SDK | min 26, compile 36, target 36 |
-| SDK Build Tools | 36.0.0 |
-| Thiết bị chạy | Android 8.0/API 26 trở lên hoặc emulator tương ứng |
+| Hệ điều hành | macOS hoặc Windows |
+| IDE | Android Studio |
+| Quản lý mã nguồn | Git |
+| Ngôn ngữ lập trình | Java 17 |
+| JDK | JDK 17 (khuyến nghị Eclipse Temurin) |
+| Android Gradle Plugin | 8.13.2 |
+| Gradle Wrapper | 8.13 |
+| Minimum SDK | API 26 – Android 8.0 |
+| Compile SDK | API 36 |
+| Target SDK | API 36 |
+| Android SDK Build-Tools | 36.0.0 |
+| Android SDK Platform-Tools | ADB |
+| Thiết bị chạy | Android Emulator hoặc thiết bị Android API 26 trở lên |
 
-Cần Android Studio có hỗ trợ AGP của dự án, JDK 17 và Android SDK. Lần build đầu cần mạng để tải Gradle/dependency nếu máy chưa có cache. Không cần API key hoặc máy chủ ứng dụng.
+Dự án đã tích hợp Gradle Wrapper nên không cần cài đặt Gradle riêng.
 
-### Android Studio
+Ứng dụng sử dụng dữ liệu JSON được đóng gói sẵn, không yêu cầu API Key, cơ sở dữ liệu, tài khoản người dùng hoặc máy chủ backend.
 
-1. Clone repository rồi mở thư mục gốc chứa `settings.gradle` và `gradlew`.
-2. Trong SDK Manager, cài **Android SDK Platform 36** và **Build Tools 36.0.0**.
-3. Vào **Settings → Build, Execution, Deployment → Build Tools → Gradle**, chọn **Gradle JDK 17**, rồi **Sync Project with Gradle Files**.
-4. Chọn cấu hình **app**, chọn emulator/thiết bị rồi nhấn **Run ▶**.
+Lần biên dịch đầu tiên cần kết nối Internet để tải Gradle và các thư viện phụ thuộc.
 
-Nếu chưa có cấu hình chạy sau khi Sync thành công: **Run → Edit Configurations → + → Android App**, chọn module `app` và **Launch: Default Activity**. Android Studio có thể tự tạo `local.properties` để lưu đường dẫn SDK riêng của máy; không đưa file này vào Git.
+### 2.2. Chuẩn bị công cụ
 
-### Dòng lệnh trên macOS/Linux
+Cài đặt các công cụ sau:
 
-Đảm bảo `JAVA_HOME` trỏ tới JDK 17 và Android SDK được khai báo qua `ANDROID_HOME` hoặc `local.properties` tại máy:
+- [Git](https://git-scm.com/downloads)
+- [Android Studio](https://developer.android.com/studio)
+- [Eclipse Temurin JDK 17](https://adoptium.net/temurin/releases/?version=17)
+
+Trong Android Studio, truy cập **Tools → SDK Manager**.
+
+Tại tab **SDK Platforms**, cài đặt:
+
+- Android SDK Platform 36.
+
+Tại tab **SDK Tools**, cài đặt:
+
+- Android SDK Build-Tools 36.0.0.
+- Android SDK Platform-Tools.
+- Android SDK Command-line Tools.
+- Android Emulator.
+
+Có thể bật **Show Package Details** để lựa chọn chính xác phiên bản Build-Tools 36.0.0.
+
+### 2.3. Clone mã nguồn từ GitHub
+
+Repository:
+
+https://github.com/hnlananh06/lattice-space-android
+
+Mở Terminal trên macOS hoặc PowerShell trên Windows và thực hiện:
+
+```bash
+git clone https://github.com/hnlananh06/lattice-space-android.git
+cd lattice-space-android
+```
+
+Kiểm tra nhánh hiện tại:
+
+```bash
+git branch --show-current
+```
+
+Nhánh bàn giao chính thức là `main`.
+
+Nếu repository ở chế độ Private, tài khoản GitHub thực hiện clone phải được cấp quyền truy cập.
+
+Sau khi clone, thư mục dự án cần chứa các thành phần chính:
+
+```text
+lattice-space-android/
+├── app/
+├── gradle/
+├── build.gradle
+├── settings.gradle
+├── gradle.properties
+├── gradlew
+├── gradlew.bat
+└── README.md
+```
+
+---
+
+### 2.4. Cài đặt và chạy trên macOS
+
+#### Bước 1 — Cấu hình JDK 17
+
+Mở Terminal tại thư mục gốc của dự án:
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+Kiểm tra:
 
 ```bash
 java -version
 javac -version
-./gradlew --version
-./gradlew :app:assembleDebug
+echo "$JAVA_HOME"
 ```
 
-APK nằm tại `app/build/outputs/apk/debug/app-debug.apk`. Khi đã kết nối đúng một thiết bị/emulator:
+Java và Javac cần sử dụng phiên bản 17.
+
+Nếu hệ thống chưa tìm thấy JDK 17, kiểm tra danh sách JDK đã cài đặt:
+
+```bash
+/usr/libexec/java_home -V
+```
+
+#### Bước 2 — Cấu hình Android SDK
+
+Đường dẫn Android SDK mặc định trên macOS thường là:
+
+```text
+~/Library/Android/sdk
+```
+
+Khai báo biến môi trường:
+
+```bash
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+```
+
+Kiểm tra:
+
+```bash
+echo "$ANDROID_HOME"
+ls "$ANDROID_HOME"
+adb version
+```
+
+Nếu Android SDK được cài đặt tại vị trí khác, xem đường dẫn thực tế trong **Android Studio → Tools → SDK Manager → Android SDK Location** và thay đổi giá trị `ANDROID_HOME` tương ứng.
+
+Có thể lưu cấu hình vào `~/.zshrc` nếu muốn sử dụng cho các phiên Terminal tiếp theo.
+
+#### Bước 3 — Kiểm tra Gradle
+
+```bash
+chmod +x gradlew
+./gradlew --version
+```
+
+Kiểm tra Gradle Wrapper sử dụng Gradle 8.13 và JVM tương thích với JDK 17.
+
+#### Bước 4 — Biên dịch ứng dụng
+
+```bash
+./gradlew clean :app:assembleDebug
+```
+
+Khi quá trình biên dịch thành công, Terminal hiển thị:
+
+```text
+BUILD SUCCESSFUL
+```
+
+Tệp APK được tạo tại:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+#### Bước 5 — Khởi động Android Emulator
+
+Trong Android Studio:
+
+1. Truy cập **Tools → Device Manager**.
+2. Chọn **Create Virtual Device**.
+3. Chọn thiết bị, ví dụ Pixel 9.
+4. Chọn Android System Image, ví dụ Android 15 – API 35.
+5. Sử dụng ARM64 System Image đối với Mac Apple Silicon hoặc x86_64 System Image đối với Mac Intel.
+6. Hoàn tất cấu hình và khởi động emulator.
+
+Kiểm tra thiết bị đã kết nối:
+
+```bash
+adb devices
+```
+
+Ví dụ:
+
+```text
+List of devices attached
+emulator-5554    device
+```
+
+#### Bước 6 — Cài đặt ứng dụng
 
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+Khi cài đặt thành công:
+
+```text
+Success
+```
+
+#### Bước 7 — Khởi chạy Lattice Space
+
+```bash
 adb shell am start -n com.latticespace.app/.ui.MainActivity
 ```
 
-### Chạy trên Windows
+Ứng dụng sẽ được mở trên emulator hoặc thiết bị Android đang kết nối.
 
-#### Cách 1: Dùng Android Studio
+---
 
-1. Cài **JDK 17** và **Android Studio**.
-2. Mở thư mục dự án trong Android Studio.
-3. Vào **Tools → SDK Manager**, cài:
-   - Android SDK Platform **36**.
-   - Android SDK Build-Tools **36.0.0**.
-   - Android SDK Platform-Tools.
-4. Vào **File → Settings → Build, Execution, Deployment → Build Tools → Gradle**, chọn **Gradle JDK 17**.
-5. Chạy **Sync Project with Gradle Files** và chờ hoàn tất.
-6. Vào **Tools → Device Manager**, tạo và khởi động máy ảo Android API 26 trở lên.
-7. Chọn cấu hình **app**, chọn máy ảo rồi nhấn **Run ▶**.
+### 2.5. Cài đặt và chạy trên Windows
 
-Có thể dùng điện thoại thay máy ảo: bật **USB debugging**, kết nối USB và chấp nhận yêu cầu cho phép gỡ lỗi trên điện thoại.
+#### Bước 1 — Mở PowerShell
 
-#### Cách 2: Dùng PowerShell
+Mở thư mục dự án bằng File Explorer.
 
-**Bước 1 — Mở PowerShell tại thư mục dự án**
+Nhấp chuột phải tại thư mục chứa `gradlew.bat`, sau đó chọn **Open in Terminal** hoặc mở PowerShell và chuyển đến thư mục dự án.
 
-Mở thư mục chứa `gradlew.bat` trong File Explorer, nhấp chuột phải và chọn **Open in Terminal**.
+#### Bước 2 — Cấu hình JDK 17
 
-**Bước 2 — Khai báo JDK và Android SDK**
+Xác định đường dẫn thực tế của thư mục JDK 17 đã cài đặt.
 
-Thay đường dẫn JDK bên dưới bằng thư mục JDK 17 trên máy. Thư mục này phải chứa `bin\java.exe`.
+Ví dụ cấu hình:
 
 ```powershell
 $env:JAVA_HOME = "C:\duong-dan-toi-jdk-17"
-$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
-$env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
 ```
 
-Nếu SDK được cài ở vị trí khác, thay giá trị `ANDROID_HOME`. Có thể xem đường dẫn trong **Tools → SDK Manager → Android SDK Location**. Các thiết lập trên chỉ áp dụng cho cửa sổ PowerShell hiện tại.
+Thay `C:\duong-dan-toi-jdk-17` bằng đường dẫn JDK 17 thực tế trên máy.
 
-**Bước 3 — Kiểm tra và build APK**
+Thư mục này phải chứa:
+
+```text
+bin\java.exe
+bin\javac.exe
+```
+
+Kiểm tra:
 
 ```powershell
 java -version
 javac -version
-.\gradlew.bat --version
-.\gradlew.bat :app:assembleDebug
+$env:JAVA_HOME
 ```
 
-Java, Javac và JVM của Gradle phải là **17**. Khi xuất hiện **BUILD SUCCESSFUL**, APK được tạo tại:
+Java và Javac cần sử dụng phiên bản 17.
+
+#### Bước 3 — Cấu hình Android SDK
+
+Đường dẫn Android SDK mặc định trên Windows thường là:
+
+```text
+C:\Users\<Username>\AppData\Local\Android\Sdk
+```
+
+Khai báo biến môi trường trong PowerShell:
+
+```powershell
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+$env:Path = "$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator;$env:Path"
+```
+
+Kiểm tra:
+
+```powershell
+$env:ANDROID_HOME
+Get-ChildItem "$env:ANDROID_HOME"
+adb version
+```
+
+Nếu Android SDK được cài đặt tại vị trí khác, xem đường dẫn trong **Android Studio → Tools → SDK Manager → Android SDK Location** và thay đổi giá trị `ANDROID_HOME`.
+
+Các biến môi trường được khai báo bằng `$env:` chỉ có hiệu lực trong phiên PowerShell hiện tại.
+
+Để lưu cấu hình lâu dài, có thể sử dụng **System Properties → Advanced → Environment Variables**.
+
+#### Bước 4 — Kiểm tra Gradle
+
+```powershell
+.\gradlew.bat --version
+```
+
+Kiểm tra Gradle Wrapper sử dụng Gradle 8.13 và JVM tương thích với JDK 17.
+
+#### Bước 5 — Biên dịch ứng dụng
+
+```powershell
+.\gradlew.bat clean :app:assembleDebug
+```
+
+Khi quá trình biên dịch thành công, PowerShell hiển thị:
+
+```text
+BUILD SUCCESSFUL
+```
+
+Tệp APK được tạo tại:
 
 ```text
 app\build\outputs\apk\debug\app-debug.apk
 ```
 
-**Bước 4 — Cài và mở ứng dụng**
+#### Bước 6 — Khởi động Android Emulator
 
-Khởi động máy ảo hoặc kết nối điện thoại đã bật USB debugging, sau đó chạy:
+Trong Android Studio:
+
+1. Truy cập **Tools → Device Manager**.
+2. Chọn **Create Virtual Device**.
+3. Chọn thiết bị, ví dụ Pixel 9.
+4. Chọn Android System Image, ví dụ Android 15 – API 35.
+5. Chọn System Image phù hợp với kiến trúc CPU.
+6. Hoàn tất cấu hình và khởi động emulator.
+
+Nếu emulator không thể khởi động, kiểm tra tính năng ảo hóa phần cứng trong BIOS/UEFI và Windows Hypervisor Platform.
+
+Kiểm tra thiết bị đã kết nối:
 
 ```powershell
 adb devices
+```
+
+Emulator cần xuất hiện với trạng thái `device`.
+
+#### Bước 7 — Cài đặt ứng dụng
+
+```powershell
 adb install -r .\app\build\outputs\apk\debug\app-debug.apk
+```
+
+Khi cài đặt thành công:
+
+```text
+Success
+```
+
+#### Bước 8 — Khởi chạy Lattice Space
+
+```powershell
 adb shell am start -n com.latticespace.app/.ui.MainActivity
 ```
 
-| Tình huống | Cách xử lý |
+Ứng dụng sẽ được mở trên emulator hoặc thiết bị Android đang kết nối.
+
+---
+
+### 2.6. Chạy trực tiếp bằng Android Studio
+
+Phương pháp này áp dụng cho cả macOS và Windows.
+
+1. Clone repository theo hướng dẫn tại mục 2.3.
+2. Khởi động Android Studio.
+3. Chọn **Open**.
+4. Chọn thư mục gốc `lattice-space-android` chứa `settings.gradle`.
+5. Mở phần cấu hình Gradle:
+   - macOS: **Android Studio → Settings**.
+   - Windows: **File → Settings**.
+6. Truy cập **Build, Execution, Deployment → Build Tools → Gradle**.
+7. Thiết lập **Gradle JDK** là JDK 17.
+8. Chọn **Sync Project with Gradle Files**.
+9. Chờ Gradle tải các thư viện và đồng bộ dự án.
+10. Khởi động emulator từ **Tools → Device Manager**.
+11. Chọn cấu hình chạy `app`.
+12. Chọn emulator hoặc thiết bị Android.
+13. Nhấn **Run** để biên dịch, cài đặt và khởi chạy ứng dụng.
+
+Nếu chưa xuất hiện cấu hình chạy `app` sau khi Gradle Sync thành công:
+
+1. Truy cập **Run → Edit Configurations**.
+2. Chọn **+ → Android App**.
+3. Đặt tên cấu hình là `app`.
+4. Chọn module `app`.
+5. Chọn **Launch: Default Activity**.
+6. Lưu cấu hình và thực hiện Run.
+
+Android Studio có thể tự tạo tệp `local.properties` để lưu đường dẫn Android SDK của máy.
+
+---
+
+### 2.7. Chạy trên thiết bị Android vật lý
+
+Ngoài emulator, ứng dụng có thể được cài đặt trên thiết bị Android đáp ứng Minimum SDK 26.
+
+1. Mở Settings trên điện thoại.
+2. Kích hoạt Developer Options bằng cách nhấn liên tiếp vào Build Number theo hướng dẫn của thiết bị.
+3. Bật USB Debugging.
+4. Kết nối điện thoại với máy tính bằng cáp USB hỗ trợ truyền dữ liệu.
+5. Chấp nhận yêu cầu cho phép USB Debugging.
+6. Kiểm tra kết nối:
+
+```bash
+adb devices
+```
+
+7. Chọn thiết bị trong Android Studio và nhấn Run, hoặc cài đặt APK bằng ADB theo hướng dẫn tương ứng với hệ điều hành.
+
+Nếu có nhiều thiết bị hoặc emulator đang kết nối, sử dụng tham số `-s` để chỉ định thiết bị:
+
+```bash
+adb -s <serial> shell am start -n com.latticespace.app/.ui.MainActivity
+```
+
+Thay `<serial>` bằng mã thiết bị thực tế lấy từ `adb devices`.
+
+---
+
+### 2.8. Xử lý các lỗi thường gặp
+
+| Lỗi | Nguyên nhân và cách xử lý |
 | --- | --- |
-| Thiết bị hiện `unauthorized` | Mở điện thoại và chấp nhận yêu cầu USB debugging |
-| Không thấy thiết bị | Kiểm tra máy ảo, cáp USB hoặc driver USB của điện thoại |
-| Có nhiều thiết bị | Thêm `-s <serial>` sau `adb` ở lệnh cài/mở ứng dụng; lấy serial từ `adb devices` |
+| `Repository not found` | Kiểm tra đường dẫn GitHub và quyền truy cập repository |
+| `SDK location not found` | Khai báo `ANDROID_HOME` hoặc cấu hình Android SDK trong Android Studio |
+| `JAVA_HOME is not set` | Khai báo `JAVA_HOME` trỏ đến thư mục JDK 17 |
+| JDK không tương thích | Kiểm tra `java -version`, `javac -version` và Gradle JDK |
+| `Permission denied: ./gradlew` | Trên macOS, chạy `chmod +x gradlew` |
+| Thiếu Android SDK Platform | Cài đặt Android SDK Platform 36 |
+| Thiếu Android SDK Build-Tools | Cài đặt phiên bản 36.0.0 trong SDK Manager |
+| Chưa chấp nhận giấy phép Android SDK | Cài đặt các thành phần SDK qua SDK Manager và chấp nhận giấy phép |
+| Gradle Sync thất bại | Kiểm tra kết nối Internet, JDK, Android SDK và thông báo lỗi Gradle |
+| `adb: command not found` | Bổ sung thư mục `platform-tools` vào biến môi trường PATH |
+| `no devices/emulators found` | Khởi động emulator hoặc kiểm tra kết nối USB |
+| `device unauthorized` | Chấp nhận yêu cầu USB Debugging trên điện thoại |
+| `more than one device/emulator` | Sử dụng `adb -s <serial>` để chỉ định thiết bị |
+| Emulator không khởi động | Kiểm tra System Image, kiến trúc CPU, ảo hóa phần cứng và cấu hình đồ họa |
+| Không có cấu hình chạy `app` | Thực hiện Gradle Sync, sau đó kiểm tra hoặc tạo Android App Run Configuration |
+
+### 2.9. Lưu ý khi sử dụng
+
+- `local.properties` chứa đường dẫn Android SDK riêng của từng máy nên không được đưa vào Git.
+- Không cần thay đổi mã nguồn để cấu hình đường dẫn SDK hoặc JDK.
+- Không cần cài đặt Gradle riêng vì dự án đã cung cấp Gradle Wrapper.
+- Các thư mục `build/`, `.gradle/` và tệp APK được tạo tự động trong quá trình biên dịch.
+- Ứng dụng có thể hoạt động offline sau khi cài đặt thành công.
+- Dữ liệu lựa chọn và đăng ký là dữ liệu mô phỏng trong phiên sử dụng, không phải giao dịch thực tế.
+
 
 
 ## 3. Cấu trúc cây thư mục mã nguồn
