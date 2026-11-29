@@ -64,10 +64,11 @@ public final class LabelLayout {
             if(text==null||text.isEmpty())continue;
             Size size=measurer.measure(text,role);double l=c.x-size.width/2-padding,t=c.y-size.height/2-padding,r=c.x+size.width/2+padding,b=c.y+size.height/2+padding;
             double cl=c.visibleInk?c.x+size.inkLeft-0.5:l,ct=c.visibleInk?c.y+size.inkTop-0.5:t,cr=c.visibleInk?c.x+size.inkRight+0.5:r,cb=c.visibleInk?c.y+size.inkBottom+0.5:b;
-            if(cl<left||ct<top||cr>right||cb>bottom||!c.fits.contains(cl,ct,cr,cb))continue;
+            if(cl<left||ct<top||cr>right||cb>bottom)continue;
             boolean collision=false;for(Box p:reserved)if(cl<p.right+gap&&cr>p.left-gap&&ct<p.bottom+gap&&cb>p.top-gap){collision=true;break;}
-            for(Placed p:placed)if(cl<p.collisionBounds.right+gap&&cr>p.collisionBounds.left-gap&&ct<p.collisionBounds.bottom+gap&&cb>p.collisionBounds.top-gap){collision=true;break;}
-            if(!collision){placed.add(new Placed(c,text,role,l,t,r,b,new Box(cl,ct,cr,cb)));placedIds.add(c.id);break;}
+            if(!collision)for(Placed p:placed)if(cl<p.collisionBounds.right+gap&&cr>p.collisionBounds.left-gap&&ct<p.collisionBounds.bottom+gap&&cb>p.collisionBounds.top-gap){collision=true;break;}
+            // Region/geometry predicates can be expensive; an occluded candidate is already rejected.
+            if(!collision&&c.fits.contains(cl,ct,cr,cb)){placed.add(new Placed(c,text,role,l,t,r,b,new Box(cl,ct,cr,cb)));placedIds.add(c.id);break;}
         }
         return Collections.unmodifiableList(placed);
     }

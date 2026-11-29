@@ -26,6 +26,18 @@ public final class MapRenderer {
     private int markerCount;
     private final boolean[] routeVisible=new boolean[4];
     private final GeometryCache geometry=new GeometryCache();
+    private final VisiblePlaceBatch placeBatch=new VisiblePlaceBatch();
+    private PlaceCommand[] placeCommands=new PlaceCommand[0];
+    /** Camera-independent drawing instructions, refreshed only for changed semantics/LOD. */
+    private static final class PlaceCommand {
+        final RenderPolicy.Style source;final int fill,fillAlpha,border,borderAlpha;final float strokeDp;final boolean neutralSelected;
+        PlaceCommand(RenderPolicy.Style style,GeometryCache.PlaceEntry entry,int lod,MapDisplayMode mode,boolean onRoute){
+            source=style;boolean ordinary=RenderPolicy.overviewOrdinary(style.visual,entry.place.getType(),lod,style.focus,false,onRoute);
+            fill=RenderPolicy.visibleFill(style.visual,mode,lod,entry.place.getType(),entry.zoneColor,style.focus,false,onRoute);
+            fillAlpha=Math.round(255*style.alpha);border=style.border;borderAlpha=Math.round(255*RenderPolicy.placeBorderAlpha(style.alpha,ordinary));
+            strokeDp=RenderPolicy.placeStrokeDp(style.visual,style.selectedOverlay,ordinary);neutralSelected=style.selectedOverlay&&style.visual==MapVisualState.NOT_APPLICABLE;
+        }
+    }
     private final StateProjection projection=new StateProjection();
     private final Paint fill=new Paint(Paint.ANTI_ALIAS_FLAG),stroke=new Paint(Paint.ANTI_ALIAS_FLAG),icon=new Paint(Paint.ANTI_ALIAS_FLAG),focus=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint[] text=new Paint[6];
@@ -83,7 +95,7 @@ public final class MapRenderer {
         DiscoveryResult discovery=projection.discover(state,false);
         MapTransform previousTransform=transform;int previousLod=lod;
         boolean dataChanged=geometry.ensure(state.getEventData());
-        if(dataChanged)zoneCandidateCache.clear();
+        if(dataChanged){zoneCandidateCache.clear();com.latticespace.app.domain.model.geometry.BoundingBox[] bounds=new com.latticespace.app.domain.model.geometry.BoundingBox[geometry.places.length];for(int i=0;i<bounds.length;i++)bounds[i]=geometry.places[i].shape.bounds;placeBatch.reset(bounds);}
         if(dataChanged)hitEngine=new HitTestEngine(state.getEventData().getFloorPlan());
         boolean sameVisitor=lastState!=null&&lastState.getVisitor().getSelectedIds().equals(state.getVisitor().getSelectedIds())&&lastState.getVisitor().getRegistrationStatusById().equals(state.getVisitor().getRegistrationStatusById());
         long command=state.getViewportCommand()==null?0:state.getViewportCommand().getId();
@@ -93,6 +105,7 @@ public final class MapRenderer {
         boolean viewportChanged=transform!=next||this.width!=width||this.height!=height||!contentViewport.equals(safeViewport);
         transform=next;this.width=width;this.height=height;contentViewport.set(safeViewport);clip.set(safeViewport);
         double scale=next.getScale();com.latticespace.app.domain.model.geometry.BoundingBox visible=next.visibleWorldBounds(new com.latticespace.app.domain.model.geometry.BoundingBox(clip.left,clip.top,clip.right,clip.bottom));left=visible.getMinX();top=visible.getMinY();right=visible.getMaxX();bottom=visible.getMaxY();worldMargin=24*density/scale;
+        placeBatch.prepare(left,top,right,bottom,worldMargin);
         if(viewportChanged||dataChanged){android.os.Trace.beginSection("Lattice.screenProjection");try{geometry.prepareScreen(next,clip);}finally{android.os.Trace.endSection();}}
         if(previousTransform==null||dataChanged||previousTransform.getScale()!=next.getScale())worldDash=new DashPathEffect(new float[]{(float)(RenderPolicy.FOCUS_DASH_DP*density/scale),(float)(RenderPolicy.FOCUS_GAP_DP*density/scale)},0);
         lod=lastState==null||dataChanged||reset?RenderPolicy.initialLod(relativeZoom):RenderPolicy.nextLod(lod,relativeZoom);
@@ -102,9 +115,25 @@ public final class MapRenderer {
         // Viewport-only frames reuse immutable semantic styles and alpha entries.
         boolean semanticChanged=lastState==null||dataChanged||lastState.getEventData()!=state.getEventData()||!sameVisitor||lastDiscovery!=discovery||!Objects.equals(lastState.getSheet().getFocusedPlaceId(),state.getSheet().getFocusedPlaceId());
         if(semanticChanged){
-            styles=new RenderPolicy.Style[geometry.places.length];focused=null;labelAlphas.clear();
-            for(int i=0;i<geometry.places.length;i++){GeometryCache.PlaceEntry e=geometry.places[i];styles[i]=RenderPolicy.style(state,e.place.getId(),projection);labelAlphas.put(e.place.getId(),styles[i].alpha);if(styles[i].focus)focused=e;}
+            boolean all=lastState==null||dataChanged||lastState.getEventData()!=state.getEventData()||!lastDiscovery.getMatchedIds().equals(discovery.getMatchedIds());
+            Set<String> dirty=new HashSet<>();
+            if(all){styles=new RenderPolicy.Style[geometry.places.length];labelAlphas.clear();}
+            else {
+                Set<String> before=lastState.getVisitor().getSelectedIds(),after=state.getVisitor().getSelectedIds();
+                for(String id:before)if(!after.contains(id))dirty.add(id);for(String id:after)if(!before.contains(id))dirty.add(id);
+                Map<String,com.latticespace.app.domain.model.registration.RegistrationStatus> a=lastState.getVisitor().getRegistrationStatusById(),b=state.getVisitor().getRegistrationStatusById();
+                for(String id:a.keySet())if(a.get(id)!=b.get(id))dirty.add(id);for(String id:b.keySet())if(a.get(id)!=b.get(id))dirty.add(id);
+                String oldFocus=lastState.getSheet().getFocusedPlaceId(),newFocus=state.getSheet().getFocusedPlaceId();
+                if(!Objects.equals(oldFocus,newFocus)){dirty.add(oldFocus);dirty.add(newFocus);}
+            }
+            // Keep prior style-array snapshots stable while sharing unchanged immutable entries.
+            if(!all&&!dirty.isEmpty())styles=styles.clone();
+            focused=null;
+            for(int i=0;i<geometry.places.length;i++){GeometryCache.PlaceEntry e=geometry.places[i];String id=e.place.getId();if(all||dirty.contains(id)){styles[i]=RenderPolicy.style(state,id,projection);labelAlphas.put(id,styles[i].alpha);}if(styles[i].focus)focused=e;}
         }
+        boolean rebuildCommands=lastState==null||dataChanged||previousLod!=lod||placeCommands.length!=geometry.places.length||lastState.getPresentation().getDisplayMode()!=state.getPresentation().getDisplayMode()||lastState.getRoute().getActiveRoute()!=active;
+        if(placeCommands.length!=geometry.places.length)placeCommands=new PlaceCommand[geometry.places.length];
+        for(int i=0;i<placeCommands.length;i++)if(rebuildCommands||placeCommands[i].source!=styles[i])placeCommands[i]=new PlaceCommand(styles[i],geometry.places[i],lod,state.getPresentation().getDisplayMode(),routeIds.contains(geometry.places[i].place.getId()));
         boolean translationOnly=previousTransform!=null&&!dataChanged&&sameVisitor&&lastDiscovery==discovery&&previousLod==lod&&previousTransform.getScale()==next.getScale()&&previousTransform.getRotation()==next.getRotation()&&lastState.getPresentation().getDisplayMode()==state.getPresentation().getDisplayMode()&&Objects.equals(lastState.getSheet().getFocusedPlaceId(),state.getSheet().getFocusedPlaceId())&&lastState.getRoute().getActiveRoute()==state.getRoute().getActiveRoute()&&!reset;
         if(translationOnly){double dx=next.getOffsetX()-previousTransform.getOffsetX(),dy=next.getOffsetY()-previousTransform.getOffsetY();labels=LabelLayout.translate(labels,dx,dy);boundaryExclusions.offset((float)dx,(float)dy);for(int i=0;i<iconX.length;i++){iconX[i]+=dx;iconY[i]+=dy;labelX[i]+=dx;labelY[i]+=dy;}}
         else {prepareIconLabelGroups();prepareIndicatorVisibility();prepareFunctionIcons();buildLabels();}
@@ -248,12 +277,12 @@ public final class MapRenderer {
 
         stroke.setPathEffect(null);
         lastDrawnPlaces=0;
-        for(int i=0;i<geometry.places.length;i++){
-            GeometryCache.PlaceEntry e=geometry.places[i];if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;lastDrawnPlaces++;if(e.place.getGeometry() instanceof Point)continue;
-            RenderPolicy.Style style=styles[i];boolean ordinary=RenderPolicy.overviewOrdinary(style.visual,e.place.getType(),lod,style.focus,false,routeIds.contains(e.place.getId()));
-            fill.setColor(RenderPolicy.visibleFill(style.visual,lastState.getPresentation().getDisplayMode(),lod,e.place.getType(),e.zoneColor,style.focus,false,routeIds.contains(e.place.getId())));fill.setAlpha(Math.round(255*style.alpha));e.shape.draw(c,fill);
-            stroke.setColor(style.border);stroke.setAlpha(Math.round(255*RenderPolicy.placeBorderAlpha(style.alpha,ordinary)));stroke.setStrokeWidth(RenderPolicy.placeStrokeDp(style.visual,style.selectedOverlay,ordinary)*density/scale);e.shape.draw(c,stroke);
-            if(style.selectedOverlay&&style.visual==MapVisualState.NOT_APPLICABLE){stroke.setColor(0xff14213d);stroke.setStrokeWidth(2*density/scale);e.shape.draw(c,stroke);}
+        for(int n=0;n<placeBatch.size();n++){
+            int i=placeBatch.indexAt(n);GeometryCache.PlaceEntry e=geometry.places[i];if(!e.shape.visible(left,top,right,bottom,worldMargin))continue;lastDrawnPlaces++;if(e.place.getGeometry() instanceof Point)continue;
+            PlaceCommand command=placeCommands[i];
+            fill.setColor(command.fill);fill.setAlpha(command.fillAlpha);e.shape.draw(c,fill);
+            stroke.setColor(command.border);stroke.setAlpha(command.borderAlpha);stroke.setStrokeWidth(command.strokeDp*density/scale);e.shape.draw(c,stroke);
+            if(command.neutralSelected){stroke.setColor(0xff14213d);stroke.setStrokeWidth(2*density/scale);e.shape.draw(c,stroke);}
         }
         c.restoreToCount(saved);
         // Screen-space dash lengths/width stay readable through zoom and recreation.

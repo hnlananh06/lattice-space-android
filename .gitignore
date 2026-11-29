@@ -22,3 +22,51 @@ Thumbs.db
 keystore.properties
 
 # Keep Gradle Wrapper files in Git when the project is initialized.
+
+# Python tools and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.tmp/
+tmp/
+
+# Additional credentials
+*.p12
+*.pfx
+*.pem
+secrets.properties
+
+# Wrapper binaries are source deliverables, even with broad local ignore rules.
+!gradlew
+!gradlew.bat
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradle/libs.versions.toml
+
+# Local AI Agent configuration
+/AGENTS.md
+/.agents/
+
+# Internal documentation
+/README.md
+/docs/ai-agent-log.md
+/docs/development/*-report.md
+
+# Keep development documentation, tests and dataset tooling local.
+# Tracked files require a separate, authorized index update to stop tracking.
+/docs/
+/app/src/test/
+/app/src/androidTest/
+/tools/
