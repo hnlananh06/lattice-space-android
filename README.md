@@ -405,12 +405,6 @@ Nhãn chỉ hiển thị khi đủ không gian theo quy tắc bố trí, không 
 
 Ứng dụng yêu cầu redraw khi state hiển thị, viewport, kích thước hoặc animation thay đổi. Không duy trì vòng lặp vẽ liên tục khi bản đồ đứng yên. Geometry cache, visibility batch và dữ liệu vẽ được tái sử dụng trong phạm vi hợp lệ của từng cache.
 
-### Kiểm chứng và giới hạn
-
-Hiệu năng được khảo sát bằng thao tác native pan, pinch-to-zoom, selection và animated Reset ở cả Portrait/Landscape trên emulator Pixel 9/API 35; có AVD độ phân giải thấp hơn để đối chiếu. Các lượt đo được tách khỏi quay video, profiler và regression test, sử dụng số liệu thời gian frame từ `gfxinfo` kết hợp quan sát thao tác.
-
-Kết quả vẫn ghi nhận frame chậm trong một số thao tác, đặc biệt pinch/selection. Đối chiếu AVD chưa đủ để quy toàn bộ nguyên nhân cho emulator hoặc GPU. Chưa kiểm chứng trên thiết bị Android vật lý và không khẳng định mọi thao tác luôn đạt 60 FPS. Video demo phục vụ minh họa chức năng, không được dùng thay cho số liệu đo hiệu năng.
-
 ## 9. Video demo
 
 **Liên kết video:** https://drive.google.com/file/d/1BhG4wWyIuBV920dRcIEJvJzzMVUe_eHY/view?usp=sharing
@@ -429,7 +423,6 @@ Bảng dưới tổng hợp các giai đoạn sử dụng AI; không thay thế 
 | --- | --- | --- | --- |
 | Tìm hiểu kiến trúc ứng dụng | Phân tích MVVM/UDF, trách nhiệm các layer, tổ chức package và luồng Action → Reducer → State → UI; hỗ trợ giải thích trước khi triển khai | Giải thích tổng quát có thể chưa khớp ràng buộc riêng của dự án | Đối chiếu với đặc tả và mã nguồn; kiểm tra hướng phụ thuộc, vai trò ViewModel/repository và luồng cập nhật state |
 | Tìm kiếm asset | Hỗ trợ tìm nguồn font Plus Jakarta Sans, tra cứu giấy phép và chuẩn bị tài nguyên đồ họa theo nhận diện của dự án | Asset tham khảo cần kiểm tra giấy phép, khả năng hiển thị tiếng Việt và độ phù hợp khi dùng trên Android | Kiểm tra nguồn font và giấy phép SIL OFL; đóng gói font offline, ghi nguồn trong `app/artwork/NOTICE.md` và kiểm tra hiển thị trên emulator |
-| Tạo bộ test kiểm thử | Sinh/chỉnh sửa JUnit tests cho domain, dữ liệu, state, tọa độ, hit-testing và routing; Android instrumented tests cho gesture, UI và recreation | Test có thể bỏ sót trường hợp biên; thao tác tự động có thể phụ thuộc timing/IME; test PASS không thay thế đánh giá trực quan hoặc đo hiệu năng | Rà soát assertion và trường hợp biên; tái hiện lỗi bằng test trước khi sửa, chạy lại test liên quan và đối chiếu với thao tác thực tế trên emulator |
 | Chuẩn bị nền tảng Android theo kiến trúc đã chốt | Gradle/Version Catalog, Activity/Fragment, resources, manual DI | JDK của IDE không tương thích Gradle; cấu hình CLI không chứng minh IDE đã Sync | Chuyển sang Temurin 17 ổn định; kiểm tra Java/Javac/Gradle JVM; sinh viên chọn JDK và xác nhận Sync/Run |
 | Xây dựng runtime mock, domain và repository | `domain/model`, `data/*`, JSON runtime assets | Dữ liệu mock ban đầu ít đa dạng; cần bảo toàn stable ID, geometry và contract | Thống kê/review dữ liệu; chủ dự án duyệt; kiểm tra checksum, mapping, repository và lỗi tải |
 | Xây dựng state và các luồng ứng dụng | `application/*`, selection/registration, discovery, routing | Nguy cơ state bất nhất, kết quả nền cũ và mất state khi xoay | Kiểm thử reducer/domain/recreation; dùng snapshot bất biến, guard và ViewModel; duyệt luồng trên emulator |
