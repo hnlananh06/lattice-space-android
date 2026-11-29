@@ -12,7 +12,7 @@ public final class StateProjection {
  private static final class Cache {EventData data;Set<String> selected;Map<String,RegistrationStatus> registrations;String query;FilterCriteria filters;DiscoveryResult result;}
  private final Cache appliedCache=new Cache(),draftCache=new Cache();
  private static final class ListCache {EventData data;Collection<String> ids;List<Place> result;}
- private final ListCache selectedCache=new ListCache(),favoriteCache=new ListCache(),registeredCache=new ListCache();
+ private final ListCache selectedCache=new ListCache(),registeredCache=new ListCache();
  private Map<String,RegistrationStatus> lastRegistrations;
  private Set<String> lastRegisteredIds;
  public MapVisualState visual(EventUiState s,String id){Place p=s.getEventData().getFloorPlan().getPlacesById().get(id);if(!p.getCapabilities().isRegistrable())return MapVisualState.NOT_APPLICABLE;if(s.getVisitor().status(id)==RegistrationStatus.REGISTERED)return MapVisualState.REGISTERED;if(availability.resolve(p,s.getVisitor().status(id))==AvailabilityStatus.UNAVAILABLE)return MapVisualState.UNAVAILABLE;return s.getVisitor().getSelectedIds().contains(id)?MapVisualState.SELECTED:MapVisualState.AVAILABLE;}
@@ -23,7 +23,7 @@ public final class StateProjection {
   List<String> ranked=s.getEventData()==null?Collections.emptyList():engine.find(s.getEventData(),q,p->matches(s,p,f));c.data=s.getEventData();c.selected=s.getVisitor().getSelectedIds();c.registrations=s.getVisitor().getRegistrationStatusById();c.query=q;c.filters=f;c.result=new DiscoveryResult(new LinkedHashSet<>(ranked),ranked);return c.result;
  }
  public List<Place> selected(EventUiState s){return places(s,s.getVisitor().getSelectedIds(),selectedCache);}
- public List<Place> favorites(EventUiState s){return places(s,s.getVisitor().getFavoriteIds(),favoriteCache);}
+ public List<Place> favorites(EventUiState s){return Collections.emptyList();}
  public Set<String> registeredIds(EventUiState s){
   Map<String,RegistrationStatus> statuses=s.getVisitor().getRegistrationStatusById();
   if(lastRegisteredIds!=null&&Objects.equals(lastRegistrations,statuses))return lastRegisteredIds;

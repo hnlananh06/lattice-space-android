@@ -7,4 +7,8 @@
         android:id="@+id/explore_fragment"
         android:name="com.latticespace.app.ui.explore.ExploreFragment"
         android:label="@string/explore_title" />
+    <fragment android:id="@+id/personal_space_fragment" android:name="com.latticespace.app.ui.personal.PersonalSpaceFragment" android:label="@string/ui_personal" />
+    <fragment android:id="@+id/my_places_fragment" android:name="com.latticespace.app.ui.personal.MyPlacesFragment" android:label="@string/ui_my_places" />
+    <fragment android:id="@+id/event_information_fragment" android:name="com.latticespace.app.ui.personal.EventInformationFragment" android:label="@string/ui_event_info" />
+    <fragment android:id="@+id/about_fragment" android:name="com.latticespace.app.ui.personal.AboutFragment" android:label="@string/ui_about" />
 </navigation>

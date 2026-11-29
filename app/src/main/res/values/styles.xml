@@ -63,4 +63,7 @@
         <item name="cornerSizeBottomLeft">@dimen/shape_map_object</item>
         <item name="cornerSizeBottomRight">@dimen/shape_map_object</item>
     </style>
+    <style name="TextAppearance.LatticeSpace.LegendTab" parent="TextAppearance.LatticeSpace.Label">
+        <item name="android:textSize">12sp</item>
+    </style>
 </resources>

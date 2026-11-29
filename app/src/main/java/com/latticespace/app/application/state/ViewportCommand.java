@@ -23,5 +23,5 @@ public final class ViewportCommand {
     public Kind getKind() { return kind; }
     public String getPlaceId() { return placeId; }
     public Long getRouteRevision() { return routeRevision; }
-public enum Kind { FIT_INITIAL, RESET, FOCUS, FIT_ROUTE }
+public enum Kind { FIT_INITIAL, RESET, FOCUS, FIT_ROUTE, ZOOM }
 }

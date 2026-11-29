@@ -1,0 +1,8 @@
+<resources>
+    <string name="t28_outside_results">Ngoài kết quả</string>
+    <string name="t28_route">Lộ trình</string>
+    <string name="t28_route_line">Tuyến đường</string>
+    <string name="t28_ordered_stop">Điểm dừng theo thứ tự</string>
+    <string name="t28_zone_summary">Khu %1$s</string>
+    <string name="t28_review_filters">Mở bộ lọc để xem đầy đủ</string>
+</resources>

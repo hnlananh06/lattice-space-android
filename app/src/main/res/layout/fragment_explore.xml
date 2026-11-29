@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
         <com.latticespace.app.ui.map.SpatialMapView
             android:id="@+id/spatial_map"
             android:layout_width="match_parent"
@@ -38,4 +39,17 @@
                 android:text="@string/map_retry"
                 android:visibility="gone" />
         </LinearLayout>
-</FrameLayout>
+    </FrameLayout>
+    <include android:id="@+id/place_explorer" layout="@layout/place_explorer_sheet" />
+    <FrameLayout android:id="@+id/legend_control"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:clickable="true" android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/legend_open" android:visibility="gone">
+        <ImageView android:layout_width="24dp" android:layout_height="24dp"
+            android:layout_gravity="center" android:padding="4dp"
+            android:background="@drawable/map_control_surface"
+            android:elevation="1dp" android:src="@drawable/ic_map_legend"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

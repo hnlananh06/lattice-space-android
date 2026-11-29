@@ -15,6 +15,7 @@ public final class ViewportController {
     private final BoundingBox worldBounds;
     private MapViewportState committed;
     private BoundingBox viewportPx;
+    private BoundingBox contentPx;
     private double paddingPx;
     private int rotation;
     private MapTransform transform;
@@ -55,13 +56,18 @@ public final class ViewportController {
     }
 
     public boolean resize(BoundingBox viewportPx,double paddingPx,int rotation) {
+        return resize(viewportPx,paddingPx,rotation,viewportPx);
+    }
+
+    /** One pan clamp frame, excluding settled overlays. Full safe viewport remains the zoom reference. */
+    public boolean resize(BoundingBox viewportPx,double paddingPx,int rotation,BoundingBox contentPx) {
         ModelChecks.require(rotation==0||rotation==90,"Rotation must be 0 or 90");
         MapTransform.padding(paddingPx);
-        if (sameBounds(this.viewportPx, viewportPx) && Double.compare(this.paddingPx, paddingPx) == 0 && this.rotation==rotation) {
+        if (sameBounds(this.viewportPx, viewportPx) && Double.compare(this.paddingPx, paddingPx) == 0 && this.rotation==rotation && sameBounds(this.contentPx,contentPx)) {
             return isReady();
         }
-        int oldRotation=this.rotation;this.rotation=rotation;MapTransform next;
-        try{next=calculate(viewportPx,paddingPx,committed);}catch(RuntimeException e){this.rotation=oldRotation;throw e;}
+        int oldRotation=this.rotation;BoundingBox oldContent=this.contentPx;this.rotation=rotation;this.contentPx=contentPx;MapTransform next;
+        try{next=calculate(viewportPx,paddingPx,committed);}catch(RuntimeException e){this.rotation=oldRotation;this.contentPx=oldContent;throw e;}
         this.viewportPx = viewportPx;
         this.paddingPx = paddingPx;
         this.transform = next;
@@ -102,21 +108,58 @@ public final class ViewportController {
         if(generation!=expectedGeneration||!isReady())return false;
         ModelChecks.finite(dx);ModelChecks.finite(dy);
         MapTransform old=transform;
-        MapTransform next=new MapTransform(old.getScale(),old.getOffsetX()+dx,old.getOffsetY()+dy,rotation).clampTo(worldBounds,viewportPx,paddingPx);
+        MapTransform next=new MapTransform(old.getScale(),old.getOffsetX()+dx,old.getOffsetY()+dy,rotation).clampTo(worldBounds,contentPx,paddingPx);
         if(Double.compare(old.getOffsetX(),next.getOffsetX())==0&&Double.compare(old.getOffsetY(),next.getOffsetY())==0)return false;
         return setTransientTransform(next,expectedGeneration);
+    }
+
+    /** Detector factors are incremental: clamp each update, never accumulate excess at a limit.
+     * The shared transform owns centroid anchoring and the same padded safe-frame clamp as pan.
+     */
+    public boolean zoomBy(double factor,ScreenPoint previousCentroid,ScreenPoint currentCentroid,long expectedGeneration) {
+        if(generation!=expectedGeneration||!isReady()||!Double.isFinite(factor)||factor<=0)return false;
+        MapTransform old=transform;
+        double fit=validateScale(old.getScale());
+        double zoom=Math.max(0.8,Math.min(8,getRelativeZoom()*factor));
+        MapTransform next=old.anchor(previousCentroid,currentCentroid,fit*zoom).clampTo(worldBounds,contentPx,paddingPx);
+        if(Double.compare(old.getScale(),next.getScale())==0&&Double.compare(old.getOffsetX(),next.getOffsetX())==0&&Double.compare(old.getOffsetY(),next.getOffsetY())==0)return false;
+        return setTransientTransform(next,expectedGeneration);
+    }
+
+    /** Derived presentation value for LOD during a gesture; no business-state publication. */
+    public double getRelativeZoom() {
+        MapTransform current=getTransform();
+        return Math.max(0.8,Math.min(8,current.getScale()/validateScale(current.getScale())));
     }
 
     /** Immutable payload for a future CommitViewport action; does not dispatch or change committed. */
     public MapViewportState snapshotForCommit() {
         MapTransform current = getTransform();
-        double fit = validateScale(current.getScale());
         // Scale was already checked within [fit*0.8,fit*8]. Bound only division rounding,
         // never an out-of-range input scale, to keep endpoint values representable.
-        double zoom = Math.max(0.8, Math.min(8, current.getScale() / fit));
+        double zoom = getRelativeZoom();
         WorldPoint center = current.screenToWorld(new ScreenPoint(
                 MapTransform.centerX(viewportPx), MapTransform.centerY(viewportPx)));
         return new MapViewportState(zoom, center);
+    }
+
+    /** Bounds a previous projection after resize before beginning a new animation. */
+    public MapTransform constrain(MapTransform candidate){
+        if(candidate==null||candidate.getRotation()!=rotation)return getTransform();
+        double fit=MapTransform.fitScale(MapTransform.rotatedBounds(worldBounds,rotation),viewportPx,paddingPx);
+        double scale=Math.max(fit*.8,Math.min(fit*8,candidate.getScale()));
+        return new MapTransform(scale,candidate.getOffsetX(),candidate.getOffsetY(),rotation).clampTo(worldBounds,contentPx,paddingPx);
+    }
+
+    /** Fit a focus/route into the unobscured content frame using the same transform/clamp. */
+    public MapTransform targetForBounds(BoundingBox bounds,BoundingBox available,double maximumZoom) {
+        MapTransform rotated=new MapTransform(1,0,0,rotation);
+        ScreenPoint a=rotated.worldToScreen(new WorldPoint(bounds.getMinX(),bounds.getMinY()));
+        ScreenPoint b=rotated.worldToScreen(new WorldPoint(bounds.getMaxX(),bounds.getMaxY()));
+        double width=Math.max(1e-6,Math.abs(a.getX()-b.getX())),height=Math.max(1e-6,Math.abs(a.getY()-b.getY()));
+        double fit=MapTransform.fitScale(MapTransform.rotatedBounds(worldBounds,rotation),viewportPx,paddingPx);
+        double scale=Math.max(fit*.8,Math.min(fit*Math.min(8,Math.max(.8,maximumZoom)),Math.min((MapTransform.width(available)-2*paddingPx)/width,(MapTransform.height(available)-2*paddingPx)/height)));
+        return new MapTransform(scale,MapTransform.centerX(available)-scale*(a.getX()+b.getX())/2,MapTransform.centerY(available)-scale*(a.getY()+b.getY())/2,rotation).clampTo(worldBounds,contentPx,paddingPx);
     }
 
     private double validateScale(double scale) {
@@ -131,7 +174,8 @@ public final class ViewportController {
         double height = ModelChecks.finite(viewport.getMaxY() - viewport.getMinY());
         double margin = ModelChecks.finite(2 * padding);
         if (width <= margin || height <= margin) return null;
-        return MapTransform.fromViewport(worldBounds, viewport, padding, state,rotation).clampTo(worldBounds,viewport,padding);
+        if(contentPx==null||contentPx.getMaxX()-contentPx.getMinX()<=margin||contentPx.getMaxY()-contentPx.getMinY()<=margin)return null;
+        return MapTransform.fromViewport(worldBounds, viewport, padding, state,rotation).clampTo(worldBounds,contentPx,padding);
     }
 
     private static boolean sameBounds(BoundingBox a, BoundingBox b) {

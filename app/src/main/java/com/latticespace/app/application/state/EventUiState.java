@@ -21,7 +21,6 @@ public final class EventUiState {
     private final ViewportCommand viewportCommand;
     private final DataLoadException loadError;
     private final UndoState selectionUndo;
-    private final UndoState favoriteUndo;
     private final long revision;
     private final long loadGeneration;
     private final long queryGeneration;
@@ -39,7 +38,6 @@ public final class EventUiState {
         viewportCommand=b.viewportCommand;
         loadError=b.loadError;
         selectionUndo=b.selectionUndo;
-        favoriteUndo=b.favoriteUndo;
         revision=b.revision;
         loadGeneration=b.loadGeneration;
         queryGeneration=b.queryGeneration;
@@ -60,7 +58,8 @@ public final class EventUiState {
     public ViewportCommand getViewportCommand(){return viewportCommand;}
     public DataLoadException getLoadError(){return loadError;}
     public UndoState getSelectionUndo(){return selectionUndo;}
-    public UndoState getFavoriteUndo(){return favoriteUndo;}
+    /** Legacy accessor: retired Favorite actions never create undo state. */
+    public UndoState getFavoriteUndo(){return null;}
     public long getRevision(){return revision;}
     public long getLoadGeneration(){return loadGeneration;}
     public long getQueryGeneration(){return queryGeneration;}
@@ -79,7 +78,6 @@ public final class EventUiState {
         public ViewportCommand viewportCommand=null;
         public DataLoadException loadError=null;
         public UndoState selectionUndo=null;
-        public UndoState favoriteUndo=null;
         public long revision=0;
         public long loadGeneration=0;
         public long queryGeneration=0;
@@ -98,7 +96,6 @@ public final class EventUiState {
             viewportCommand=s.viewportCommand;
             loadError=s.loadError;
             selectionUndo=s.selectionUndo;
-            favoriteUndo=s.favoriteUndo;
             revision=s.revision;
             loadGeneration=s.loadGeneration;
             queryGeneration=s.queryGeneration;

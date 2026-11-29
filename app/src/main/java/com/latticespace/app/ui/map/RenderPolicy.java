@@ -15,22 +15,45 @@ public final class RenderPolicy {
         public final float alpha;
         public final MapVisualState visual;
         public final boolean selectedOverlay,favorite,focus;
-        private Style(int fill,int border,float alpha,MapVisualState visual,boolean selected,boolean favorite,boolean focus){this.fill=fill;this.border=border;this.alpha=alpha;this.visual=visual;this.selectedOverlay=selected;this.favorite=favorite;this.focus=focus;}
+        private Style(int fill,int border,float alpha,MapVisualState visual,boolean selected,boolean favorite,boolean focus){this.fill=fill;this.border=border;this.alpha=alpha;this.visual=visual;this.selectedOverlay=selected;this.favorite=false;this.focus=focus;}
     }
     public static Style style(EventUiState state,String id,StateProjection projection){
         Place p=state.getEventData().getFloorPlan().getPlacesById().get(id);
         MapVisualState v=projection.visual(state,id);
-        int fill,border;
-        switch(v){
-            case REGISTERED:fill=0xfff8edcb;border=0xff795b10;break;
-            case SELECTED:fill=0xffdfe8f5;border=0xff14213d;break;
-            case UNAVAILABLE:fill=0xffe5e7eb;border=0xff475569;break;
-            case AVAILABLE:fill=0xffe3f1e9;border=0xff246044;break;
-            default:fill=0xffe8e2d6;border=0xff334155;
+        int fill=semanticFill(v),border=semanticBorder(v);
+        float alpha=projection.discover(state,false).getMatchedIds().contains(id)?1f:FILTER_ALPHA;
+        return new Style(fill,border,alpha,v,state.getVisitor().getSelectedIds().contains(id),false,id.equals(state.getSheet().getFocusedPlaceId()));
+    }
+    public static final int FOCUS_COLOR=0xffdc2626,ROUTE_COLOR=0xff2563eb,ROUTE_START=0xff14213d,ROUTE_STOP=0xffc9a227;
+    public static final float FILTER_ALPHA=.28f,FOCUS_STROKE_DP=2,FOCUS_DASH_DP=4,FOCUS_GAP_DP=3;
+    public static int semanticFill(MapVisualState state){switch(state){case REGISTERED:return 0xfff8edcb;case SELECTED:return 0xffdfe8f5;case UNAVAILABLE:return 0xffe5e7eb;case AVAILABLE:return 0xffe3f1e9;default:return 0xffe8e2d6;}}
+    public static int semanticBorder(MapVisualState state){switch(state){case REGISTERED:return 0xff795b10;case SELECTED:return 0xff14213d;case UNAVAILABLE:return 0xff475569;case AVAILABLE:return 0xff246044;default:return 0xff334155;}}
+    // Owner UI decision, 29/11/2026: legacy mode/LOD arguments remain compatible;
+    // none may select a different color presentation or weaken semantic borders.
+    public static final int ZONE_BACKGROUND_ALPHA=200;
+    public static boolean overviewOrdinary(MapVisualState state,com.latticespace.app.domain.model.place.PlaceType type,int lod,boolean focus,boolean favorite,boolean onRoute){return false;}
+    public static float placeStrokeDp(MapVisualState state,boolean selected,boolean ordinary){return selected||state==MapVisualState.REGISTERED?2:1;}
+    public static float placeBorderAlpha(float alpha,boolean ordinary){return alpha;}
+    public static int visibleFill(MapVisualState state,MapDisplayMode mode,int lod,com.latticespace.app.domain.model.place.PlaceType type,int zoneColor,boolean focus,boolean favorite,boolean onRoute){return semanticFill(state);}
+    /** Compact presentation across Place types; persistent source codes/IDs stay unchanged. */
+    public static String compactCode(String code){
+        if(code.length()<4)return code;
+        int start=1;while(start<code.length()-2&&code.charAt(start)=='0')start++;
+        return code.substring(0,1)+code.substring(start);
+    }
+    /** Owner-approved categorical display palette, shared by Canvas and Legend. */
+    public static int zoneColor(com.latticespace.app.domain.model.spatial.Zone zone){
+        switch(zone.getCode()){
+            case "A":return 0xffc6ddf7;
+            case "B":return 0xffd9e8b4;
+            case "C":return 0xffd5c0ef;
+            case "D":return 0xfff3cda6;
+            case "H":return 0xffefb8cd;
+            case "M":return 0xffb6e1dc;
+            case "L":return 0xfff4e39a;
+            case "S":return 0xffe7b5ae;
+            default:return hex(zone.getOverviewColor());
         }
-        if(state.getPresentation().getDisplayMode()==MapDisplayMode.ZONE)fill=hex(state.getEventData().getFloorPlan().getZonesById().get(p.getZoneId()).getOverviewColor());
-        float alpha=projection.discover(state,false).getMatchedIds().contains(id)?1f:0.28f;
-        return new Style(fill,border,alpha,v,state.getVisitor().getSelectedIds().contains(id),state.getVisitor().getFavoriteIds().contains(id),id.equals(state.getSheet().getFocusedPlaceId()));
     }
     public static int hex(String value){ModelChecks.require(value!=null&&value.matches("#[0-9A-Fa-f]{6}"),"Invalid zone color");return (int)(0xff000000L|Long.parseLong(value.substring(1),16));}
     public static int initialLod(double zoom){validate(zoom);return zoom<1.5?0:zoom<2.5?1:zoom<4?2:3;}

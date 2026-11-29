@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "datasetId": "evt_0001",
-  "revision": "1.0.1",
+  "revision": "1.0.4",
   "details": [
     {
       "placeId": "plc_0001",
@@ -703,12 +703,12 @@
     },
     {
       "placeId": "plc_0035",
-      "description": "Diễn đàn công nghệ — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
-      "exhibitorId": null,
+      "description": "Gian hàng A52 — không gian tham quan giả lập thuộc phân khu A. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "exhibitorId": "exh_0001",
       "imageAssetPath": null,
       "tags": [
-        "CONFERENCE",
-        "H",
+        "BOOTH",
+        "A",
         "MÔ_PHỎNG"
       ],
       "openingHours": {
@@ -717,8 +717,8 @@
       },
       "registrationConfig": {
         "registrationOpen": true,
-        "totalCapacity": 60,
-        "initialAvailableSlots": 60,
+        "totalCapacity": 10,
+        "initialAvailableSlots": 10,
         "unavailableReason": null
       }
     },
@@ -997,12 +997,12 @@
     },
     {
       "placeId": "plc_0049",
-      "description": "Khu ăn uống — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "description": "Khu ăn uống — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
       "exhibitorId": null,
       "imageAssetPath": null,
       "tags": [
         "FACILITY",
-        "S",
+        "M",
         "MÔ_PHỎNG"
       ],
       "openingHours": null,
@@ -1010,12 +1010,12 @@
     },
     {
       "placeId": "plc_0050",
-      "description": "Khu tiếp khách — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "description": "Khu tiếp khách — không gian tham quan giả lập thuộc phân khu M. Nội dung chỉ phục vụ kiểm thử đồ án.",
       "exhibitorId": null,
       "imageAssetPath": null,
       "tags": [
         "FACILITY",
-        "S",
+        "M",
         "MÔ_PHỎNG"
       ],
       "openingHours": null,
@@ -2430,12 +2430,12 @@
     },
     {
       "placeId": "plc_0118",
-      "description": "Khu nghỉ VIP — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "description": "Khu nghỉ VIP — không gian tham quan giả lập thuộc phân khu L. Nội dung chỉ phục vụ kiểm thử đồ án.",
       "exhibitorId": null,
       "imageAssetPath": null,
       "tags": [
         "FACILITY",
-        "S",
+        "L",
         "MÔ_PHỎNG"
       ],
       "openingHours": null,
@@ -3493,12 +3493,12 @@
     },
     {
       "placeId": "plc_0169",
-      "description": "Nhà vệ sinh 01 — không gian tham quan giả lập thuộc phân khu S. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "description": "Nhà vệ sinh 01 — không gian tham quan giả lập thuộc phân khu L. Nội dung chỉ phục vụ kiểm thử đồ án.",
       "exhibitorId": null,
       "imageAssetPath": null,
       "tags": [
         "FACILITY",
-        "S",
+        "L",
         "MÔ_PHỎNG"
       ],
       "openingHours": null,
@@ -3548,12 +3548,12 @@
     },
     {
       "placeId": "plc_0172",
-      "description": "Diễn đàn thiết kế — không gian tham quan giả lập thuộc phân khu H. Nội dung chỉ phục vụ kiểm thử đồ án.",
+      "description": "Diễn đàn thiết kế — không gian tham quan giả lập thuộc phân khu D. Nội dung chỉ phục vụ kiểm thử đồ án.",
       "exhibitorId": null,
       "imageAssetPath": null,
       "tags": [
         "CONFERENCE",
-        "H",
+        "D",
         "MÔ_PHỎNG"
       ],
       "openingHours": {
