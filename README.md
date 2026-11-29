@@ -413,7 +413,7 @@ Kết quả vẫn ghi nhận frame chậm trong một số thao tác, đặc bi�
 
 ## 9. Video demo
 
-**Liên kết video: CHỜ BỔ SUNG.**
+**Liên kết video:** https://drive.google.com/file/d/1BhG4wWyIuBV920dRcIEJvJzzMVUe_eHY/view?usp=sharing
 
 Bản demo đã chuẩn bị dài khoảng **4 phút 56 giây**, có phụ đề thao tác và ghi rõ thiết bị thực hiện là **máy ảo Pixel 9, Android 15/API 35 trên macOS**. Video có cảnh xoay dọc → ngang và ngang → dọc, pan/pinch, chọn địa điểm, tìm kiếm/bộ lọc, đăng ký, chú thích, Reset và tìm đường. Video gồm các chương ghép; cảnh xoay được ghi liên tục trong từng đoạn.
 
