@@ -23,7 +23,7 @@ public class AssetRepositoryInstrumentedTest {
             assertEquals(226,data.getFloorPlan().getPlacesById().size());
             assertEquals(222,data.getNavigationGraph().getNodesById().size());
             assertEquals(230,data.getNavigationGraph().getAccessPointsById().size());
-            assertEquals("1.0.1",data.getMetadata().getRevision());
+            assertEquals("1.0.4",data.getMetadata().getRevision());
             assertNull(data.getEvent().getBannerAssetPath());
         } finally { executor.shutdownNow(); }
     }

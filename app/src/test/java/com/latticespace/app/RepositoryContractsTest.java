@@ -41,7 +41,7 @@ public class RepositoryContractsTest {
  @Test public void unsupportedVersion(){edit("event.json",o->o.addProperty("schemaVersion","9.0.0"));rejected();}
  @Test public void rejectsDesignFixture(){edit("dataset-manifest.json",o->o.addProperty("status","DESIGN_FIXTURE"));rejected();}
  @Test public void hashMismatch(){files.put("event.json",(new String(files.get("event.json"),StandardCharsets.UTF_8)+" ").getBytes(StandardCharsets.UTF_8));rejected();}
- @Test public void revisionMismatch(){edit("event.json",o->o.addProperty("revision","1.0.2"));rejected();}
+ @Test public void revisionMismatch(){edit("event.json",o->o.addProperty("revision","9.9.9"));rejected();}
  @Test public void duplicatePlaceId(){edit("floor-plan.json",o->o.getAsJsonArray("places").get(1).getAsJsonObject().addProperty("id",first(o,"places").get("id").getAsString()));rejected();}
  @Test public void missingZone(){edit("floor-plan.json",o->first(o,"places").addProperty("zoneId","zone_z"));rejected();}
  @Test public void missingDetails(){edit("place-details.json",o->o.getAsJsonArray("details").remove(0));rejected();}

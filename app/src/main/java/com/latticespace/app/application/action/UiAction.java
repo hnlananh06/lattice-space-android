@@ -131,6 +131,10 @@ public interface UiAction {
         public final WorldPoint center;
         public CommitViewport(double zoom, WorldPoint center) {this.zoom=zoom;this.center=center;}
     }
+    final class ZoomViewport implements UiAction {
+        public final double factor;
+        public ZoomViewport(double factor) { this.factor=factor; }
+    }
     final class ResetViewport implements UiAction {
         public ResetViewport() {}
     }

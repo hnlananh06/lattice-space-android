@@ -88,7 +88,8 @@ public final class EventDataValidator {
         }
         // Complete spatial fingerprint additionally protects IDs, topology, winding, holes,
         // graph connectivity/clearance and accepted names; no Boolean geometry in runtime.
-        if(!BaselineContract.SPATIAL_SHA256.equals(CanonicalSpatial.fingerprint(docs.get("floor-plan.json"),docs.get("navigation-graph.json"))))throw new DataLoadException(DataErrorCode.INTEGRITY_MISMATCH,"floor-plan.json/navigation-graph.json","$",null,"Spatial structure differs from approved T07/T08 baseline");
+        String expectedSpatial="1.0.1".equals(manifest.revision)?BaselineContract.SPATIAL_SHA256:"1.0.2".equals(manifest.revision)?BaselineContract.LAYOUT_V2_SHA256:"1.0.3".equals(manifest.revision)?BaselineContract.LAYOUT_V3_SHA256:BaselineContract.LAYOUT_REVISION.equals(manifest.revision)?BaselineContract.LAYOUT_SHA256:null;
+        if(expectedSpatial==null||!expectedSpatial.equals(CanonicalSpatial.fingerprint(docs.get("floor-plan.json"),docs.get("navigation-graph.json"))))throw new DataLoadException(DataErrorCode.INTEGRITY_MISMATCH,"floor-plan.json/navigation-graph.json","$",null,"Spatial structure differs from the approved revision contract");
         return new ValidatedDataset(docs);
     }
     private static Geometry geometry(GeometryDto dto,String file,String field,String id) throws DataLoadException {

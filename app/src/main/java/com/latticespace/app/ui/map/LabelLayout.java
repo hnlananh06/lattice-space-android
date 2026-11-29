@@ -29,11 +29,12 @@ public final class LabelLayout {
     public static final class Candidate {
         public final String id;
         public final int priority,role;
-        public final double x,y;
+        private double x,y;
         private final String[] options;
         private final Fits fits;
         private final int[] roles;
         private boolean visibleInk;
+        void moveTo(double x,double y){this.x=x;this.y=y;}
         public Candidate useVisibleInk(){visibleInk=true;return this;}
         public Candidate(String id,int priority,double x,double y,int role,String[] options,Fits fits){this(id,priority,x,y,role,options,defaultRoles(options.length,role),fits);}
         public Candidate(String id,int priority,double x,double y,int role,String[] options,int[] roles,Fits fits){if(options.length!=roles.length)throw new IllegalArgumentException("Option/font mismatch");this.id=id;this.priority=priority;this.x=x;this.y=y;this.role=role;this.options=options.clone();this.roles=roles.clone();this.fits=fits;}

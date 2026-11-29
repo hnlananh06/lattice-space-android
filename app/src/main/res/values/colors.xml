@@ -15,8 +15,6 @@
     <color name="map_unavailable">#E5E7EB</color>
     <color name="on_map_unavailable">#475569</color>
     <color name="map_facility">#E8E2D6</color>
-    <color name="status_favorite">#FCE7ED</color>
-    <color name="on_status_favorite">#9D174D</color>
     <color name="status_cancelled">#FBE8E5</color>
     <color name="on_status_cancelled">#991B1B</color>
 </resources>

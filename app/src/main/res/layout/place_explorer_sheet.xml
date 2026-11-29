@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.latticespace.app.ui.explore.PlaceExplorerSheet
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:elevation="@dimen/elevation_overlay"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone"
+    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+    app:behavior_draggable="false"
+    app:behavior_hideable="false">
+    <FrameLayout android:id="@+id/sheet_handle" android:layout_width="match_parent" android:layout_height="48dp" android:contentDescription="@string/ui_expand" android:clickable="true" android:focusable="true"><View android:layout_width="32dp" android:layout_height="4dp" android:layout_gravity="center" android:background="#94A3B8" /></FrameLayout>
+    <LinearLayout android:id="@+id/combined_mini" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone">
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/selection_mini"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:visibility="gone"
+        android:textAppearance="@style/TextAppearance.LatticeSpace.Label" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/route_mini"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.LatticeSpace.Label" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/selection_header"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="8dp" android:paddingEnd="8dp">
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/selection_tabs"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:minHeight="48dp"
+            app:tabTextAppearance="@style/TextAppearance.LatticeSpace.Label"
+            app:tabTextColor="@color/brand_secondary"
+            app:tabSelectedTextColor="@color/brand_primary"
+            app:tabIndicatorColor="@color/brand_primary"
+            app:tabIndicatorHeight="2dp"
+            app:tabMinWidth="0dp" app:tabPaddingStart="4dp" app:tabPaddingEnd="4dp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/selection_add"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:minWidth="48dp" android:minHeight="48dp"
+            android:padding="0dp" android:insetLeft="0dp" android:insetRight="0dp"
+            android:text="@string/selection_plus" android:textSize="24sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/selection_close"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:minWidth="48dp" android:minHeight="48dp"
+            android:padding="0dp" android:insetLeft="0dp" android:insetRight="0dp"
+            android:contentDescription="@string/selection_close"
+            android:text="@string/selection_cross" android:textSize="24sp" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/selection_scroll"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_weight="1" android:fillViewport="false"
+        android:clipToPadding="false">
+        <LinearLayout android:id="@+id/selection_content"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:paddingTop="8dp" />
+    </androidx.core.widget.NestedScrollView>
+    <include android:id="@+id/legend_panel" layout="@layout/map_legend_panel" />
+</com.latticespace.app.ui.explore.PlaceExplorerSheet>

@@ -1,0 +1,10 @@
+package com.latticespace.app.ui.personal;
+import android.widget.*;import android.content.Context;import androidx.test.core.app.ActivityScenario;import androidx.test.ext.junit.runners.AndroidJUnit4;import com.latticespace.app.ui.MainActivity;import com.latticespace.app.application.state.*;import org.junit.Test;import org.junit.runner.RunWith;import java.util.*;import static org.junit.Assert.*;
+@RunWith(AndroidJUnit4.class) public class PostedScrollLifecycleInstrumentedTest {
+ static class QueueScroll extends ScrollView {final List<Runnable> queued=new ArrayList<>();int moves;QueueScroll(Context c){super(c);}@Override public boolean post(Runnable r){queued.add(r);return true;}@Override public void scrollTo(int x,int y){moves++;super.scrollTo(x,y);}}
+ static class Page extends PageFragment {protected int title(){return 0;}protected void content(EventUiState s){}}
+ void field(Page p,String name,Object value){try{java.lang.reflect.Field f=PageFragment.class.getDeclaredField(name);f.setAccessible(true);f.set(p,value);}catch(Exception e){throw new AssertionError(e);}}
+ @Test public void restoreCallbackTargetsOnlyItsOriginalView()throws Exception{
+  try(ActivityScenario<MainActivity>s=ActivityScenario.launch(MainActivity.class)){boolean[]ready={false};long end=android.os.SystemClock.uptimeMillis()+20000;while(android.os.SystemClock.uptimeMillis()<end){s.onActivity(a->ready[0]=a.getEventViewModel().getState().getValue().getLoadStatus()==LoadStatus.READY);if(ready[0])break;android.os.SystemClock.sleep(50);}assertTrue(ready[0]);s.onActivity(a->{Page p=new Page();QueueScroll old=new QueueScroll(a),replacement=new QueueScroll(a);p.body=new LinearLayout(a);p.state=a.getEventViewModel().getState().getValue();field(p,"scroll",old);p.redraw();assertEquals(1,old.queued.size());field(p,"scroll",replacement);old.queued.get(0).run();assertEquals("a callback from the previous view must not move a new view",0,replacement.moves);field(p,"scroll",null);p.body=null;old.queued.get(0).run();});}
+ }
+}

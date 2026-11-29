@@ -19,7 +19,8 @@ public final class StateReducer {
     private final StateProjection projection = new StateProjection();
 
     public EventUiState reduce(EventUiState s, UiAction action, long now) {
-        if (action == null) return s;
+        // Favorite was removed from product scope by the owner (T19). Legacy actions are inert.
+        if (action == null || action instanceof ToggleFavorite || action instanceof UndoFavorite) return s;
         EventUiState.Builder b = s.edit();
         long id = s.getRevision() + 1;
         b.revision = id;
@@ -51,7 +52,6 @@ public final class StateReducer {
         } else if(action instanceof ExpireUndo) {
             long token=((ExpireUndo)action).token;boolean changed=false;
             if(s.getSelectionUndo()!=null&&s.getSelectionUndo().getToken()==token&&now>=s.getSelectionUndo().getExpiresAt()){b.selectionUndo=null;changed=true;}
-            if(s.getFavoriteUndo()!=null&&s.getFavoriteUndo().getToken()==token&&now>=s.getFavoriteUndo().getExpiresAt()){b.favoriteUndo=null;changed=true;}
             if(!changed)return s;
         } else if(s.getEventData()==null) {
             return feedback(s,id,FeedbackCode.NOT_READY,null);
@@ -60,17 +60,17 @@ public final class StateReducer {
             FeedbackCode error=selectionError(s,p,true);
             if(error!=null)return feedback(s,id,error,placeId);
             Set<String> selected=new LinkedHashSet<>(s.getVisitor().getSelectedIds());selected.add(placeId);
-            b.visitor=visitor(s,selected,s.getVisitor().getFavoriteIds(),s.getVisitor().getRegistrationStatusById());
+            b.visitor=visitor(selected,s.getVisitor().getRegistrationStatusById());
             b.selectionUndo=touch(b.selectionUndo,placeId);
         } else if(action instanceof RemoveSelection) {
             String placeId=((RemoveSelection)action).id;
             if(place(s,placeId)==null)return feedback(s,id,FeedbackCode.INVALID_PLACE,placeId);
             Set<String> selected=new LinkedHashSet<>(s.getVisitor().getSelectedIds());selected.remove(placeId);
-            b.visitor=visitor(s,selected,s.getVisitor().getFavoriteIds(),s.getVisitor().getRegistrationStatusById());b.selectionUndo=touch(b.selectionUndo,placeId);
+            b.visitor=visitor(selected,s.getVisitor().getRegistrationStatusById());b.selectionUndo=touch(b.selectionUndo,placeId);
         } else if(action instanceof ClearSelection) {
             if(s.getVisitor().getSelectedIds().isEmpty())return s;
             b.selectionUndo=new UndoState(id,now+5000,new ArrayList<>(s.getVisitor().getSelectedIds()),s.getVisitor().getSelectedIds(),Collections.emptySet());
-            b.visitor=visitor(s,Collections.emptySet(),s.getVisitor().getFavoriteIds(),s.getVisitor().getRegistrationStatusById());b.feedback=new UiFeedback(id,FeedbackCode.UNDO_AVAILABLE,null,id);
+            b.visitor=visitor(Collections.emptySet(),s.getVisitor().getRegistrationStatusById());b.feedback=new UiFeedback(id,FeedbackCode.UNDO_AVAILABLE,null,id);
         } else if(action instanceof UndoSelection) {
             UndoState u=s.getSelectionUndo();
             if(!validUndo(u,((UndoSelection)action).token,now))return s;
@@ -79,21 +79,7 @@ public final class StateReducer {
                 if(current.contains(old)){if(!u.getTouchedIds().contains(old))merged.add(old);continue;}
                 if(u.getRemovedIds().contains(old)&&!u.getTouchedIds().contains(old)&&selectionError(s,place(s,old),false)==null)merged.add(old);
             }
-            merged.addAll(current);b.visitor=visitor(s,merged,s.getVisitor().getFavoriteIds(),s.getVisitor().getRegistrationStatusById());b.selectionUndo=null;
-        } else if(action instanceof ToggleFavorite) {
-            String placeId=((ToggleFavorite)action).id;Place p=place(s,placeId);
-            if(p==null)return feedback(s,id,FeedbackCode.INVALID_PLACE,placeId);
-            if(!p.getCapabilities().isFavoritable())return feedback(s,id,FeedbackCode.NOT_FAVORITABLE,placeId);
-            Set<String> favorite=new LinkedHashSet<>(s.getVisitor().getFavoriteIds());
-            boolean removed=!favorite.add(placeId);if(removed)favorite.remove(placeId);
-            b.favoriteUndo=new UndoState(id,now+5000,new ArrayList<>(s.getVisitor().getFavoriteIds()),Collections.singleton(placeId),Collections.emptySet());
-            b.visitor=visitor(s,s.getVisitor().getSelectedIds(),favorite,s.getVisitor().getRegistrationStatusById());b.feedback=new UiFeedback(id,FeedbackCode.UNDO_AVAILABLE,placeId,id);
-        } else if(action instanceof UndoFavorite) {
-            UndoState u=s.getFavoriteUndo();if(!validUndo(u,((UndoFavorite)action).token,now))return s;
-            Set<String> favorite=new LinkedHashSet<>();
-            for(String old:u.getOriginalOrder())if(s.getVisitor().getFavoriteIds().contains(old)||(u.getRemovedIds().contains(old)&&!u.getTouchedIds().contains(old)&&place(s,old)!=null&&place(s,old).getCapabilities().isFavoritable()))favorite.add(old);
-            for(String current:s.getVisitor().getFavoriteIds())if(!u.getRemovedIds().contains(current)||u.getOriginalOrder().contains(current)||u.getTouchedIds().contains(current))favorite.add(current);
-            b.visitor=visitor(s,s.getVisitor().getSelectedIds(),favorite,s.getVisitor().getRegistrationStatusById());b.favoriteUndo=null;
+            merged.addAll(current);b.visitor=visitor(merged,s.getVisitor().getRegistrationStatusById());b.selectionUndo=null;
         } else if(action instanceof RequestRegister || action instanceof RequestCancel) {
             boolean cancel=action instanceof RequestCancel;String placeId=cancel?((RequestCancel)action).id:((RequestRegister)action).id;
             RegistrationService.Result result=registration.transition(place(s,placeId),s.getVisitor().status(placeId),cancel?RegistrationService.Intent.CANCEL:RegistrationService.Intent.REGISTER);
@@ -109,7 +95,7 @@ public final class StateReducer {
             else {
                 Map<String,RegistrationStatus> statuses=new LinkedHashMap<>(s.getVisitor().getRegistrationStatusById());statuses.put(placeId,result.getStatus());
                 Set<String> selected=new LinkedHashSet<>(s.getVisitor().getSelectedIds());if(!cancel)selected.remove(placeId);
-                b.visitor=visitor(s,selected,s.getVisitor().getFavoriteIds(),statuses);b.selectionUndo=touch(b.selectionUndo,placeId);
+                b.visitor=visitor(selected,statuses);b.selectionUndo=touch(b.selectionUndo,placeId);
             }
         } else if(action instanceof DismissConfirmation) {
             if(s.getPendingConfirmation()==null||s.getPendingConfirmation().getToken()!=((DismissConfirmation)action).token)return s;b.pendingConfirmation=null;
@@ -142,6 +128,11 @@ public final class StateReducer {
         } else if(action instanceof TapPlace || action instanceof Locate || action instanceof ClearFocus) {
             String placeId=action instanceof TapPlace?((TapPlace)action).id:action instanceof Locate?((Locate)action).id:null;
             if(placeId!=null&&place(s,placeId)==null)return feedback(s,id,FeedbackCode.INVALID_PLACE,placeId);
+            if(s.getSheet().getContext()==SheetContext.LEGEND&&!(action instanceof Locate)&&!s.getPresentation().isPureMap()){
+                if(placeId==null||Objects.equals(placeId,s.getSheet().getFocusedPlaceId()))b.sheet=new BottomSheetState(SheetContext.LEGEND,s.getSheet().getHeight(),s.getSheet().getTab(),null,withoutFocus(s.getSheet().getPreviousContext()));
+                else b.sheet=new BottomSheetState(SheetContext.PLACE_EXPLORER,SheetHeight.COLLAPSED,SheetTab.INFO,placeId,null);
+                deriveSheet(b);return b.build();
+            }
             if(!s.getPresentation().isPureMap()&&s.getSheet().getContext()!=SheetContext.PLACE_EXPLORER&&s.getSheet().getContext()!=SheetContext.NONE&&!(action instanceof Locate))return s;
             if(action instanceof TapPlace&&!s.getPresentation().isPureMap()&&Objects.equals(placeId,s.getSheet().getFocusedPlaceId()))placeId=null;
             if((action instanceof Locate||s.getPresentation().isPureMap())&&s.getDiscovery().getDraftFilters()!=null)b.discovery=discovery(s,s.getDiscovery().getAppliedFilters(),null);
@@ -159,6 +150,11 @@ public final class StateReducer {
             if(pure)b.sheet=new BottomSheetState(s.getSheet().getContext(),SheetHeight.HIDDEN,s.getSheet().getTab(),s.getSheet().getFocusedPlaceId(),s.getSheet().snapshot());else b.sheet=restore(s);
         } else if(action instanceof CommitViewport) {
             CommitViewport a=(CommitViewport)action;try{b.viewport=new MapViewportState(a.zoom,a.center);}catch(IllegalArgumentException e){return feedback(s,id,FeedbackCode.INVALID_VIEWPORT,null);}
+        } else if(action instanceof ZoomViewport) {
+            double factor=((ZoomViewport)action).factor;
+            if(!Double.isFinite(factor)||factor<=0)return feedback(s,id,FeedbackCode.INVALID_VIEWPORT,null);
+            b.viewport=new MapViewportState(Math.max(.8,Math.min(8,s.getViewport().getRelativeZoom()*factor)),s.getViewport().getWorldCenter());
+            b.viewportCommand=new ViewportCommand(id,ViewportCommand.Kind.ZOOM,null,null);
         } else if(action instanceof ResetViewport) {
             b.viewport=fit(s.getEventData());b.viewportCommand=new ViewportCommand(id,ViewportCommand.Kind.RESET,null,null);
         } else if(action instanceof SetSheetHeight) {
@@ -199,6 +195,7 @@ public final class StateReducer {
             RouteRequest request=result.getRequest();if(!Objects.equals(request.getOriginId(),s.getRoute().getDraft().getOriginId())||!request.getOrderedStopIds().equals(s.getRoute().getDraft().getOrderedStopIds()))return s;
             for(int i=0;i<result.getChosenAccessIds().size();i++){AccessPoint a=s.getEventData().getNavigationGraph().getAccessPointsById().get(result.getChosenAccessIds().get(i));String expected=i==0?request.getOriginId():request.getOrderedStopIds().get(i-1);if(a==null||!a.getPlaceId().equals(expected))return feedback(s,id,FeedbackCode.INVALID_ACTION,null);}
             b.route=new RouteState(s.getRoute().getDraft(),result,RouteStatus.SUCCESS,null,s.getRoute().getRequestRevision());b.viewportCommand=new ViewportCommand(id,ViewportCommand.Kind.FIT_ROUTE,null,s.getRoute().getRequestRevision());
+            if(s.getSheet().getContext()==SheetContext.ROUTE_PLANNER)b.sheet=new BottomSheetState(SheetContext.ROUTE_OVERVIEW,s.getSheet().getHeight(),SheetTab.INFO,null,s.getSheet().getPreviousContext());
         } else if(action instanceof RouteFailed) {
             RouteFailed a=(RouteFailed)action;if(!currentRoute(s,a.requestRevision,a.datasetRevision))return s;
             b.route=new RouteState(s.getRoute().getDraft(),s.getRoute().getActiveRoute(),a.error.getCode()==RouteError.Code.NO_PATH?RouteStatus.NO_PATH:RouteStatus.ERROR,a.error,s.getRoute().getRequestRevision());
@@ -216,15 +213,25 @@ public final class StateReducer {
     }
 
     private static EventUiState feedback(EventUiState s,long id,FeedbackCode code,String placeId){EventUiState.Builder b=s.edit();b.revision=id;b.feedback=new UiFeedback(id,code,placeId,null);return b.build();}
-    private static VisitorState visitor(EventUiState s,Set<String> selected,Set<String> favorite,Map<String,RegistrationStatus> statuses){return new VisitorState(selected,favorite,statuses);}
+    private static VisitorState visitor(Set<String> selected,Map<String,RegistrationStatus> statuses){return new VisitorState(selected,Collections.emptySet(),statuses);}
     private static Place place(EventUiState s,String id){return s.getEventData()==null?null:s.getEventData().getFloorPlan().getPlacesById().get(id);}
+    /** Read-only access to the exact AddSelection guard; UI must still dispatch the action. */
+    public FeedbackCode addSelectionError(EventUiState state,String placeId){
+        if(state.getEventData()==null)return FeedbackCode.NOT_READY;
+        return selectionError(state,place(state,placeId),true);
+    }
     private FeedbackCode selectionError(EventUiState s,Place p,boolean filter){if(p==null)return FeedbackCode.INVALID_PLACE;if(!p.getCapabilities().isSelectable())return FeedbackCode.NOT_SELECTABLE;if(s.getVisitor().status(p.getId())==RegistrationStatus.REGISTERED)return FeedbackCode.ALREADY_REGISTERED;if(p.getCapabilities().isRegistrable()&&availability.resolve(p,s.getVisitor().status(p.getId()))!=AvailabilityStatus.AVAILABLE)return FeedbackCode.NO_SLOTS;if(filter&&s.getVisitor().getSelectedIds().contains(p.getId()))return FeedbackCode.ALREADY_SELECTED;if(filter&&!projection.discover(s,false).getMatchedIds().contains(p.getId()))return FeedbackCode.OUTSIDE_FILTER;return null;}
     private static UndoState touch(UndoState u,String id){return u==null?null:u.touch(id);}
     private static boolean validUndo(UndoState u,long token,long now){return u!=null&&u.getToken()==token&&now<u.getExpiresAt();}
     private static DiscoveryState discovery(EventUiState s,FilterCriteria applied,FilterCriteria draft){return new DiscoveryState(s.getDiscovery().getQueryText(),s.getDiscovery().getAppliedQuery(),applied,draft);}
     private static boolean validFilters(EventUiState s,FilterCriteria f){return f!=null&&s.getEventData().getFloorPlan().getZonesById().keySet().containsAll(f.getZoneIds());}
     private static MapViewportState fit(EventData data){BoundingBox box=data.getFloorPlan().getBoundary().getBounds();return new MapViewportState(1,new WorldPoint((box.getMinX()+box.getMaxX())/2,(box.getMinY()+box.getMaxY())/2));}
-    private static BottomSheetState temporary(EventUiState s,SheetContext context){SheetContextSnapshot previous=s.getSheet().getContext()==SheetContext.FILTER||s.getSheet().getContext()==SheetContext.LEGEND?s.getSheet().getPreviousContext():s.getSheet().snapshot();return new BottomSheetState(context,SheetHeight.COLLAPSED,s.getSheet().getTab(),null,previous);}
+    private static SheetContextSnapshot withoutFocus(SheetContextSnapshot snapshot){
+        if(snapshot==null)return null;
+        boolean emptyInfo=snapshot.getContext()==SheetContext.PLACE_EXPLORER&&snapshot.getTab()==SheetTab.INFO;
+        return new SheetContextSnapshot(emptyInfo?SheetContext.NONE:snapshot.getContext(),emptyInfo?SheetHeight.HIDDEN:snapshot.getHeight(),snapshot.getTab(),null,withoutFocus(snapshot.getPreviousContext()));
+    }
+    private static BottomSheetState temporary(EventUiState s,SheetContext context){SheetContextSnapshot previous=s.getSheet().getContext()==SheetContext.FILTER||s.getSheet().getContext()==SheetContext.LEGEND?s.getSheet().getPreviousContext():s.getSheet().snapshot();return new BottomSheetState(context,SheetHeight.COLLAPSED,s.getSheet().getTab(),context==SheetContext.LEGEND?s.getSheet().getFocusedPlaceId():null,previous);}
     private static BottomSheetState restore(EventUiState s){return restore(s.getEventData(),s.getRoute(),s.getDiscovery(),s.getSheet().getPreviousContext());}
     private static BottomSheetState restore(EventData data,RouteState route,DiscoveryState discovery,SheetContextSnapshot p){
         while(p!=null){
@@ -247,5 +254,5 @@ public final class StateReducer {
         }
     }
     private static boolean currentRoute(EventUiState s,long revision,String dataset){return s.getRoute().getStatus()==RouteStatus.CALCULATING&&s.getRoute().getRequestRevision()==revision&&s.getEventData().getMetadata().getRevision().equals(dataset);}
-    private static RouteError routeGuard(EventUiState s,RouteDraft draft,boolean calculate){if(draft.getOriginId()==null&&calculate)return new RouteError(RouteError.Code.ORIGIN_REQUIRED,"Choose origin");if(draft.getOrderedStopIds().isEmpty()&&calculate)return new RouteError(RouteError.Code.DESTINATION_REQUIRED,"Choose destination");List<String> ids=new ArrayList<>(draft.getOrderedStopIds());if(draft.getOriginId()!=null)ids.add(draft.getOriginId());for(String id:ids){Place p=place(s,id);if(p==null)return new RouteError(RouteError.Code.INVALID_PLACE,"Unknown place");if(!p.getCapabilities().isNavigable())return new RouteError(RouteError.Code.NOT_NAVIGABLE,"Place is not navigable");if(p.getAccessPointIds().isEmpty())return new RouteError(RouteError.Code.NO_ACCESS_POINT,"Place has no access");}return null;}
+    private static RouteError routeGuard(EventUiState s,RouteDraft draft,boolean calculate){if(draft.getOrderedStopIds().size()>RoutingEngine.MAX_STOPS)return new RouteError(RouteError.Code.TOO_MANY_STOPS,"Choose at most three stops, excluding origin");if(draft.getOriginId()==null&&calculate)return new RouteError(RouteError.Code.ORIGIN_REQUIRED,"Choose origin");if(draft.getOrderedStopIds().isEmpty()&&calculate)return new RouteError(RouteError.Code.DESTINATION_REQUIRED,"Choose destination");List<String> ids=new ArrayList<>(draft.getOrderedStopIds());if(draft.getOriginId()!=null)ids.add(draft.getOriginId());for(String id:ids){Place p=place(s,id);if(p==null)return new RouteError(RouteError.Code.INVALID_PLACE,"Unknown place");if(!p.getCapabilities().isNavigable())return new RouteError(RouteError.Code.NOT_NAVIGABLE,"Place is not navigable");if(p.getAccessPointIds().isEmpty())return new RouteError(RouteError.Code.NO_ACCESS_POINT,"Place has no access");}return null;}
 }

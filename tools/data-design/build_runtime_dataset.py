@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build reviewed T10 mock business data over unchanged, verified T08 spatial data.
+"""Build reviewed runtime data from verified T08 sources and an owner-approved layout revision.
 
 No randomness, clock, baseline generation or design-source writes. Existing accepted
-place/zone names are retained. All organizations and business content are fictional.
+place/zone names are retained except the explicit reviewed layout delta. All organizations and business content are fictional.
 """
 import argparse
 import copy
@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DESIGN = ROOT / 'docs/architecture/data-state-design/fixtures'
 BASELINE = ROOT / 'docs/architecture/map-design/spatial-candidate.json'
 NAMES = ('event', 'floor-plan', 'place-details', 'navigation-graph')
-REVISION = '1.0.1'
+LAYOUT = ROOT / 'tools/data-design/runtime-layout-v1.0.4.json'
+REVISION = '1.0.4'
 
 
 def digest(data):
@@ -37,6 +38,22 @@ def generate(output):
             raise ValueError('Design fixture payload hash mismatch: ' + name)
         source[name] = json.loads(raw)
         source[name]['revision'] = REVISION
+    # Explicit owner-authorized delta; historical fixtures/IDs/physical footprints stay intact.
+    layout = json.loads(LAYOUT.read_text())
+    if layout['revision'] != REVISION:
+        raise ValueError('Layout revision mismatch')
+    for group in ('places', 'zoneRegions'):
+        pending = dict(layout[group])
+        for value in source['floor-plan'][group]:
+            value.update(pending.pop(value['id'], {}))
+        if pending:
+            raise ValueError('Layout references unknown stable IDs')
+    existing_region_ids = {r['id'] for r in source['floor-plan']['zoneRegions']}
+    for region in layout.get('addedZoneRegions', []):
+        if region['id'] in existing_region_ids:
+            raise ValueError('Duplicate added region ID')
+        existing_region_ids.add(region['id'])
+        source['floor-plan']['zoneRegions'].append(copy.deepcopy(region))
     event = source['event']
     event.update(name='Lattice Space — Triển lãm kết nối giả lập 2026',
                  description='Sự kiện và mọi đơn vị trưng bày đều là dữ liệu mô phỏng phục vụ đồ án; không đại diện tổ chức hoặc sự kiện có thật.',
@@ -71,6 +88,7 @@ def generate(output):
     payload = {name + '.json': (json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode('utf-8')
                for name, value in source.items()}
     manifest = copy.deepcopy(manifest)
+    manifest['counts']['zoneRegions'] = len(source['floor-plan']['zoneRegions'])
     manifest.update(status='RUNTIME_MOCK', revision=REVISION,
                     fileSha256={name: digest(value) for name, value in payload.items()})
     payload['dataset-manifest.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False) + '\n').encode('utf-8')

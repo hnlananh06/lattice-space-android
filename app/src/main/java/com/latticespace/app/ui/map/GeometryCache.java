@@ -52,7 +52,7 @@ public final class GeometryCache {
         boolean visible(double l,double t,double r,double b,double margin){return bounds.getMaxX()+margin>=l&&bounds.getMinX()-margin<=r&&bounds.getMaxY()+margin>=t&&bounds.getMinY()-margin<=b;}
     }
     static final class PlaceEntry {final Place place;final Shape shape;int zoneColor;Path directionalIcon;PlaceEntry(Place p){place=p;shape=new Shape(p.getGeometry());}}
-    static final class ZoneEntry {final Zone zone;final Shape shape;final double area;final int color,borderColor;final Path fillPath=new Path();ZoneEntry(Zone z,ZoneRegion r){zone=z;color=RenderPolicy.hex(z.getOverviewColor());float[] hsv=new float[3];Color.colorToHSV(color,hsv);hsv[1]=Math.max(0.36f,hsv[1]*2.6f);hsv[2]*=0.53f;borderColor=Color.HSVToColor(hsv);shape=new Shape(r.getGeometry());area=r.getGeometry().area();}}
+    static final class ZoneEntry {final Zone zone;final Shape shape;final double area;final int color,borderColor;final Path fillPath=new Path(),boundaryPath=new Path(),screenBoundaryPath=new Path(),strokePath=new Path(),screenStrokePath=new Path();final List<List<WorldPoint>> boundaryRings=new ArrayList<>();final Region boundaryRegion=new Region(),boundaryQuery=new Region();final RectF boundaryBounds=new RectF();boolean boundaryOwner;ZoneEntry(Zone z,ZoneRegion r){zone=z;color=RenderPolicy.zoneColor(z);borderColor=MapGlyphs.zoneBorder(color);shape=new Shape(r.getGeometry());area=r.getGeometry().area();}}
     static final class WallEntry {final Shape shape;final double thickness;WallEntry(Wall w){shape=new Shape(w.getCenterline());thickness=w.getThickness();}}
     PlaceEntry[] places=new PlaceEntry[0];
     ZoneEntry[] regions=new ZoneEntry[0],labelZones=new ZoneEntry[0];
@@ -64,26 +64,48 @@ public final class GeometryCache {
     public boolean ensure(EventData data){
         String next=data.getMetadata().getDatasetId()+":"+data.getMetadata().getRevision()+":"+data.getMetadata().getFileSha256().get("floor-plan.json")+":"+data.getMetadata().getFileSha256().get("navigation-graph.json");if(next.equals(key))return false;
         FloorPlan f=data.getFloorPlan();boundary=new Shape(f.getBoundary());walkable=new Shape(f.getWalkableArea());
-        places=new PlaceEntry[f.getPlacesById().size()];int i=0;for(Place p:f.getPlacesById().values()){PlaceEntry entry=new PlaceEntry(p);entry.zoneColor=RenderPolicy.hex(f.getZonesById().get(p.getZoneId()).getOverviewColor());entry.directionalIcon=directionalIcon(data,p);places[i++]=entry;}
+        places=new PlaceEntry[f.getPlacesById().size()];int i=0;for(Place p:f.getPlacesById().values()){PlaceEntry entry=new PlaceEntry(p);entry.zoneColor=RenderPolicy.zoneColor(f.getZonesById().get(p.getZoneId()));entry.directionalIcon=directionalIcon(data,p);places[i++]=entry;}
         regions=new ZoneEntry[f.getRegions().size()];Map<String,ZoneEntry> largest=new LinkedHashMap<>();i=0;for(ZoneRegion r:f.getRegions()){ZoneEntry entry=new ZoneEntry(f.getZonesById().get(r.getZoneId()),r);regions[i++]=entry;ZoneEntry old=largest.get(r.getZoneId());if(old==null||old.area<entry.area)largest.put(r.getZoneId(),entry);}labelZones=largest.values().toArray(new ZoneEntry[0]);
         walkways=new Shape[f.getWalkways().size()];i=0;for(Walkway w:f.getWalkways())walkways[i++]=new Shape(w.getGeometry());
         obstacles=new Shape[f.getObstacles().size()];i=0;for(Obstacle o:f.getObstacles())obstacles[i++]=new Shape(o.getGeometry());
         walls=new WallEntry[f.getWalls().size()];i=0;for(Wall w:f.getWalls())walls[i++]=new WallEntry(w);
-        // Boolean operations happen once per immutable dataset revision, never in draw().
-        Map<String,Path> footprints=new HashMap<>();
-        for(PlaceEntry place:places){Path union=footprints.get(place.place.getZoneId());if(union==null){union=new Path();footprints.put(place.place.getZoneId(),union);}union.op(place.shape.footprint(),Path.Op.UNION);}
-        Path corridors=walkable.footprint();for(Shape walkway:walkways)corridors.op(walkway.footprint(),Path.Op.UNION);
-        Path boundaryPath=boundary.footprint();
+        // Owner-approved T19 revision: fill all free interior space, including internal walkways.
+        // Occupied footprints remain excluded so dimmed semantic fills never blend with zone colors.
+        // Boolean operations stay cached per dataset revision; polygon holes are preserved.
+        Path occupied=new Path();for(PlaceEntry place:places)occupied.op(place.shape.footprint(),Path.Op.UNION);
+        Path floorBoundary=boundary.footprint();
+        Map<String,ZoneEntry> outlines=new LinkedHashMap<>();
         for(ZoneEntry zone:regions){
-            Path footprint=footprints.get(zone.zone.getId());if(footprint==null)continue;
-            zone.fillPath.set(zone.shape.path);zone.fillPath.op(footprint,Path.Op.INTERSECT);
-            zone.fillPath.op(boundaryPath,Path.Op.INTERSECT);zone.fillPath.op(corridors,Path.Op.DIFFERENCE);
+            ZoneEntry owner=outlines.get(zone.zone.getId());
+            if(owner==null){zone.boundaryOwner=true;zone.boundaryPath.set(zone.shape.path);outlines.put(zone.zone.getId(),zone);}
+            else owner.boundaryPath.op(zone.shape.path,Path.Op.UNION);
         }
+        for(ZoneEntry zone:outlines.values()){
+            zone.boundaryPath.op(floorBoundary,Path.Op.INTERSECT);
+            zone.fillPath.set(zone.boundaryPath);zone.fillPath.op(occupied,Path.Op.DIFFERENCE);
+            // Cache actual union contours once. Linear polygons stay linear; contour breaks stay separate.
+            float[] points=zone.boundaryPath.approximate(0.001f);List<WorldPoint> ring=null;float previous=-1;
+            for(int n=0;n<points.length;n+=3){
+                if(ring==null||points[n]==previous){if(ring!=null&&ring.size()>2)zone.boundaryRings.add(ring);ring=new ArrayList<>();}
+                WorldPoint point=new WorldPoint(points[n+1],points[n+2]);if(ring.isEmpty()||!point.equals(ring.get(ring.size()-1)))ring.add(point);previous=points[n];
+            }
+            if(ring!=null&&ring.size()>2)zone.boundaryRings.add(ring);
+        }
+        List<ZoneBoundaryLines.Edge> edges=new ArrayList<>();
+        for(ZoneEntry zone:outlines.values())for(List<WorldPoint> ring:zone.boundaryRings)for(int n=0;n<ring.size();n++)edges.add(new ZoneBoundaryLines.Edge(zone.zone.getId(),ring.get(n),ring.get((n+1)%ring.size())));
+        Map<String,List<ZoneBoundaryLines.Edge>> byZone=new LinkedHashMap<>();
+        for(ZoneBoundaryLines.Edge edge:ZoneBoundaryLines.unique(edges))byZone.computeIfAbsent(edge.owner,k->new ArrayList<>()).add(edge);
+        for(ZoneEntry zone:outlines.values())for(List<WorldPoint> chain:ZoneBoundaryLines.chains(byZone.getOrDefault(zone.zone.getId(),Collections.emptyList()))){
+            WorldPoint first=chain.get(0);zone.strokePath.moveTo((float)first.getX(),(float)first.getY());
+            for(int n=1;n<chain.size();n++){WorldPoint point=chain.get(n);zone.strokePath.lineTo((float)point.getX(),(float)point.getY());}
+            WorldPoint last=chain.get(chain.size()-1);if(Math.hypot(first.getX()-last.getX(),first.getY()-last.getY())<0.0001)zone.strokePath.close();
+        }
+        labelZones=outlines.values().toArray(new ZoneEntry[0]);
         key=next;builds++;return true;
     }
     /** Derive an inward vector from the door's actual walkway edge; invert for EXIT.
      * Pre-rotate the unit glyph once, leaving the marker frame/text upright. */
-    private static Path directionalIcon(EventData data,Place place){
+    static Path directionalIcon(EventData data,Place place){
         boolean entrance=place.getSubtype()==PlaceSubtype.ENTRANCE;
         if(!entrance&&place.getSubtype()!=PlaceSubtype.EXIT)return null;
         for(String id:place.getAccessPointIds()){
@@ -102,30 +124,25 @@ public final class GeometryCache {
         }
         return null;
     }
-    void prepareScreen(MapTransform transform,Rect clip){for(PlaceEntry p:places)p.shape.prepareScreen(transform,clip);for(ZoneEntry z:regions)z.shape.prepareScreen(transform,clip);for(Shape o:obstacles)o.prepareScreen(transform,clip);}
+    private final Matrix boundaryMatrix=new Matrix();
+    void prepareScreen(MapTransform transform,Rect clip){
+        boundaryMatrix.setRotate(transform.getRotation());boundaryMatrix.postScale((float)transform.getScale(),(float)transform.getScale());boundaryMatrix.postTranslate((float)transform.getOffsetX(),(float)transform.getOffsetY());
+        for(PlaceEntry p:places)p.shape.prepareScreen(transform,clip);
+        for(ZoneEntry z:regions){z.shape.prepareScreen(transform,clip);if(z.boundaryOwner){z.boundaryPath.transform(boundaryMatrix,z.screenBoundaryPath);z.strokePath.transform(boundaryMatrix,z.screenStrokePath);z.screenBoundaryPath.computeBounds(z.boundaryBounds,true);z.boundaryQuery.set((int)Math.floor(z.boundaryBounds.left)-1,(int)Math.floor(z.boundaryBounds.top)-1,(int)Math.ceil(z.boundaryBounds.right)+1,(int)Math.ceil(z.boundaryBounds.bottom)+1);z.boundaryRegion.setPath(z.screenBoundaryPath,z.boundaryQuery);}}
+        for(Shape o:obstacles)o.prepareScreen(transform,clip);
+    }
     boolean freeScreenRect(double l,double t,double r,double b){
         for(PlaceEntry place:places)if(place.shape.intersectsScreenRect(l,t,r,b))return false;
         for(Shape obstacle:obstacles)if(obstacle.intersectsScreenRect(l,t,r,b))return false;
         return true;
     }
-    /** Keep the actual glyph clear of edges; nearby whitespace must belong to this zone's
-     * nearest footprint, with ties between different zones rejected. */
+    /** Fit the glyph inside the cached zone union, clear of other zones and partial Place overlaps. */
     boolean zoneLabelFits(ZoneEntry zone,double l,double t,double r,double b,double reach){
-        boolean within=zone.shape.containsScreenRect(l,t,r,b),interior=false;
+        zone.boundaryQuery.set((int)Math.floor(l),(int)Math.floor(t),(int)Math.ceil(r),(int)Math.ceil(b));
+        zone.boundaryQuery.op(zone.boundaryRegion,Region.Op.DIFFERENCE);if(!zone.boundaryQuery.isEmpty())return false;
         for(Shape obstacle:obstacles)if(obstacle.intersectsScreenRect(l,t,r,b))return false;
-        double x=(l+r)/2,y=(t+b)/2,best=Double.POSITIVE_INFINITY;String nearest=null;boolean ambiguous=false;
-        for(PlaceEntry place:places){
-            Shape shape=place.shape;
-            if(shape.intersectsScreenRect(l,t,r,b)){
-                if(!zone.zone.getId().equals(place.place.getZoneId())||!shape.containsScreenRect(l,t,r,b))return false;
-                interior=true;
-            }
-            if(place.place.getGeometry() instanceof Point)continue;
-            RectF bounds=shape.screenBounds;double dx=Math.max(Math.max(bounds.left-x,0),x-bounds.right),dy=Math.max(Math.max(bounds.top-y,0),y-bounds.bottom),distance=dx*dx+dy*dy;
-            if(distance<best-0.01){best=distance;nearest=place.place.getZoneId();ambiguous=false;}
-            else if(Math.abs(distance-best)<=0.01&&!place.place.getZoneId().equals(nearest))ambiguous=true;
-        }
-        return within||!interior&&!ambiguous&&zone.zone.getId().equals(nearest)&&best<=reach*reach;
+        for(PlaceEntry place:places)if(place.shape.intersectsScreenRect(l,t,r,b)&&(!zone.zone.getId().equals(place.place.getZoneId())||!place.shape.containsScreenRect(l,t,r,b)))return false;
+        return true;
     }
     public int getPlaceCount(){return places.length;}
     public long getBuildCount(){return builds;}
